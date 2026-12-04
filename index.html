@@ -75,6 +75,8 @@ nav.top a { display:block; padding:.85rem 0; color: var(--text-2); text-decorati
 nav.top a:hover { color: var(--accent); }
 section { padding: 2.5rem 0 1rem; }
 h2 { color: var(--text); font-size:1.65rem; font-weight:400; margin:0 0 .5rem; }
+.about p:not(.lead) { color: var(--text-2); max-width: 48rem; margin: 0 0 1rem; line-height: 1.7; }
+.about .lead { font-size: 1.25rem; line-height: 1.45; }
 .lead { color: var(--lead); font-weight:400; font-size:1.08rem; line-height:1.5; margin:0 0 1.25rem; max-width: 48rem; }
 .card { background: var(--surface); border:1px solid var(--line); border-radius:12px; padding:1.25rem; }
 .grid { display:grid; gap:1rem; }
@@ -171,6 +173,7 @@ footer { margin-top:3rem; padding:2rem 16px; text-align:center; font-size:.85rem
 
 <nav class="top" aria-label="Secciones">
   <ul>
+    <li><a href="#unidad">La unidad</a></li>
     <li><a href="#ensayos">Reclutamiento abierto</a></li>
     <li><a href="#proximas">Próximas aperturas</a></li>
     <li><a href="#derivar">Cómo derivar</a></li>
@@ -182,11 +185,18 @@ footer { margin-top:3rem; padding:2rem 16px; text-align:center; font-size:.85rem
 </nav>
 
 <main class="wrap">
+  <section id="unidad" class="about">
+    <h2>La unidad</h2>
+    <p class="lead">La Unidad de Ensayos Clínicos de Oncología Médica del Hospital Universitario Marqués de Valdecilla, en colaboración con el Instituto de Investigación Sanitaria Valdecilla (IDIVAL), lleva a cabo los ensayos clínicos del Servicio de Oncología Médica en Santander.</p>
+    <p>Nuestro equipo reúne a oncólogos investigadores, coordinadores de ensayos, enfermería de investigación, técnicos de farmacia y de muestras, gestión de datos, gestión de proyectos y personal administrativo. Juntos desarrollamos ensayos de fase I a III y estudios observacionales en los principales tumores sólidos: digestivos, genitourinarios, pulmón, mama, ginecológicos, cabeza y cuello, melanoma y piel, tumores cerebrales, tiroides y tumores neuroendocrinos.</p>
+    <p>Actualmente la unidad tiene 168 ensayos activos, entre ellos 67 de fase III, 47 de fase II y 19 de fase I, además de 13 estudios observacionales. De ellos, 77 tienen el reclutamiento abierto y pueden incluir pacientes en este momento.</p>
+    <p>En 2025 se pusieron en marcha 37 nuevos ensayos y se incluyeron 90 pacientes. En lo que va de 2026 se han iniciado 44 ensayos y se han incluido 122 pacientes. Desde 2023, un total de 428 pacientes han participado en ensayos clínicos de la unidad.</p>
+  </section>
   <div class="grid kpis" id="kpis" aria-label="Cifras clave">
     <div class="card kpi"><div class="n" data-k="pacientes_total">428</div><div class="l">pacientes incluidos en ensayos (2023–2026)</div></div>
-    <div class="card kpi"><div class="n" data-k="ensayos_activos">168</div><div class="l">ensayos activos: iniciados y aún no cerrados, estén reclutando o en seguimiento</div></div>
+    <div class="card kpi"><div class="n" data-k="ensayos_activos">168</div><div class="l">ensayos activos</div></div>
     <div class="card kpi"><div class="n" data-k="ensayos_pendientes">34</div><div class="l">ensayos pendientes de abrir</div></div>
-    <div class="card kpi"><div class="n" id="nAbiertos">77</div><div class="l">ensayos con reclutamiento abierto: se pueden incluir pacientes ahora en el HUMV</div></div>
+    <div class="card kpi"><div class="n" id="nAbiertos">77</div><div class="l">ensayos con reclutamiento abierto</div></div>
   </div>
   <div class="areas" aria-label="Áreas">
     <span class="chip">Digestivo</span><span class="chip">Genitourinario</span><span class="chip">Pulmón</span><span class="chip">Mama</span><span class="chip">Ginecológico</span><span class="chip">Cabeza y cuello</span><span class="chip">Melanoma y piel</span><span class="chip">Cerebrales</span><span class="chip">Tiroides y neuroendocrinos</span><span class="chip">Fase I / tumores sólidos</span>
@@ -239,7 +249,7 @@ footer { margin-top:3rem; padding:2rem 16px; text-align:center; font-size:.85rem
       <div class="card chart"><h3>Pacientes incluidos por año y fase</h3><p class="sub">Número de pacientes</p><div class="legend" id="legFase"></div><div class="bars" id="chFase"></div>
         <details class="tbl"><summary>Ver como tabla</summary><div class="tblwrap" id="tbFase"></div></details></div>
       <div class="card chart"><h3>Total de pacientes por área (2023–2026)</h3><p class="sub">Número de pacientes</p><div class="bars" id="chTot"></div></div>
-      <div class="card chart"><h3>Ensayos activos por área</h3><p class="sub">Ensayos iniciados y aún no cerrados, recluten o no</p><div class="bars" id="chAct"></div></div>
+      <div class="card chart"><h3>Ensayos activos por área</h3><p class="sub">Número de ensayos</p><div class="bars" id="chAct"></div></div>
     </div>
   </section>
 
