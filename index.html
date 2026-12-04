@@ -53,7 +53,7 @@ input, select, button { font-family: inherit; }
 html { scroll-behavior: smooth; scroll-padding-top: 64px; }
 body { margin:0; font-family: "Lato", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--text); background: var(--bg); line-height: 1.55; }
 a { color: var(--accent); }
-header.hero { position:relative; overflow:hidden; background: var(--brand); color: var(--brand-ink); padding: 4rem 0 3.5rem; border-top: 8px solid var(--band); border-bottom: 4px solid var(--brand-line); }
+header.hero { position:relative; overflow:hidden; background: var(--brand); color: var(--brand-ink); padding: 4rem 0 3.5rem; border-top: 8px solid var(--band); }
 header.hero::before { content:""; position:absolute; inset:0 0 0 auto; width:min(62%, 760px); background: url("img/hero-molecula.jpg") center 40% / cover no-repeat; }
 header.hero::after { content:""; position:absolute; inset:0; background: linear-gradient(90deg, var(--brand) 38%, var(--brand-fade) 62%, transparent 85%); }
 header.hero .wrap { position:relative; z-index:1; }
@@ -69,10 +69,11 @@ header.hero .wrap { position:relative; z-index:1; }
 .btn { display:inline-block; padding:.65rem 1.2rem; border-radius:6px; font-weight:400; letter-spacing:.02em; text-decoration:none; }
 .btn-light { background: var(--btn-bg); color: var(--btn-tx); }
 .btn-ghost { border:1px solid var(--brand-ink); color: var(--brand-ink); }
-nav.top { position: sticky; top:0; z-index:10; background: var(--surface); border-bottom:1px solid var(--line); }
-nav.top ul { list-style:none; margin:0; padding:0 16px; display:flex; gap:1.25rem; overflow-x:auto; max-width:1100px; margin:0 auto; white-space:nowrap; }
-nav.top a { display:block; padding:.85rem 0; color: var(--text-2); text-decoration:none; font-size:.95rem; }
-nav.top a:hover { color: var(--accent); }
+nav.top { position: sticky; top:0; z-index:10; background: var(--brand); border-bottom: 3px solid var(--band); }
+nav.top ul { list-style:none; margin:0 auto; padding: .6rem 16px 0; display:flex; gap:.3rem; overflow-x:auto; max-width:1100px; white-space:nowrap; scrollbar-width: thin; }
+nav.top a { display:block; padding:.6rem 1.05rem; color: var(--text-2); text-decoration:none; font-size:.95rem; background: var(--surface); border:1px solid var(--line); border-bottom:none; border-radius: 8px 8px 0 0; }
+nav.top a:hover { color: var(--text); background: var(--bg); }
+nav.top a.on { background: var(--band); color: #FFFFFF; border-color: var(--band); font-weight:700; }
 section { padding: 2.5rem 0 1rem; }
 h2 { color: var(--text); font-size:1.65rem; font-weight:400; margin:0 0 .5rem; }
 .about p:not(.lead) { color: var(--text-2); max-width: 48rem; margin: 0 0 1rem; line-height: 1.7; }
@@ -112,7 +113,16 @@ details.trial .body { padding:0 1.1rem 1rem 2.1rem; }
 .quick button:hover { border-color: var(--accent); color: var(--accent); }
 .quick button b { font-weight:600; margin-left:.3rem; color: var(--text-2); }
 .linkbtn { font: inherit; background:none; border:none; color: var(--accent); cursor:pointer; padding:0; text-decoration: underline; }
-.acc { margin: 2.25rem 0 1rem; border-top: 1px solid var(--line); }
+.view { display:none; }
+.view.on { display:block; animation: fadein .25s ease; }
+@keyframes fadein { from { opacity:0; transform: translateY(4px); } to { opacity:1; transform:none; } }
+section.view > h2 { font-size:1.9rem; margin-bottom: 1rem; }
+header.hero.compact { padding: 1.75rem 0 1.5rem; }
+header.hero.compact h1 { font-size: clamp(1.4rem, 3vw, 1.9rem); margin-bottom: 0; }
+header.hero.compact .cta, header.hero.compact .eyebrow { display:none; }
+header.hero.compact h1 span { display:inline; }
+header.hero.compact h1 span::before { content: " · "; }
+.brandlink { color: inherit; text-decoration: none; }
 .acc-item { border-bottom: 1px solid var(--line); }
 .acc-item > summary { list-style:none; cursor:pointer; display:flex; align-items:center; gap:1rem; padding:1.15rem 0; font-size:1.02rem; letter-spacing:.06em; text-transform:uppercase; color: var(--accent); }
 .acc-item > summary::-webkit-details-marker { display:none; }
@@ -181,7 +191,7 @@ footer { margin-top:3rem; padding:2rem 16px; text-align:center; font-size:.85rem
 <header class="hero">
   <div class="wrap">
     <p class="eyebrow">Hospital Universitario Marqués de Valdecilla · Santander</p>
-    <h1>Unidad de Ensayos Clínicos <span>Oncología Médica</span></h1>
+    <h1><a class="brandlink" href="#unidad">Unidad de Ensayos Clínicos <span>Oncología Médica</span></a></h1>
     <div class="cta">
       <a class="btn btn-light" href="#ensayos">Ver ensayos con reclutamiento abierto</a>
       <a class="btn btn-ghost" href="#derivar">Derivar un paciente</a>
@@ -203,7 +213,7 @@ footer { margin-top:3rem; padding:2rem 16px; text-align:center; font-size:.85rem
 </nav>
 
 <main class="wrap">
-  <section id="unidad" class="about">
+  <section class="view about" id="unidad">
     <h2>Equipo de la Unidad de Ensayos de Oncología</h2>
     <figure class="teamphoto"><img src="img/equipo-unidad.jpg" alt="Equipo de la Unidad de Ensayos Clínicos de Oncología Médica en el Hospital Universitario Marqués de Valdecilla" loading="lazy"></figure>
     <p class="lead">La Unidad de Ensayos Clínicos de Oncología Médica del Hospital Universitario Marqués de Valdecilla, en colaboración con el Instituto de Investigación Sanitaria Valdecilla (IDIVAL), lleva a cabo los ensayos clínicos del Servicio de Oncología Médica en Santander.</p>
@@ -214,10 +224,8 @@ footer { margin-top:3rem; padding:2rem 16px; text-align:center; font-size:.85rem
   </section>
 
   <!-- ENSAYOS ABIERTOS -->
-  <div class="acc">
-  <details class="acc-item" id="ensayos">
-    <summary>Ensayos con reclutamiento abierto</summary>
-    <div class="acc-body">
+  <section class="view" id="ensayos">
+    <h2>Ensayos con reclutamiento abierto</h2>
     <div class="filters">
       <div class="q"><label for="q">Buscar</label><input id="q" type="search" placeholder="Código, fármaco, población…"></div>
       <div><label for="fArea">Patología</label><select id="fArea"><option value="">Todas</option></select></div>
@@ -226,20 +234,16 @@ footer { margin-top:3rem; padding:2rem 16px; text-align:center; font-size:.85rem
     </div>
     <div class="count" id="count" aria-live="polite"></div>
     <div class="trials" id="trialList"></div>
-    </div>
-  </details>
+  </section>
 
   <!-- PRÓXIMAS APERTURAS -->
-  <details class="acc-item" id="proximas">
-    <summary>Próximas aperturas</summary>
-    <div class="acc-body">
+  <section class="view" id="proximas">
+    <h2>Próximas aperturas</h2>
     <p class="lead">Ensayos que se abrirán próximamente en la unidad. Si tienes un paciente candidato, escríbenos y te avisamos cuando abra.</p>
     <div class="trials" id="soonList"></div>
-    </div>
-  </details>
-  <details class="acc-item" id="derivar">
-    <summary>Cómo derivar un paciente</summary>
-    <div class="acc-body derivar">
+  </section>
+  <section class="view derivar" id="derivar">
+    <h2>Cómo derivar un paciente</h2>
     <p class="lead">Este es el procedimiento que seguimos para valorar a pacientes de otros hospitales y comunidades autónomas interesados en participar en alguno de nuestros ensayos clínicos con reclutamiento abierto.</p>
     <ol class="proc">
       <li><h3>Contacto del oncólogo responsable</h3><p>En primer lugar, debe ponerse en contacto con nosotros el oncólogo responsable del seguimiento del paciente o, en su defecto, el médico que lo atiende. Este profesional nos remitirá un informe detallado que incluya la historia clínica oncológica y no oncológica, los tratamientos recibidos, las analíticas recientes y los informes recientes de las pruebas de imagen disponibles, entre otra información relevante.</p></li>
@@ -251,13 +255,10 @@ footer { margin-top:3rem; padding:2rem 16px; text-align:center; font-size:.85rem
       <div class="card contact"><h3>Dra. Itziar Gardeazabal</h3><p>Oncóloga médica</p><p><a href="mailto:Itziar.gardeazabal@scsalud.es">Itziar.gardeazabal@scsalud.es</a></p></div>
     </div>
     <p class="thanks">Muchas gracias por contar con nosotros y por vuestro interés en nuestros ensayos clínicos.</p>
-    </div>
-  </details>
-  </div>
-
+  </section>
 
   <!-- ACTIVIDAD -->
-  <section id="actividad">
+  <section class="view" id="actividad">
     <h2>Actividad de la unidad</h2>
     <p class="lead">Pacientes incluidos en ensayos clínicos de 2023 a 2026, por año, área y fase. <span id="nota2026"></span></p>
     <div class="grid charts">
@@ -271,7 +272,7 @@ footer { margin-top:3rem; padding:2rem 16px; text-align:center; font-size:.85rem
   </section>
 
   <!-- EQUIPO -->
-  <section id="equipo">
+  <section class="view" id="equipo">
     <h2>Equipo</h2>
     <p class="lead">La unidad reúne a oncólogos investigadores, coordinadores de ensayos, enfermería, farmacia, gestión de datos y gestión de proyectos.</p>
     <div class="grid team">
@@ -289,7 +290,7 @@ footer { margin-top:3rem; padding:2rem 16px; text-align:center; font-size:.85rem
   </section>
 
   <!-- NEWSLETTERS -->
-  <section id="newsletters">
+  <section class="view" id="newsletters">
     <h2>Newsletters</h2>
     <p class="lead">Cada mes enviamos a los servicios de oncología una newsletter por patología con los ensayos con reclutamiento abierto. Si quieres recibirla, escribe a <a href="mailto:yolanda.blanco@idival.org">yolanda.blanco@idival.org</a>.</p>
     <ul class="news">
@@ -303,7 +304,7 @@ footer { margin-top:3rem; padding:2rem 16px; text-align:center; font-size:.85rem
   </section>
 
   <!-- PACIENTES -->
-  <section id="pacientes" class="faq">
+  <section class="view faq" id="pacientes">
     <h2>Información para pacientes</h2>
     <p class="lead">Si tienes cáncer y te interesa participar en un ensayo clínico, habla primero con tu oncólogo o oncóloga. Es quien mejor puede valorar si alguno de estos estudios encaja contigo y contactar con la unidad.</p>
     <details><summary>¿Qué es un ensayo clínico?</summary><p>Es un estudio de investigación que evalúa si un tratamiento nuevo, o una nueva forma de usar uno existente, es seguro y eficaz. Todos los ensayos están aprobados por un Comité de Ética de la Investigación y por la Agencia Española de Medicamentos y Productos Sanitarios (AEMPS).</p></details>
@@ -497,12 +498,18 @@ footer { margin-top:3rem; padding:2rem 16px; text-align:center; font-size:.85rem
     soon.sort(function (a, b) { return (a.area || "").localeCompare(b.area || "", "es"); }).forEach(function (t) { sl.appendChild(trialCard(t)); });
   }
 
-  function openFromHash() {
-    var t = location.hash && document.getElementById(location.hash.slice(1));
-    if (t && t.tagName === "DETAILS") { t.open = true; t.scrollIntoView(); }
+  var VIEWS = Array.prototype.slice.call(document.querySelectorAll("section.view"));
+  function route() {
+    var id = (location.hash || "#unidad").slice(1);
+    if (!VIEWS.some(function (v) { return v.id === id; })) id = "unidad";
+    VIEWS.forEach(function (v) { v.classList.toggle("on", v.id === id); });
+    document.querySelectorAll("nav.top a").forEach(function (a) { a.classList.toggle("on", a.getAttribute("href") === "#" + id); });
+    document.querySelector("header.hero").classList.toggle("compact", id !== "unidad");
+    window.scrollTo(0, 0);
   }
-  window.addEventListener("hashchange", openFromHash);
-  openFromHash();
+  window.addEventListener("hashchange", route);
+  route();
+  window.addEventListener("load", function () { setTimeout(function () { window.scrollTo(0, 0); }, 0); });
 
   fetch("data/actividad.json").then(function (r) { return r.json(); }).then(renderActividad).catch(function () {});
   fetch("data/ensayos.json").then(function (r) { return r.json(); }).then(initTrials).catch(function () { initTrials([]); });
