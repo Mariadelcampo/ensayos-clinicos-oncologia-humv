@@ -23,6 +23,7 @@
   --accent: #45677F;
   --btn-bg: #3E3C41; --btn-tx: #F1F1F3;
   --lead: #5E7F99;
+  --band: #4E6B87; --brand-fade: rgba(225,231,238,.55);
   --badge-open-bg: #E1F3E6; --badge-open-tx: #11592A;
   --badge-soon-bg: #FFF1D6; --badge-soon-tx: #7A4A00;
   --badge-pause-bg: #EDEDED; --badge-pause-tx: #4A4A4A;
@@ -33,7 +34,7 @@
   :root:not([data-theme="light"]) {
     color-scheme: dark;
     --bg:#1C1B1F; --surface:#26252A; --surface-2:#30363F; --text:#F1F1F3; --text-2:#B5B3BA; --line:#3A3941;
-    --brand:#2A2F37; --brand-ink:#F1F1F3; --brand-line:#B7CCDB; --accent:#B7CCDB; --btn-bg:#B7CCDB; --btn-tx:#3E3C41; --lead:#B7CCDB;
+    --brand:#2A2F37; --brand-ink:#F1F1F3; --brand-line:#B7CCDB; --accent:#B7CCDB; --btn-bg:#B7CCDB; --btn-tx:#3E3C41; --lead:#B7CCDB; --band:#4E6B87; --brand-fade: rgba(42,47,55,.75);
     --badge-open-bg:#173A24; --badge-open-tx:#9BE0B0; --badge-soon-bg:#3D2E10; --badge-soon-tx:#F5CF85; --badge-pause-bg:#2E2E2E; --badge-pause-tx:#CFCFCF;
     --s1:#338ced; --s2:#e76624; --s3:#00a888; --s4:#d28e05; --s5:#e24d8b; --s6:#0aac23; --s7:#9887ef;
     --p1:#9dc8f7; --p2:#338ced; --p3:#1757ac;
@@ -42,7 +43,7 @@
 :root[data-theme="dark"] {
   color-scheme: dark;
   --bg:#1C1B1F; --surface:#26252A; --surface-2:#30363F; --text:#F1F1F3; --text-2:#B5B3BA; --line:#3A3941;
-  --brand:#2A2F37; --brand-ink:#F1F1F3; --brand-line:#B7CCDB; --accent:#B7CCDB; --btn-bg:#B7CCDB; --btn-tx:#3E3C41; --lead:#B7CCDB;
+  --brand:#2A2F37; --brand-ink:#F1F1F3; --brand-line:#B7CCDB; --accent:#B7CCDB; --btn-bg:#B7CCDB; --btn-tx:#3E3C41; --lead:#B7CCDB; --band:#4E6B87; --brand-fade: rgba(42,47,55,.75);
   --badge-open-bg:#173A24; --badge-open-tx:#9BE0B0; --badge-soon-bg:#3D2E10; --badge-soon-tx:#F5CF85; --badge-pause-bg:#2E2E2E; --badge-pause-tx:#CFCFCF;
   --s1:#338ced; --s2:#e76624; --s3:#00a888; --s4:#d28e05; --s5:#e24d8b; --s6:#0aac23; --s7:#9887ef;
   --p1:#9dc8f7; --p2:#338ced; --p3:#1757ac;
@@ -52,7 +53,13 @@ input, select, button { font-family: inherit; }
 html { scroll-behavior: smooth; scroll-padding-top: 64px; }
 body { margin:0; font-family: "Lato", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--text); background: var(--bg); line-height: 1.55; }
 a { color: var(--accent); }
-header.hero { background: var(--brand); color: var(--brand-ink); padding: 3.25rem 0 2.75rem; border-bottom: 4px solid var(--brand-line); }
+header.hero { position:relative; overflow:hidden; background: var(--brand); color: var(--brand-ink); padding: 4rem 0 3.5rem; border-top: 8px solid var(--band); border-bottom: 4px solid var(--brand-line); }
+header.hero::before { content:""; position:absolute; inset:0 0 0 auto; width:min(62%, 760px); background: url("img/hero-molecula.jpg") center 40% / cover no-repeat; }
+header.hero::after { content:""; position:absolute; inset:0; background: linear-gradient(90deg, var(--brand) 38%, var(--brand-fade) 62%, transparent 85%); }
+header.hero .wrap { position:relative; z-index:1; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) header.hero::before { opacity:.35; } }
+:root[data-theme="dark"] header.hero::before { opacity:.35; }
+@media (max-width: 760px) { header.hero::before { width:100%; opacity:.45; } header.hero::after { background: linear-gradient(90deg, var(--brand) 30%, var(--brand-fade) 100%); } }
 .hero .eyebrow { font-size:.8rem; letter-spacing:.12em; text-transform:uppercase; color: var(--text-2); margin:0 0 .9rem; opacity:1; }
 .wrap { max-width: 1100px; margin: 0 auto; padding: 0 16px; }
 .hero h1 { margin: 0 0 .9rem; font-size: clamp(1.8rem, 4.5vw, 2.8rem); line-height: 1.15; font-weight: 400; letter-spacing: 0; }
