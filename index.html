@@ -27,7 +27,7 @@
   --badge-open-bg: #E1F3E6; --badge-open-tx: #11592A;
   --badge-soon-bg: #FFF1D6; --badge-soon-tx: #7A4A00;
   --badge-pause-bg: #EDEDED; --badge-pause-tx: #4A4A4A;
-  --s1:#3F8A87; --s2:#E58A8F; --s3:#2E5578; --s4:#D9A82E; --s5:#B0453A; --s6:#6E9DB3; --s7:#8FA03A;
+  --s1:#3F8A87; --s2:#E58A8F; --s3:#2E5578; --s4:#D9A82E; --s5:#B0453A; --s6:#6E9DB3; --s7:#8FA03A; --s8:#C49A6C; --s9:#8C6A9E; --s10:#5F6B73;
   --p1:#A9C3CF; --p2:#588194; --p3:#162A41; --heat:#2F6E6C; --heat-hi:#FFFFFF; --y1:#F6EBD9; --y1l:#C9B48F; --y2:#716F32; --y3:#A7432B; --y4:#5C847C; --h0:#FDEADF; --h1:#F9CAC4; --h2:#E58A8F; --h3:#B9474A; --h4:#7A2530;
 }
 @media (prefers-color-scheme: dark) {
@@ -36,7 +36,7 @@
     --bg:#1C1B1F; --surface:#26252A; --surface-2:#30363F; --text:#F1F1F3; --text-2:#B5B3BA; --line:#3A3941;
     --brand:#2A2F37; --brand-ink:#F1F1F3; --brand-line:#B7CCDB; --accent:#B7CCDB; --btn-bg:#B7CCDB; --btn-tx:#3E3C41; --lead:#B7CCDB; --band:#4E6B87; --brand-fade: rgba(42,47,55,.75);
     --badge-open-bg:#173A24; --badge-open-tx:#9BE0B0; --badge-soon-bg:#3D2E10; --badge-soon-tx:#F5CF85; --badge-pause-bg:#2E2E2E; --badge-pause-tx:#CFCFCF;
-    --s1:#4FA39F; --s2:#EE9CA1; --s3:#8FA8E0; --s4:#D9AC3A; --s5:#D86A5C; --s6:#94BCCF; --s7:#9DB04A;
+    --s1:#4FA39F; --s2:#EE9CA1; --s3:#8FA8E0; --s4:#D9AC3A; --s5:#D86A5C; --s6:#94BCCF; --s7:#9DB04A; --s8:#D9B48A; --s9:#B396C4; --s10:#9AA6AE;
     --p1:#3E5C6C; --p2:#7FA6B8; --p3:#D6E4E7; --heat:#8CC8C4; --heat-hi:#1C1B1F; --y1:#F6EBD9; --y1l:#F6EBD9; --y2:#ABA85C; --y3:#D46A50; --y4:#86B5AC; --h0:#3B2B2D; --h1:#6A3A40; --h2:#B0545A; --h3:#E58A8F; --h4:#FBD9D3;
   }
 }
@@ -45,7 +45,7 @@
   --bg:#1C1B1F; --surface:#26252A; --surface-2:#30363F; --text:#F1F1F3; --text-2:#B5B3BA; --line:#3A3941;
   --brand:#2A2F37; --brand-ink:#F1F1F3; --brand-line:#B7CCDB; --accent:#B7CCDB; --btn-bg:#B7CCDB; --btn-tx:#3E3C41; --lead:#B7CCDB; --band:#4E6B87; --brand-fade: rgba(42,47,55,.75);
   --badge-open-bg:#173A24; --badge-open-tx:#9BE0B0; --badge-soon-bg:#3D2E10; --badge-soon-tx:#F5CF85; --badge-pause-bg:#2E2E2E; --badge-pause-tx:#CFCFCF;
-  --s1:#4FA39F; --s2:#EE9CA1; --s3:#8FA8E0; --s4:#D9AC3A; --s5:#D86A5C; --s6:#94BCCF; --s7:#9DB04A;
+  --s1:#4FA39F; --s2:#EE9CA1; --s3:#8FA8E0; --s4:#D9AC3A; --s5:#D86A5C; --s6:#94BCCF; --s7:#9DB04A; --s8:#D9B48A; --s9:#B396C4; --s10:#9AA6AE;
   --p1:#3E5C6C; --p2:#7FA6B8; --p3:#D6E4E7; --heat:#8CC8C4; --heat-hi:#1C1B1F; --y1:#F6EBD9; --y1l:#F6EBD9; --y2:#ABA85C; --y3:#D46A50; --y4:#86B5AC; --h0:#3B2B2D; --h1:#6A3A40; --h2:#B0545A; --h3:#E58A8F; --h4:#FBD9D3;
 }
 * { box-sizing: border-box; }
@@ -995,7 +995,7 @@ footer { margin-top:3rem; padding:2rem 16px; text-align:center; font-size:.85rem
     s.innerHTML = '<g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">' + (ORGAN[area] || '<circle cx="20" cy="20" r="12"/>') + "</g>";
     return s;
   }
-  var ORG_COL = { "Tiroides y neuroendocrinos": "--s6", "Cerebrales": "--s3", "Fase I / tumores sólidos": "--s5" };
+  var ORG_COL = { "Tiroides y neuroendocrinos": "--s8", "Cerebrales": "--s9", "Fase I / tumores sólidos": "--s10" };
   function renderOrgans() {
     var box = document.getElementById("organs"); if (!box) return; box.innerHTML = "";
     var byAr = {};
