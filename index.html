@@ -288,19 +288,21 @@ footer { margin-top:3rem; padding:2rem 16px; text-align:center; font-size:.85rem
     <div class="grid kpis act-kpis">
       <div class="card kpi"><div class="n" id="kPac">–</div><div class="l">pacientes incluidos</div></div>
       <div class="card kpi"><div class="n" id="kEnsPac">–</div><div class="l">ensayos con pacientes incluidos</div></div>
-      <div class="card kpi"><div class="n" id="kAct">–</div><div class="l">ensayos activos hoy</div></div>
+      <div class="card kpi"><div class="n" id="kAct">–</div><div class="l" id="kActL">ensayos activos hoy</div></div>
       <div class="card kpi"><div class="n" id="kIni">–</div><div class="l" id="kIniL">ensayos iniciados</div></div>
     </div>
     <div class="grid charts">
       <div class="card chart"><h3>Pacientes incluidos por año y área</h3><p class="sub">Número de pacientes</p><div class="legend" id="legArea"></div><div class="bars" id="chArea"></div>
         <details class="tbl"><summary>Ver como tabla</summary><div class="tblwrap" id="tbArea"></div></details></div>
+      <div class="card chart"><h3>Pacientes según el estado del ensayo</h3><p class="sub">Número de pacientes incluidos cada año, según si el ensayo sigue activo hoy</p><div class="legend" id="legEst"></div><div class="bars" id="chEst"></div>
+        <details class="tbl"><summary>Ver como tabla</summary><div class="tblwrap" id="tbEst"></div></details></div>
       <div class="card chart"><h3>Pacientes incluidos por mes</h3><p class="sub" id="subMes">Número de pacientes</p><div class="cols" id="chMes"></div>
         <details class="tbl"><summary>Ver como tabla</summary><div class="tblwrap" id="tbMes"></div></details></div>
       <div class="card chart"><h3>Pacientes incluidos por fase</h3><p class="sub">Porcentaje de pacientes de cada año</p><div class="legend" id="legFase"></div><div class="bars" id="chFase"></div>
         <details class="tbl"><summary>Ver como tabla</summary><div class="tblwrap" id="tbFase"></div></details></div>
       <div class="card chart"><h3>Pacientes incluidos por ensayo</h3><p class="sub" id="subEns">Los 12 ensayos con más pacientes</p><div class="bars" id="chEns"></div>
         <button type="button" class="linkbtn" id="btnEns">Ver todos</button></div>
-      <div class="card chart"><h3>Ensayos activos por área</h3><p class="sub">Ensayos iniciados y no cerrados. No depende del año.</p><div class="bars" id="chAct"></div>
+      <div class="card chart"><h3>Ensayos activos por área</h3><p class="sub">Ensayos iniciados y no cerrados, y cuántos tienen ya pacientes incluidos desde 2023. No depende del año.</p><div class="legend" id="legAct"></div><div class="bars" id="chAct"></div>
         <details class="tbl"><summary>Ver como tabla</summary><div class="tblwrap" id="tbAct"></div></details></div>
       <div class="card chart"><h3>Ensayos iniciados y cerrados por año</h3><p class="sub">Número de ensayos</p><div class="legend" id="legIC"></div><div class="cols" id="chIC"></div>
         <details class="tbl"><summary>Ver como tabla</summary><div class="tblwrap" id="tbIC"></div></details></div>
@@ -487,7 +489,9 @@ footer { margin-top:3rem; padding:2rem 16px; text-align:center; font-size:.85rem
     // KPIs
     document.getElementById("kPac").textContent = fmt(sum(P));
     document.getElementById("kEnsPac").textContent = fmt(Object.keys(by(P, "ensayo")).length);
-    document.getElementById("kAct").textContent = fmt(sum(E.filter(function (r) { return r.estado === "activo"; })));
+    var EA = E.filter(function (r) { return r.estado === "activo"; });
+    document.getElementById("kAct").textContent = fmt(sum(EA));
+    document.getElementById("kActL").textContent = "ensayos activos hoy, " + fmt(sum(EA.filter(function (r) { return r.con_pac; }))) + " ya con pacientes";
     var iniYears = SEL.anio.length ? SEL.anio : null;
     var ini = E.filter(function (r) { return r.anio_inicio && (iniYears ? iniYears.indexOf(r.anio_inicio) >= 0 : r.anio_inicio >= a.iniYears[0]); });
     document.getElementById("kIni").textContent = fmt(sum(ini));
@@ -547,14 +551,32 @@ footer { margin-top:3rem; padding:2rem 16px; text-align:center; font-size:.85rem
       return { label: e, parts: [{ name: eArea[e], value: byE[e], col: AREA_COL[i], tip: e + " · " + eArea[e] + ": " + fmt(byE[e]) + " pacientes" }] };
     }));
 
-    // 5. Activos por área
-    var actA = by(E.filter(function (r) { return r.estado === "activo"; }), "area");
-    var actRows = TRIAL_AREAS.filter(function (x) { return actA[x]; }).sort(function (x, y) { return actA[y] - actA[x]; });
+    // 5. Activos por área (con / sin pacientes)
+    var actC = by(EA.filter(function (r) { return r.con_pac; }), "area"), actS = by(EA.filter(function (r) { return !r.con_pac; }), "area");
+    var actT = by(EA, "area");
+    var actRows = TRIAL_AREAS.filter(function (x) { return actT[x]; }).sort(function (x, y) { return actT[y] - actT[x]; });
+    legend("legAct", ["Con pacientes incluidos", "Aún sin pacientes"], ["--p3", "--p1"]);
     bars("chAct", actRows.map(function (x) {
       var i = AREAS.indexOf(x);
-      return { label: x, parts: [{ name: "", value: actA[x], col: i >= 0 ? AREA_COL[i] : "--text-2", tip: x + ": " + fmt(actA[x]) + " ensayos activos" }], onclick: i >= 0 ? function () { toggle("area", x); } : null };
+      return { label: x, parts: [
+        { name: "con pacientes", value: actC[x] || 0, col: "--p3", tip: x + ": " + fmt(actC[x] || 0) + " activos con pacientes incluidos" },
+        { name: "sin pacientes", value: actS[x] || 0, col: "--p1", tip: x + ": " + fmt(actS[x] || 0) + " activos aún sin pacientes" }],
+        onclick: i >= 0 ? function () { toggle("area", x); } : null };
     }));
-    table("tbAct", ["Área", "Ensayos activos"], actRows.map(function (x) { return [x, actA[x]]; }));
+    table("tbAct", ["Área", "Activos", "Con pacientes", "Aún sin pacientes"], actRows.map(function (x) { return [x, actT[x], actC[x] || 0, actS[x] || 0]; }));
+
+    // 5b. Pacientes según estado del ensayo
+    var EST = [["activo", "Ensayo activo", "--p3"], ["cerrado", "Ensayo cerrado", "--p1"], ["otro", "Sin vincular", "--text-2"]];
+    var byYE = {};
+    Pna.forEach(function (r) { var e = r.estado === "activo" || r.estado === "cerrado" ? r.estado : "otro"; byYE[r.anio + "|" + e] = (byYE[r.anio + "|" + e] || 0) + r.n; });
+    legend("legEst", EST.map(function (x) { return x[1]; }), EST.map(function (x) { return x[2]; }));
+    bars("chEst", a.years.map(function (y) {
+      return { label: y, parts: EST.map(function (x) {
+        var v = byYE[y + "|" + x[0]] || 0;
+        return { name: x[1], value: v, col: x[2], dim: !pass("anio", y) };
+      }), onclick: function () { toggle("anio", y); } };
+    }));
+    table("tbEst", ["Año"].concat(EST.map(function (x) { return x[1]; })), a.years.map(function (y) { return [y].concat(EST.map(function (x) { return byYE[y + "|" + x[0]] || 0; })); }));
 
     // 6. Iniciados y cerrados por año
     var iniY = by(E.filter(function (r) { return r.anio_inicio; }).map(function (r) { return { k: r.anio_inicio, n: r.n }; }), "k");
