@@ -28,7 +28,7 @@
   --badge-soon-bg: #FFF1D6; --badge-soon-tx: #7A4A00;
   --badge-pause-bg: #EDEDED; --badge-pause-tx: #4A4A4A;
   --s1:#3F8A87; --s2:#E58A8F; --s3:#2E5578; --s4:#D9A82E; --s5:#B0453A; --s6:#6E9DB3; --s7:#8FA03A;
-  --p1:#A9C3CF; --p2:#588194; --p3:#162A41; --heat:#2F6E6C; --heat-hi:#FFFFFF;
+  --p1:#A9C3CF; --p2:#588194; --p3:#162A41; --heat:#2F6E6C; --heat-hi:#FFFFFF; --h0:#FDEADF; --h1:#F9CAC4; --h2:#E58A8F; --h3:#B9474A; --h4:#7A2530;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
@@ -37,7 +37,7 @@
     --brand:#2A2F37; --brand-ink:#F1F1F3; --brand-line:#B7CCDB; --accent:#B7CCDB; --btn-bg:#B7CCDB; --btn-tx:#3E3C41; --lead:#B7CCDB; --band:#4E6B87; --brand-fade: rgba(42,47,55,.75);
     --badge-open-bg:#173A24; --badge-open-tx:#9BE0B0; --badge-soon-bg:#3D2E10; --badge-soon-tx:#F5CF85; --badge-pause-bg:#2E2E2E; --badge-pause-tx:#CFCFCF;
     --s1:#4FA39F; --s2:#EE9CA1; --s3:#8FA8E0; --s4:#D9AC3A; --s5:#D86A5C; --s6:#94BCCF; --s7:#9DB04A;
-    --p1:#3E5C6C; --p2:#7FA6B8; --p3:#D6E4E7; --heat:#8CC8C4; --heat-hi:#1C1B1F;
+    --p1:#3E5C6C; --p2:#7FA6B8; --p3:#D6E4E7; --heat:#8CC8C4; --heat-hi:#1C1B1F; --h0:#3B2B2D; --h1:#6A3A40; --h2:#B0545A; --h3:#E58A8F; --h4:#FBD9D3;
   }
 }
 :root[data-theme="dark"] {
@@ -46,7 +46,7 @@
   --brand:#2A2F37; --brand-ink:#F1F1F3; --brand-line:#B7CCDB; --accent:#B7CCDB; --btn-bg:#B7CCDB; --btn-tx:#3E3C41; --lead:#B7CCDB; --band:#4E6B87; --brand-fade: rgba(42,47,55,.75);
   --badge-open-bg:#173A24; --badge-open-tx:#9BE0B0; --badge-soon-bg:#3D2E10; --badge-soon-tx:#F5CF85; --badge-pause-bg:#2E2E2E; --badge-pause-tx:#CFCFCF;
   --s1:#4FA39F; --s2:#EE9CA1; --s3:#8FA8E0; --s4:#D9AC3A; --s5:#D86A5C; --s6:#94BCCF; --s7:#9DB04A;
-  --p1:#3E5C6C; --p2:#7FA6B8; --p3:#D6E4E7; --heat:#8CC8C4; --heat-hi:#1C1B1F;
+  --p1:#3E5C6C; --p2:#7FA6B8; --p3:#D6E4E7; --heat:#8CC8C4; --heat-hi:#1C1B1F; --h0:#3B2B2D; --h1:#6A3A40; --h2:#B0545A; --h3:#E58A8F; --h4:#FBD9D3;
 }
 * { box-sizing: border-box; }
 input, select, button { font-family: inherit; }
@@ -192,7 +192,7 @@ header.hero.compact h1 span::before { content: " · "; }
 .heat .click { cursor:pointer; }
 .heat .click:hover { text-decoration:underline; }
 .heatkey { display:flex; align-items:center; gap:.5rem; margin-top:.6rem; font-size:.75rem; color: var(--text-2); }
-.heatkey i { display:block; width:120px; height:8px; border-radius:4px; background: linear-gradient(90deg, color-mix(in oklab, var(--heat) 10%, var(--surface)), var(--heat)); }
+.heatkey i { display:block; width:120px; height:8px; border-radius:4px; background: linear-gradient(90deg, var(--h0), var(--h1), var(--h2), var(--h3), var(--h4)); }
 .svgbox { width:100%; }
 .svgbox svg { display:block; overflow:visible; }
 .svgbox text { fill: var(--text-2); font-size:11px; font-family: inherit; }
@@ -333,23 +333,17 @@ footer { margin-top:3rem; padding:2rem 16px; text-align:center; font-size:.85rem
       <div class="card kpi"><div class="n" id="kIni">–</div><div class="l" id="kIniL">días de mediana hasta el primer paciente</div></div>
     </div>
     <div class="grid charts">
-      <div class="card chart"><h3>Pacientes incluidos por área y año</h3><p class="sub">Número de pacientes. Pulsa un área o un año para filtrar.</p><div class="heat" id="chArea"></div><div class="heatkey" id="keyArea"></div>
-        <details class="tbl"><summary>Ver como tabla</summary><div class="tblwrap" id="tbArea"></div></details></div>
-      <div class="card chart"><h3>Pacientes incluidos por fase</h3><p class="sub" id="subFase">Porcentaje de pacientes</p><div class="donutwrap" id="chFase"></div>
-        <details class="tbl"><summary>Ver como tabla</summary><div class="tblwrap" id="tbFase"></div></details></div>
-      <div class="card chart wide"><h3>Pacientes incluidos por mes</h3><p class="sub">Número de pacientes incluidos cada mes. Las celdas más oscuras son los meses con más inclusiones.</p><div class="heat" id="chMes"></div><div class="heatkey" id="keyMes"></div>
-        <details class="tbl"><summary>Ver como tabla</summary><div class="tblwrap" id="tbMes"></div></details></div>
+      <div class="card chart"><h3>Pacientes incluidos por área y año</h3><p class="sub">Número de pacientes. Pulsa un área o un año para filtrar.</p><div class="heat" id="chArea"></div><div class="heatkey" id="keyArea"></div></div>
+      <div class="card chart"><h3>Pacientes incluidos por fase</h3><p class="sub" id="subFase">Porcentaje de pacientes</p><div class="donutwrap" id="chFase"></div></div>
+      <div class="card chart wide"><h3>Pacientes incluidos por mes</h3><p class="sub">Número de pacientes incluidos cada mes. Las celdas más oscuras son los meses con más inclusiones.</p><div class="heat" id="chMes"></div><div class="heatkey" id="keyMes"></div></div>
       <div class="card chart"><h3>Pacientes incluidos por ensayo</h3><p class="sub" id="subEns">Los 12 ensayos con más pacientes</p><div class="legend" id="legEns"></div><div class="bars" id="chEns"></div>
         <button type="button" class="linkbtn" id="btnEns">Ver todos</button></div>
-      <div class="card chart"><h3>Media de pacientes por ensayo</h3><p class="sub">Pacientes incluidos entre el número de ensayos con algún paciente, por área</p><div class="svgbox" id="chMed"></div>
-        <details class="tbl"><summary>Ver como tabla</summary><div class="tblwrap" id="tbMed"></div></details></div>
+      <div class="card chart"><h3>Media de pacientes por ensayo</h3><p class="sub">Pacientes incluidos entre el número de ensayos con algún paciente, por área</p><div class="svgbox" id="chMed"></div></div>
       <div class="card chart"><h3>Ensayos con reclutamiento abierto</h3><p class="sub">Según las newsletters vigentes. Pulsa un área para ver sus ensayos.</p><div class="tiles" id="chRec"></div></div>
-      <div class="card chart"><h3>Ensayos activos por área</h3><p class="sub">Ensayos iniciados y no cerrados, y cuántos tienen ya pacientes incluidos desde 2023. No depende del año.</p><div class="legend" id="legAct"></div><div class="bars" id="chAct"></div>
-        <details class="tbl"><summary>Ver como tabla</summary><div class="tblwrap" id="tbAct"></div></details></div>
-      <div class="card chart"><h3>Ensayos nuevos y cerrados por año</h3><p class="sub">Número de ensayos que se iniciaron (visita de inicio) y que se cerraron cada año</p><div class="legend" id="legIC"></div><div class="svgbox" id="chIC"></div>
-        <details class="tbl"><summary>Ver como tabla</summary><div class="tblwrap" id="tbIC"></div></details></div>
+      <div class="card chart"><h3>Ensayos activos por área</h3><p class="sub">Ensayos iniciados y no cerrados, y cuántos tienen ya pacientes incluidos desde 2023. No depende del año.</p><div class="legend" id="legAct"></div><div class="bars" id="chAct"></div></div>
+      <div class="card chart"><h3>Ensayos nuevos y cerrados por año</h3><p class="sub">Número de ensayos que se iniciaron (visita de inicio) y que se cerraron cada año</p><div class="legend" id="legIC"></div><div class="svgbox" id="chIC"></div></div>
       <div class="card chart"><h3>Tiempo hasta el primer paciente</h3><p class="sub" id="subTpp">Días desde la visita de inicio hasta el primer paciente incluido. Cada punto es un ensayo; la raya marca la mediana del año.</p><div class="svgbox" id="chTpp"></div>
-        <details class="tbl"><summary>Ver como tabla</summary><div class="tblwrap" id="tbTpp"></div></details></div>
+        <details class="tbl"><summary>Ver mínimo y máximo por año</summary><div class="tblwrap" id="tbTpp"></div></details></div>
     </div>
   </section>
 
@@ -481,6 +475,7 @@ footer { margin-top:3rem; padding:2rem 16px; text-align:center; font-size:.85rem
   }
 
   function table(id, head, rows) {
+    if (!document.getElementById(id)) return;
     var t = el("table"), h = el("tr");
     head.forEach(function (c, i) { var th = el("th", null, c); if (!i) th.style.textAlign = "left"; h.appendChild(th); });
     var thead = el("thead"); thead.appendChild(h); t.appendChild(thead);
@@ -526,7 +521,11 @@ footer { margin-top:3rem; padding:2rem 16px; text-align:center; font-size:.85rem
   function boxW(id) { var b = document.getElementById(id); return Math.max(260, b.clientWidth || 520); }
   function niceMax(v, n) { if (v <= 0) return n || 4; var step = Math.pow(10, Math.floor(Math.log10(v / (n || 4)))); var m = [1, 2, 2.5, 5, 10].map(function (k) { return k * step; }).filter(function (s) { return s * (n || 4) >= v; })[0]; return m * (n || 4); }
   function median(arr) { if (!arr.length) return null; var s = arr.slice().sort(function (a, b) { return a - b; }), m = Math.floor(s.length / 2); return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; }
-  function heatBg(v, max) { if (!v) return { bg: "color-mix(in oklab, var(--line) 45%, var(--surface))", tx: "var(--text-2)" }; var p = Math.round(12 + 88 * v / max); return { bg: "color-mix(in oklab, var(--heat) " + p + "%, var(--surface))", tx: p >= 55 ? "var(--heat-hi)" : "var(--text)" }; }
+  function heatBg(v, max) {
+    if (!v) return { bg: "transparent", tx: "var(--text-2)" };
+    var t = Math.min(1, v / max) * 4, i = Math.min(3, Math.floor(t)), f = Math.round((t - i) * 100);
+    return { bg: "color-mix(in oklab, var(--h" + (i + 1) + ") " + f + "%, var(--h" + i + "))", tx: t >= 2.4 ? "var(--heat-hi)" : "var(--text)" };
+  }
 
   // rows:[{label, dim, onclick}], cols:[{label, dim, onclick}], val(r,c), tipf(r,c,v)
   function heatmap(id, rows, cols, val, tipf, cellClick, labW) {
