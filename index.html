@@ -158,16 +158,16 @@ footer { margin-top:3rem; padding:2rem 16px; text-align:center; font-size:.85rem
     <div class="card kpi"><div class="n" data-k="pacientes_total">428</div><div class="l">pacientes incluidos en ensayos (2023–2026)</div></div>
     <div class="card kpi"><div class="n" data-k="ensayos_activos">168</div><div class="l">ensayos activos en la unidad</div></div>
     <div class="card kpi"><div class="n" data-k="ensayos_pendientes">34</div><div class="l">ensayos pendientes de abrir</div></div>
-    <div class="card kpi"><div class="n">7</div><div class="l">áreas tumorales, de fase I a fase III</div></div>
+    <div class="card kpi"><div class="n" id="nAbiertos">78</div><div class="l">ensayos con reclutamiento abierto, de fase I a fase III</div></div>
   </div>
   <div class="areas" aria-label="Áreas">
-    <span class="chip">Digestivo</span><span class="chip">Genitourinario</span><span class="chip">Pulmón</span><span class="chip">Mama</span><span class="chip">Ginecológico</span><span class="chip">Cabeza y cuello</span><span class="chip">Melanoma y piel</span><span class="chip">Fase I / tumores sólidos</span>
+    <span class="chip">Digestivo</span><span class="chip">Genitourinario</span><span class="chip">Pulmón</span><span class="chip">Mama</span><span class="chip">Ginecológico</span><span class="chip">Cabeza y cuello</span><span class="chip">Melanoma y piel</span><span class="chip">Cerebrales</span><span class="chip">Fase I / tumores sólidos</span>
   </div>
 
   <!-- ENSAYOS ABIERTOS -->
   <section id="ensayos">
     <h2>Ensayos abiertos</h2>
-    <p class="lead">Ensayos con reclutamiento abierto. Filtra por patología, fase o biomarcador, o busca por código, fármaco o población. Los criterios completos de inclusión están en el registro de cada ensayo.</p>
+    <p class="lead">Ensayos y estudios con reclutamiento abierto según nuestras newsletters más recientes. Filtra por patología, fase o biomarcador, o busca por nombre, código, fármaco o población. Los criterios completos de inclusión están en el registro de cada ensayo.</p>
     <div class="filters">
       <div class="q"><label for="q">Buscar</label><input id="q" type="search" placeholder="Código, fármaco, población…"></div>
       <div><label for="fArea">Patología</label><select id="fArea"><option value="">Todas</option></select></div>
@@ -362,11 +362,13 @@ footer { margin-top:3rem; padding:2rem 16px; text-align:center; font-size:.85rem
   function trialCard(t) {
     var c = el("article", "trial");
     var head = el("div", "head");
-    head.appendChild(el("h3", null, t.nombre && t.nombre !== t.codigo ? t.codigo + " · " + t.nombre : (t.codigo || t.nombre || "")));
+    var title = [t.nombre, t.codigo && t.codigo !== t.nombre ? t.codigo : null].filter(Boolean).join(" · ");
+    head.appendChild(el("h3", null, title));
     if (t.estado) { head.appendChild(el("span", "tag st-" + t.estado, ST_LABEL[t.estado] || t.estado)); }
     c.appendChild(head);
     var meta = el("div", "meta");
-    [t.area, t.subtipo, t.contexto, t.fase].forEach(function (x) { if (x) meta.appendChild(el("span", "tag", x)); });
+    if (t.tipo_estudio === "observacional") meta.appendChild(el("span", "tag", "Observacional"));
+    [t.area, t.subtipo !== t.area ? t.subtipo : null, t.contexto, t.cohorte, t.fase].forEach(function (x) { if (x) meta.appendChild(el("span", "tag", x)); });
     bioList(t).forEach(function (b) { meta.appendChild(el("span", "tag", b)); });
     c.appendChild(meta);
     if (t.poblacion) { var p = el("p"); p.appendChild(el("span", "k", "Población: ")); p.appendChild(document.createTextNode(t.poblacion)); c.appendChild(p); }
@@ -393,6 +395,7 @@ footer { margin-top:3rem; padding:2rem 16px; text-align:center; font-size:.85rem
       if (q) { var hay = norm([t.codigo, t.nombre, t.area, t.subtipo, t.contexto, t.fase, t.poblacion, t.intervencion, bioList(t).join(" ")].join(" ")); if (hay.indexOf(q) < 0) return false; }
       return true;
     });
+    document.getElementById("nAbiertos").textContent = TRIALS.filter(function (t) { return t.estado === "abierto"; }).length;
     document.getElementById("count").textContent = open.length ? shown.length + " de " + open.length + " ensayos" : "";
     if (!open.length) { list.appendChild(el("div", "empty", "El listado de ensayos se está actualizando. Mientras tanto, escríbenos y te indicamos los ensayos disponibles.")); return; }
     if (!shown.length) { list.appendChild(el("div", "empty", "Ningún ensayo coincide con estos filtros.")); return; }
