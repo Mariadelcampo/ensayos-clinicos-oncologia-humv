@@ -852,19 +852,26 @@ footer { margin-top:3rem; padding:2rem 16px; text-align:center; font-size:.85rem
     var a = ACT, Y = a.years[a.years.length - 1];
     var areaColsOf = function (list) { return list.map(function (x) { return AREA_COL[AREAS.indexOf(x)]; }); };
 
-    // KPIs: solo el año en curso
-    var Pk = a.P.filter(function (r) { return r.anio === Y; });
+    // KPIs: año en curso, o los años marcados en el filtro del primer gráfico
+    var KY = FS.area.anio.length ? FS.area.anio.slice().sort() : [Y];
+    var inKY = function (y) { return KY.indexOf(y) >= 0; };
+    var yTxt = KY.length > 1 ? KY.slice(0, -1).join(", ") + " y " + KY[KY.length - 1] : KY[0];
+    var okAF = function (r) { return fok(FS.area, "area", r.area) && fok(FS.area, "fase", r.fase); };
+    var Pk = a.P.filter(function (r) { return inKY(r.anio) && okAF(r); });
     var EA0 = a.E.filter(function (r) { return r.estado === "activo"; });
-    var newY = sum(a.E.filter(function (r) { return r.anio_inicio === Y; }));
-    var tY = (a.T || []).filter(function (r) { return r.anio_inicio === Y; }).map(function (r) { return r.dias; });
-    var K = [["kPac", sum(Pk)], ["kNew", newY], ["kAct", sum(EA0)], ["kIni", Math.round(median(tY) || 0)]];
-    document.getElementById("kPacL").textContent = "pacientes incluidos en " + Y;
-    document.getElementById("kNewL").textContent = "ensayos nuevos en " + Y;
-    document.getElementById("kActL").textContent = "ensayos activos hoy";
-    document.getElementById("kIniL").textContent = "días de mediana hasta el primer paciente, ensayos de " + Y;
+    var newY = sum(a.E.filter(function (r) { return inKY(r.anio_inicio) && okAF(r); }));
+    var tY = (a.T || []).filter(function (r) { return inKY(r.anio_inicio) && okAF(r); }).map(function (r) { return r.dias; });
+    var K = [["kPac", sum(Pk)], ["kNew", newY], ["kAct", sum(EA0.filter(okAF))], ["kIni", Math.round(median(tY) || 0)]];
+    document.getElementById("kPacL").textContent = "pacientes incluidos en " + yTxt;
+    document.getElementById("kNewL").textContent = "ensayos nuevos en " + yTxt;
+    var afTxt = FS.area.area.concat(FS.area.fase); document.getElementById("kActL").textContent = "ensayos activos hoy" + (afTxt.length ? " (" + afTxt.join(", ") + ")" : "");
+    if (afTxt.length) { document.getElementById("kPacL").textContent += " (" + afTxt.join(", ") + ")"; document.getElementById("kNewL").textContent += " (" + afTxt.join(", ") + ")"; }
+    document.getElementById("kIniL").textContent = "días de mediana hasta el primer paciente, ensayos de " + yTxt;
     var visible = document.getElementById("actividad").classList.contains("on");
-    if (!ROLLED && visible) { ROLLED = true; K.forEach(function (k) { rollTo(k[0], k[1]); }); }
-    else if (!ROLLED) K.forEach(function (k) { document.getElementById(k[0]).textContent = fmt(k[1]); });
+    if (visible) {
+      K.forEach(function (k) { var n = document.getElementById(k[0]); if (n.getAttribute("data-v") !== String(k[1])) { n.setAttribute("data-v", k[1]); rollTo(k[0], k[1]); } });
+      ROLLED = true;
+    } else if (!ROLLED) K.forEach(function (k) { document.getElementById(k[0]).textContent = fmt(k[1]); });
 
     // 1. Por área (columnas agrupadas por año, como el dashboard)
     var F1 = FS.area;
