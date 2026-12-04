@@ -672,20 +672,6 @@
   "tipo_estudio": "ensayo"
  },
  {
-  "id": "seaclif",
-  "codigo": "D9520C00001",
-  "nombre": "SEACLIF",
-  "area": "Genitourinario",
-  "subtipo": "Próstata",
-  "contexto": "Metastásico",
-  "fase": "Fase I/IIa",
-  "poblacion": "Cáncer de próstata metastásico",
-  "intervencion": "AZD0516 en monoterapia y en combinación con otros antineoplásicos",
-  "estado": "pausado",
-  "enlace": "https://clinicaltrials.gov/study/NCT07181161",
-  "tipo_estudio": "ensayo"
- },
- {
   "eu_ct": "2026-527606-21-00",
   "enlace_eu": "https://euclinicaltrials.eu/search-for-clinical-trials/?lang=es&EUCT=2026-527606-21-00",
   "id": "embold-prostate-304",
@@ -865,7 +851,7 @@
   "contexto": "1ª línea avanzado/metastásico",
   "biomarcador": "HLA-A*02:01",
   "poblacion": "Melanoma avanzado estadio III o IV positivo para HLA-A*02:01",
-  "intervencion": "Brenetafusp 40 o 160 mcg + nivolumab vs nivolumab",
+  "intervencion": "Brenetafusp 40 o 160 mg + nivolumab vs nivolumab",
   "estado": "abierto",
   "tipo_estudio": "ensayo"
  },
@@ -955,10 +941,17 @@
   "tipo_estudio": "ensayo"
  },
  {
+  "eu_ct": "2025-522996-27-00",
+  "enlace_eu": "https://euclinicaltrials.eu/search-for-clinical-trials/?lang=es&EUCT=2025-522996-27-00",
   "id": "illumine",
+  "codigo": "GORTEC 2024-04",
   "nombre": "ILLUMINE",
-  "area": "Melanoma y piel",
-  "subtipo": "Melanoma",
+  "area": "Cabeza y cuello",
+  "subtipo": "Carcinoma escamoso",
+  "contexto": "1ª línea recurrente o metastásico",
+  "fase": "Fase III",
+  "poblacion": "Carcinoma escamoso de cabeza y cuello recurrente o metastásico en primera línea",
+  "intervencion": "Ivonescimab solo o con ligufalimab vs pembrolizumab",
   "estado": "proxima_apertura",
   "tipo_estudio": "ensayo"
  },
@@ -1191,7 +1184,7 @@
   "biomarcador": "HER2+",
   "poblacion": "Cáncer colorrectal metastásico HER2+",
   "intervencion": "Tucatinib + trastuzumab + mFOLFOX6 vs mFOLFOX6 ± cetuximab o bevacizumab",
-  "estado": "abierto",
+  "estado": "pausado",
   "enlace": "https://clinicaltrials.gov/study/NCT05253651",
   "tipo_estudio": "ensayo"
  },
@@ -1234,7 +1227,7 @@
   "biomarcador": "MSS",
   "poblacion": "Cáncer colorrectal metastásico con estabilidad de microsatélites",
   "intervencion": "Quimioterapia estándar + bevacizumab ± INCA33890",
-  "estado": "proxima_apertura",
+  "estado": "abierto",
   "enlace": "https://clinicaltrials.gov/study/NCT07284849",
   "tipo_estudio": "ensayo"
  },
