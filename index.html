@@ -391,9 +391,8 @@ footer { margin-top:3rem; padding:2rem 16px; text-align:center; font-size:.85rem
       <div class="card chart"><h3>Pacientes incluidos por mes</h3><p class="sub" id="subMes">Número de pacientes incluidos cada mes, por área</p>
         <div class="cbody"><div class="cmain"><div class="legend" id="legMes"></div><div class="svgbox" id="chMes"></div></div><aside class="fpanel" id="fpMes"></aside></div></div>
       <div class="card chart"><h3>Pacientes incluidos por ensayo</h3><p class="sub" id="subEns">Los 12 ensayos con más pacientes</p>
-        <div class="cbody"><div class="cmain"><div class="legend" id="legEns"></div><div class="bars" id="chEns"></div><button type="button" class="linkbtn" id="btnEns">Ver todos</button></div><aside class="fpanel" id="fpEns"></aside></div></div>
-      <div class="card chart"><h3>Media de pacientes por ensayo</h3><p class="sub" id="subMed">Pacientes incluidos entre el número de ensayos con algún paciente, por área</p>
-        <div class="cbody"><div class="cmain"><div class="svgbox" id="chMed"></div></div><aside class="fpanel" id="fpMed"></aside></div></div>
+        <div class="cbody"><div class="cmain"><div class="bars" id="chEns"></div><button type="button" class="linkbtn" id="btnEns">Ver todos</button></div><aside class="fpanel" id="fpEns"></aside></div></div>
+      
       <div class="card chart"><h3>Ensayos activos por área</h3><p class="sub">Ensayos iniciados y no cerrados, y cuántos tienen ya pacientes incluidos desde 2023</p>
         <div class="cbody"><div class="cmain"><div class="legend" id="legAct"></div><div class="bars" id="chAct"></div></div><aside class="fpanel" id="fpAct"></aside></div></div>
       <div class="card chart"><h3>Ensayos nuevos y cerrados por año</h3><p class="sub">Número de ensayos que se iniciaron (visita de inicio) y que se cerraron cada año</p>
@@ -804,7 +803,7 @@ footer { margin-top:3rem; padding:2rem 16px; text-align:center; font-size:.85rem
   // ---- filtros por gráfico (segmentadores a la derecha) ----
   var FS = {
     area: { anio: [], fase: [], area: [] }, mes: { anio: [], area: [] }, fase: { area: [] },
-    ens: { anio: [], area: [] }, med: { anio: [], fase: [] }, act: { fase: [] }, ic: { area: [] }, tpp: { area: [], fase: [] }
+    ens: { anio: [], area: [] }, act: { fase: [] }, ic: { area: [] }, tpp: { area: [], fase: [] }
   };
   function fok(st, dim, v) { var s = st[dim]; return !s || !s.length || s.indexOf(v) >= 0; }
   // groups: [[dim, title, values, colors?]]
@@ -922,25 +921,10 @@ footer { margin-top:3rem; padding:2rem 16px; text-align:center; font-size:.85rem
     document.getElementById("subEns").textContent = (ENS_ALL ? "Todos los ensayos (" + ens.length + ")" : "Los " + Math.min(12, ens.length) + " ensayos con más pacientes, de " + ens.length) + " · " + selTxt(F4.anio, a.years[0] + "–" + Y);
     document.getElementById("btnEns").textContent = ENS_ALL ? "Ver solo los 12 primeros" : "Ver todos";
     document.getElementById("btnEns").hidden = ens.length <= 12;
-    var shownE = ens.slice(0, lim), aInE = AREAS.filter(function (ar) { return shownE.some(function (e) { return eArea[e] === ar; }); });
-    legend("legEns", aInE, areaColsOf(aInE));
+    var shownE = ens.slice(0, lim), XN = a.ens_excel || {};
     bars("chEns", shownE.map(function (e) {
-      return { label: e, parts: [{ name: eArea[e], value: byE[e], col: AREA_COL[AREAS.indexOf(eArea[e])], tip: e + " · " + eArea[e] + ": " + fmt(byE[e]) + " pacientes" }] };
+      return { label: XN[e] || e, parts: [{ name: eArea[e], value: byE[e], col: AREA_COL[AREAS.indexOf(eArea[e])], tip: e + " · " + eArea[e] + ": " + fmt(byE[e]) + " pacientes" }] };
     }));
-
-    // 5. Media de pacientes por ensayo (piruleta)
-    var F5 = FS.med;
-    fpanel("fpMed", "med", [["anio", "Año", a.years], ["fase", "Fase", FASES]]);
-    var P5 = a.P.filter(function (r) { return fok(F5, "anio", r.anio) && fok(F5, "fase", r.fase); });
-    document.getElementById("subMed").textContent = "Pacientes incluidos entre el número de ensayos con algún paciente, por área · " + selTxt(F5.anio, a.years[0] + "–" + Y);
-    var medRows = AREAS.map(function (ar) {
-      var rs = P5.filter(function (r) { return r.area === ar; }), n = sum(rs), k = Object.keys(by(rs, "ensayo")).length;
-      return { ar: ar, n: n, k: k, v: k ? Math.round(n / k * 10) / 10 : 0 };
-    }).filter(function (x) { return x.k; }).sort(function (x, y) { return y.v - x.v; });
-    var allN = sum(P5), allK = Object.keys(by(P5, "ensayo")).length;
-    lollipop("chMed", medRows.map(function (x) {
-      return { label: x.ar, value: x.v, col: AREA_COL[AREAS.indexOf(x.ar)], tip: x.ar + ": " + fmt(x.n) + " pacientes en " + fmt(x.k) + " ensayos (" + x.v.toLocaleString("es-ES") + " por ensayo)" };
-    }), allK ? allN / allK : 0, "media " + (allK ? (allN / allK).toLocaleString("es-ES", { maximumFractionDigits: 1 }) : "–"));
 
     // 7. Activos por área (con / sin pacientes)
     fpanel("fpAct", "act", [["fase", "Fase", FASES]]);
