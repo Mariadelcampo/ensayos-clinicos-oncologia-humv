@@ -81,6 +81,18 @@ h2 { color: var(--text); font-size:1.5rem; margin:0 0 .35rem; }
 .st-proxima_apertura { background: var(--badge-soon-bg); color: var(--badge-soon-tx); }
 .st-pausado { background: var(--badge-pause-bg); color: var(--badge-pause-tx); }
 .trial p { margin:.2rem 0; font-size:.95rem; }
+details.trial { padding:0; }
+details.trial > summary { list-style:none; cursor:pointer; padding:.85rem 1.1rem; }
+details.trial > summary::-webkit-details-marker { display:none; }
+details.trial > summary h3::before { content:"▸"; display:inline-block; width:1rem; color: var(--text-2); transition: transform .15s; }
+details.trial[open] > summary h3::before { transform: rotate(90deg); }
+details.trial .body { padding:0 1.1rem 1rem 2.1rem; }
+.quick { display:flex; flex-wrap:wrap; gap:.5rem; }
+.quick button { font: inherit; font-size:.92rem; cursor:pointer; border:1px solid var(--line); background: var(--surface); color: var(--text); border-radius:999px; padding:.45rem .9rem; }
+.quick button:hover { border-color: var(--accent); color: var(--accent); }
+.quick button b { font-weight:600; margin-left:.3rem; color: var(--text-2); }
+.linkbtn { font: inherit; background:none; border:none; color: var(--accent); cursor:pointer; padding:0; text-decoration: underline; }
+details.soonwrap > summary { cursor:pointer; color: var(--accent); font-weight:600; margin-bottom:.75rem; }
 .trial .k { color: var(--text-2); }
 .empty { padding:1.5rem; text-align:center; color: var(--text-2); background: var(--surface); border:1px dashed var(--line); border-radius:10px; }
 .steps { counter-reset: s; display:grid; gap:1rem; grid-template-columns: repeat(auto-fit, minmax(230px,1fr)); }
@@ -355,26 +367,32 @@ footer { margin-top:3rem; padding:2rem 16px; text-align:center; font-size:.85rem
 
   // ---- Ensayos ----
   var TRIALS = [];
+  var SHOW_ALL = false;
   var ST_LABEL = { abierto: "Abierto", proxima_apertura: "Próxima apertura", pausado: "Pausado temporalmente" };
   function norm(s) { return (s || "").toString().normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase(); }
   function bioList(t) { var b = t.biomarcador; if (!b) return []; return Array.isArray(b) ? b : String(b).split(/[;,]/).map(function (x) { return x.trim(); }).filter(Boolean); }
 
   function trialCard(t) {
-    var c = el("article", "trial");
+    var c = el("details", "trial");
+    var sum = el("summary");
     var head = el("div", "head");
     var title = [t.nombre, t.codigo && t.codigo !== t.nombre ? t.codigo : null].filter(Boolean).join(" · ");
     head.appendChild(el("h3", null, title));
     if (t.estado) { head.appendChild(el("span", "tag st-" + t.estado, ST_LABEL[t.estado] || t.estado)); }
-    c.appendChild(head);
+    sum.appendChild(head);
     var meta = el("div", "meta");
     if (t.tipo_estudio === "observacional") meta.appendChild(el("span", "tag", "Observacional"));
     [t.area, t.subtipo !== t.area ? t.subtipo : null, t.contexto, t.cohorte, t.fase].forEach(function (x) { if (x) meta.appendChild(el("span", "tag", x)); });
     bioList(t).forEach(function (b) { meta.appendChild(el("span", "tag", b)); });
-    c.appendChild(meta);
-    if (t.poblacion) { var p = el("p"); p.appendChild(el("span", "k", "Población: ")); p.appendChild(document.createTextNode(t.poblacion)); c.appendChild(p); }
-    if (t.intervencion) { var q = el("p"); q.appendChild(el("span", "k", "Tratamiento: ")); q.appendChild(document.createTextNode(t.intervencion)); c.appendChild(q); }
+    sum.appendChild(meta);
+    c.appendChild(sum);
+    var body = el("div", "body");
+    if (t.poblacion) { var p = el("p"); p.appendChild(el("span", "k", "Población: ")); p.appendChild(document.createTextNode(t.poblacion)); body.appendChild(p); }
+    if (t.intervencion) { var q = el("p"); q.appendChild(el("span", "k", "Tratamiento: ")); q.appendChild(document.createTextNode(t.intervencion)); body.appendChild(q); }
     var links = [[t.enlace, "ClinicalTrials.gov"], [t.enlace_eu, "Registro europeo" + (t.eu_ct ? " (" + t.eu_ct + ")" : "")]].filter(function (l) { return l[0] && /^https?:\/\//.test(l[0]); });
-    if (links.length) { var r = el("p"); r.appendChild(el("span", "k", "Registro: ")); links.forEach(function (l, i) { if (i) r.appendChild(document.createTextNode(" · ")); var a = el("a", null, l[1]); a.href = l[0]; a.rel = "noopener"; a.target = "_blank"; r.appendChild(a); }); c.appendChild(r); }
+    if (links.length) { var r = el("p"); r.appendChild(el("span", "k", "Registro: ")); links.forEach(function (l, i) { if (i) r.appendChild(document.createTextNode(" · ")); var a = el("a", null, l[1]); a.href = l[0]; a.rel = "noopener"; a.target = "_blank"; r.appendChild(a); }); body.appendChild(r); }
+    if (!body.childNodes.length) body.appendChild(el("p", "k", "Consulta los detalles con la unidad."));
+    c.appendChild(body);
     return c;
   }
 
@@ -397,7 +415,29 @@ footer { margin-top:3rem; padding:2rem 16px; text-align:center; font-size:.85rem
       return true;
     });
     document.getElementById("nAbiertos").textContent = TRIALS.filter(function (t) { return t.estado === "abierto"; }).length;
-    document.getElementById("count").textContent = open.length ? shown.length + " de " + open.length + " ensayos" : "";
+    var active = !!(q || fa || ff || fb || SHOW_ALL);
+    var countEl = document.getElementById("count"); countEl.innerHTML = "";
+    if (open.length && !active) {
+      countEl.textContent = "Hay " + open.length + " ensayos en el listado. Elige una patología, una fase o un biomarcador, o escribe en el buscador, para ver los que encajan. ";
+      var all = el("button", "linkbtn", "Ver todos"); all.type = "button";
+      all.addEventListener("click", function () { SHOW_ALL = true; renderTrials(); });
+      countEl.appendChild(all);
+      var quick = el("div", "quick");
+      uniq(open.map(function (t) { return t.area; })).forEach(function (a) {
+        var b = el("button", null, a); b.type = "button";
+        b.appendChild(el("b", null, String(open.filter(function (t) { return t.area === a; }).length)));
+        b.addEventListener("click", function () { document.getElementById("fArea").value = a; renderTrials(); });
+        quick.appendChild(b);
+      });
+      list.appendChild(quick);
+      return;
+    }
+    if (open.length) {
+      countEl.textContent = shown.length + " de " + open.length + " ensayos. Pulsa en un ensayo para ver la población, el tratamiento y el registro. ";
+      var clr = el("button", "linkbtn", "Quitar filtros"); clr.type = "button";
+      clr.addEventListener("click", function () { SHOW_ALL = false; ["q", "fArea", "fFase", "fBio"].forEach(function (id) { document.getElementById(id).value = ""; }); renderTrials(); });
+      countEl.appendChild(clr);
+    }
     if (!open.length) { list.appendChild(el("div", "empty", "El listado de ensayos se está actualizando. Mientras tanto, escríbenos y te indicamos los ensayos disponibles.")); return; }
     if (!shown.length) { list.appendChild(el("div", "empty", "Ningún ensayo coincide con estos filtros.")); return; }
     shown.forEach(function (t) { list.appendChild(trialCard(t)); });
@@ -412,8 +452,12 @@ footer { margin-top:3rem; padding:2rem 16px; text-align:center; font-size:.85rem
     renderTrials();
     var soon = TRIALS.filter(function (t) { return t.estado === "proxima_apertura"; });
     var sl = document.getElementById("soonList");
-    if (!soon.length) sl.appendChild(el("div", "empty", "No hay próximas aperturas anunciadas en este momento."));
-    soon.forEach(function (t) { sl.appendChild(trialCard(t)); });
+    if (!soon.length) { sl.appendChild(el("div", "empty", "No hay próximas aperturas anunciadas en este momento.")); return; }
+    var wrap = el("details", "soonwrap");
+    wrap.appendChild(el("summary", null, "Ver las " + soon.length + " próximas aperturas"));
+    var inner = el("div", "trials");
+    soon.sort(function (a, b) { return (a.area || "").localeCompare(b.area || "", "es"); }).forEach(function (t) { inner.appendChild(trialCard(t)); });
+    wrap.appendChild(inner); sl.appendChild(wrap);
   }
 
   fetch("data/actividad.json").then(function (r) { return r.json(); }).then(renderActividad).catch(function () {});
