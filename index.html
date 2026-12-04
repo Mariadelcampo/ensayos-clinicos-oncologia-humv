@@ -5,6 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Ensayos Clínicos Oncología HUMV</title>
 <meta name="description" content="Unidad de Ensayos Clínicos de Oncología Médica del Hospital Universitario Marqués de Valdecilla (Santander): ensayos abiertos, cómo derivar pacientes y actividad de la unidad.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
 <style>
 :root {
   color-scheme: light;
@@ -19,6 +22,7 @@
   --brand-line: #B7CCDB;
   --accent: #45677F;
   --btn-bg: #3E3C41; --btn-tx: #F1F1F3;
+  --lead: #5E7F99;
   --badge-open-bg: #E1F3E6; --badge-open-tx: #11592A;
   --badge-soon-bg: #FFF1D6; --badge-soon-tx: #7A4A00;
   --badge-pause-bg: #EDEDED; --badge-pause-tx: #4A4A4A;
@@ -29,7 +33,7 @@
   :root:not([data-theme="light"]) {
     color-scheme: dark;
     --bg:#1C1B1F; --surface:#26252A; --surface-2:#30363F; --text:#F1F1F3; --text-2:#B5B3BA; --line:#3A3941;
-    --brand:#2A2F37; --brand-ink:#F1F1F3; --brand-line:#B7CCDB; --accent:#B7CCDB; --btn-bg:#B7CCDB; --btn-tx:#3E3C41;
+    --brand:#2A2F37; --brand-ink:#F1F1F3; --brand-line:#B7CCDB; --accent:#B7CCDB; --btn-bg:#B7CCDB; --btn-tx:#3E3C41; --lead:#B7CCDB;
     --badge-open-bg:#173A24; --badge-open-tx:#9BE0B0; --badge-soon-bg:#3D2E10; --badge-soon-tx:#F5CF85; --badge-pause-bg:#2E2E2E; --badge-pause-tx:#CFCFCF;
     --s1:#338ced; --s2:#e76624; --s3:#00a888; --s4:#d28e05; --s5:#e24d8b; --s6:#0aac23; --s7:#9887ef;
     --p1:#9dc8f7; --p2:#338ced; --p3:#1757ac;
@@ -38,20 +42,20 @@
 :root[data-theme="dark"] {
   color-scheme: dark;
   --bg:#1C1B1F; --surface:#26252A; --surface-2:#30363F; --text:#F1F1F3; --text-2:#B5B3BA; --line:#3A3941;
-  --brand:#2A2F37; --brand-ink:#F1F1F3; --brand-line:#B7CCDB; --accent:#B7CCDB; --btn-bg:#B7CCDB; --btn-tx:#3E3C41;
+  --brand:#2A2F37; --brand-ink:#F1F1F3; --brand-line:#B7CCDB; --accent:#B7CCDB; --btn-bg:#B7CCDB; --btn-tx:#3E3C41; --lead:#B7CCDB;
   --badge-open-bg:#173A24; --badge-open-tx:#9BE0B0; --badge-soon-bg:#3D2E10; --badge-soon-tx:#F5CF85; --badge-pause-bg:#2E2E2E; --badge-pause-tx:#CFCFCF;
   --s1:#338ced; --s2:#e76624; --s3:#00a888; --s4:#d28e05; --s5:#e24d8b; --s6:#0aac23; --s7:#9887ef;
   --p1:#9dc8f7; --p2:#338ced; --p3:#1757ac;
 }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: 64px; }
-body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--text); background: var(--bg); line-height: 1.55; }
+body { margin:0; font-family: "Lato", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--text); background: var(--bg); line-height: 1.55; }
 a { color: var(--accent); }
 header.hero { background: var(--brand); color: var(--brand-ink); padding: 3.25rem 0 2.75rem; border-bottom: 4px solid var(--brand-line); }
 .hero .eyebrow { font-size:.8rem; letter-spacing:.12em; text-transform:uppercase; color: var(--text-2); margin:0 0 .9rem; opacity:1; }
 .wrap { max-width: 1100px; margin: 0 auto; padding: 0 16px; }
 .hero h1 { margin: 0 0 .9rem; font-size: clamp(1.8rem, 4.5vw, 2.8rem); line-height: 1.12; font-weight: 700; letter-spacing: -.01em; }
-.hero h1 span { display:block; font-weight: 400; color: var(--text-2); }
+.hero h1 span { display:block; font-weight: 300; color: var(--text-2); }
 .hero p { margin: 0; font-size: 1.05rem; max-width: 42rem; color: var(--brand-ink); }
 .hero .cta { display:flex; gap:.75rem; flex-wrap:wrap; margin-top:1.5rem; }
 .btn { display:inline-block; padding:.65rem 1.1rem; border-radius:8px; font-weight:600; text-decoration:none; }
@@ -63,7 +67,7 @@ nav.top a { display:block; padding:.85rem 0; color: var(--text-2); text-decorati
 nav.top a:hover { color: var(--accent); }
 section { padding: 2.5rem 0 1rem; }
 h2 { color: var(--text); font-size:1.5rem; margin:0 0 .35rem; }
-.lead { color: var(--text-2); margin:0 0 1.25rem; max-width: 48rem; }
+.lead { color: var(--lead); font-weight:700; font-size:1.08rem; line-height:1.5; margin:0 0 1.25rem; max-width: 48rem; }
 .card { background: var(--surface); border:1px solid var(--line); border-radius:12px; padding:1.25rem; }
 .grid { display:grid; gap:1rem; }
 .kpis { grid-template-columns: repeat(auto-fit, minmax(180px,1fr)); margin-top:1.5rem; }
