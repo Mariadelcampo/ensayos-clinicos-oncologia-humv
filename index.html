@@ -850,7 +850,7 @@ footer { margin-top:3rem; padding:2rem 16px; text-align:center; font-size:.85rem
     document.getElementById("kPacL").textContent = "pacientes incluidos en " + Y;
     document.getElementById("kEnsPacL").textContent = "ensayos con pacientes incluidos en " + Y;
     document.getElementById("kNewL").textContent = "ensayos nuevos en " + Y;
-    document.getElementById("kActL").textContent = "ensayos activos hoy, " + fmt(sum(EA0.filter(function (r) { return r.con_pac; }))) + " ya con pacientes";
+    document.getElementById("kActL").textContent = "ensayos activos hoy";
     document.getElementById("kIniL").textContent = "días de mediana hasta el primer paciente, ensayos de " + Y;
     var visible = document.getElementById("actividad").classList.contains("on");
     if (!ROLLED && visible) { ROLLED = true; K.forEach(function (k) { rollTo(k[0], k[1]); }); }
