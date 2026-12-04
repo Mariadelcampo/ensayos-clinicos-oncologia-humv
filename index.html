@@ -384,7 +384,6 @@ footer { margin-top:3rem; padding:2rem 16px; text-align:center; font-size:.85rem
   <!-- ACTIVIDAD -->
   <section class="view" id="actividad">
     <h2>Actividad de la Unidad de Ensayos de Oncología Médica del HUMV</h2>
-    <p class="lead">Pacientes incluidos en ensayos clínicos desde 2023 y ensayos de la unidad. Cada gráfico tiene sus propios filtros a la derecha. <span id="nota2026"></span></p>
     <div class="grid kpis act-kpis">
       <div class="card kpi"><div class="n roll" id="kPac">–</div><div class="l" id="kPacL">pacientes incluidos</div></div>
       <div class="card kpi"><div class="n roll" id="kNew">–</div><div class="l" id="kNewL">ensayos nuevos</div></div>
@@ -985,7 +984,7 @@ footer { margin-top:3rem; padding:2rem 16px; text-align:center; font-size:.85rem
 
   function renderActividad(a) {
     document.querySelectorAll("[data-k]").forEach(function (n) { var k = n.getAttribute("data-k"); if (a[k] != null) n.textContent = fmt(a[k]); });
-    if (a.nota_2026) document.getElementById("nota2026").textContent = a.nota_2026 + ".";
+    if (a.nota_2026) if (document.getElementById("nota2026")) document.getElementById("nota2026").textContent = a.nota_2026 + ".";
     var rowsOf = function (cols, data) { return data.map(function (r) { var o = {}; cols.forEach(function (c, i) { o[c] = r[i]; }); return o; }); };
     a.P = rowsOf(a.pac_cols, a.pac);
     a.E = rowsOf(a.ens_cols, a.ens);
