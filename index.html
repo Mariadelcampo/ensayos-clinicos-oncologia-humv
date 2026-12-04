@@ -121,6 +121,13 @@ details.trial .body { padding:0 1.1rem 1rem 2.1rem; }
 .acc-item[open] > summary::before { content:"\2212"; }
 .acc-item > summary:hover { color: var(--text); }
 .acc-body { padding: .25rem 0 2rem 2.2rem; }
+.proc { list-style:none; counter-reset:p; margin:0 0 1.5rem; padding:0; max-width:48rem; }
+.proc li { counter-increment:p; position:relative; padding:0 0 1.1rem 3rem; }
+.proc li::before { content: counter(p); position:absolute; left:0; top:.1rem; width:2rem; height:2rem; border-radius:50%; border:1px solid var(--brand-line); color: var(--accent); display:grid; place-items:center; font-size:.95rem; }
+.proc h3 { margin:0 0 .25rem; font-size:1.02rem; font-weight:700; color: var(--text); }
+.proc p { margin:0; color: var(--text-2); line-height:1.7; }
+.derivar .contacts { max-width:48rem; }
+.thanks { color: var(--text-2); font-style: italic; margin-top:1.25rem; }
 @media (max-width: 760px) { .acc-body { padding-left: 0; } }
 .trial .k { color: var(--text-2); }
 .empty { padding:1.5rem; text-align:center; color: var(--text-2); background: var(--surface); border:1px dashed var(--line); border-radius:10px; }
@@ -230,23 +237,24 @@ footer { margin-top:3rem; padding:2rem 16px; text-align:center; font-size:.85rem
     <div class="trials" id="soonList"></div>
     </div>
   </details>
-  </div>
-
-  <!-- DERIVAR -->
-  <section id="derivar">
-    <h2>Cómo derivar un paciente</h2>
-    <p class="lead">Para iniciar la derivación de un paciente al HUMV para participar en un ensayo basta con enviar un correo a la unidad.</p>
-    <div class="steps">
-      <div class="card step"><h3>Identifica el ensayo</h3><p>Consulta el listado de ensayos con reclutamiento abierto o escríbenos con el diagnóstico, la línea de tratamiento y los biomarcadores conocidos.</p></div>
-      <div class="card step"><h3>Envía un correo</h3><p>Escribe a la coordinadora o a la oncóloga de contacto. No incluyas datos identificativos del paciente en el primer correo.</p></div>
-      <div class="card step"><h3>Valoración</h3><p>El equipo revisa la elegibilidad preliminar y te propone una cita de valoración en la consulta del HUMV.</p></div>
-      <div class="card step"><h3>Seguimiento conjunto</h3><p>Si el paciente entra en el ensayo, te mantenemos informado de su evolución.</p></div>
-    </div>
+  <details class="acc-item" id="derivar">
+    <summary>Cómo derivar un paciente</summary>
+    <div class="acc-body derivar">
+    <p class="lead">Este es el procedimiento que seguimos para valorar a pacientes de otros hospitales y comunidades autónomas interesados en participar en alguno de nuestros ensayos clínicos con reclutamiento abierto.</p>
+    <ol class="proc">
+      <li><h3>Contacto del oncólogo responsable</h3><p>En primer lugar, debe ponerse en contacto con nosotros el oncólogo responsable del seguimiento del paciente o, en su defecto, el médico que lo atiende. Este profesional nos remitirá un informe detallado que incluya la historia clínica oncológica y no oncológica, los tratamientos recibidos, las analíticas recientes y los informes recientes de las pruebas de imagen disponibles, entre otra información relevante.</p></li>
+      <li><h3>Primera valoración</h3><p>Cada ensayo clínico establece unos requisitos específicos (criterios de inclusión y exclusión) que deben cumplirse para poder participar. A partir de la documentación clínica que nos faciliten, realizaremos una primera valoración para determinar si el paciente podría ser candidato a alguno de los ensayos que tenemos abiertos.</p></li>
+      <li><h3>Autorización de derivación</h3><p>Si, tras revisar toda la información disponible, consideramos que podemos ofrecerle alguna opción de participación, el oncólogo responsable deberá tramitar la correspondiente autorización de derivación a nuestro hospital.</p></li>
+    </ol>
     <div class="grid contacts">
       <div class="card contact"><h3>Dra. Yolanda Blanco</h3><p>Coordinadora de la unidad</p><p><a href="mailto:yolanda.blanco@idival.org">yolanda.blanco@idival.org</a></p></div>
       <div class="card contact"><h3>Dra. Itziar Gardeazabal</h3><p>Oncóloga médica</p><p><a href="mailto:Itziar.gardeazabal@scsalud.es">Itziar.gardeazabal@scsalud.es</a></p></div>
     </div>
-  </section>
+    <p class="thanks">Muchas gracias por contar con nosotros y por vuestro interés en nuestros ensayos clínicos.</p>
+    </div>
+  </details>
+  </div>
+
 
   <!-- ACTIVIDAD -->
   <section id="actividad">
