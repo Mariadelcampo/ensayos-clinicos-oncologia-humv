@@ -791,7 +791,7 @@ footer { margin-top:3rem; padding:2rem 16px; text-align:center; font-size:.85rem
 
   // ---- filtros por gráfico (segmentadores a la derecha) ----
   var FS = {
-    area: { anio: [], fase: [] }, mes: { anio: [], area: [] }, fase: { anio: [], area: [] },
+    area: { anio: [], fase: [], area: [] }, mes: { anio: [], area: [] }, fase: { anio: [], area: [] },
     ens: { anio: [], area: [] }, med: { anio: [], fase: [] }, act: { fase: [] }, ic: { area: [] }, tpp: { area: [], fase: [] }
   };
   function fok(st, dim, v) { var s = st[dim]; return !s || !s.length || s.indexOf(v) >= 0; }
@@ -856,7 +856,7 @@ footer { margin-top:3rem; padding:2rem 16px; text-align:center; font-size:.85rem
 
     // 1. Por área (columnas agrupadas por año, como el dashboard)
     var F1 = FS.area;
-    fpanel("fpArea", "area", [["anio", "Año", a.years], ["fase", "Fase", FASES]]);
+    fpanel("fpArea", "area", [["anio", "Año", a.years], ["area", "Área", AREAS, AREA_COL], ["fase", "Fase", FASES]]);
     var byYA = {};
     a.P.filter(function (r) { return fok(F1, "fase", r.fase); }).forEach(function (r) { var k = r.anio + "|" + r.area; byYA[k] = (byYA[k] || 0) + r.n; });
     var YCOL = ["--y1", "--y2", "--y3", "--y4"];
@@ -864,7 +864,7 @@ footer { margin-top:3rem; padding:2rem 16px; text-align:center; font-size:.85rem
     legend("legArea", ySer.map(function (s) { return s.name; }), ySer.map(function (s) { return s.col; }));
     var aTot = {}; AREAS.forEach(function (ar) { aTot[ar] = ySer.reduce(function (t, s) { return t + (byYA[s.key + "|" + ar] || 0); }, 0); });
     document.getElementById("subArea").textContent = "Número de pacientes de cada año" + (F1.fase.length ? ", " + selTxt(F1.fase) : "");
-    groupedCols("chArea", AREAS.slice().sort(function (x, y) { return aTot[y] - aTot[x]; }).map(function (ar) { return { label: ar, key: ar }; }),
+    groupedCols("chArea", AREAS.filter(function (x) { return fok(F1, "area", x); }).sort(function (x, y) { return aTot[y] - aTot[x]; }).map(function (ar) { return { label: ar, key: ar }; }),
       ySer, function (g, sr) { return byYA[sr.key + "|" + g.key] || 0; },
       function (g, sr, v) { return g.key + " · " + sr.key + ": " + fmt(v) + " pacientes"; });
 
