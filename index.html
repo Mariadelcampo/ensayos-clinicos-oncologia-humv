@@ -158,6 +158,26 @@ header.hero.compact h1 span::before { content: " · "; }
 .seg { height:100%; border-radius:0; position:relative; cursor:default; }
 .seg:first-child { border-top-left-radius:4px; border-bottom-left-radius:4px; }
 .seg:last-child { border-top-right-radius:4px; border-bottom-right-radius:4px; }
+.slicers { display:grid; grid-template-columns: auto 1fr; gap:.6rem 1rem; align-items:start; background: var(--surface); border:1px solid var(--line); border-radius:12px; padding:1rem 1.25rem; margin:1.25rem 0 0; }
+.sl { display:contents; }
+.slh { color: var(--text-2); font-size:.85rem; letter-spacing:.06em; text-transform:uppercase; padding-top:.4rem; }
+.slb { display:flex; flex-wrap:wrap; gap:.4rem; }
+.slb button { font: inherit; font-size:.88rem; cursor:pointer; border:1px solid var(--line); background: var(--surface); color: var(--text); border-radius:6px; padding:.35rem .75rem; transition: background .12s, border-color .12s; }
+.slb button:hover { border-color: var(--band); }
+.slb button[aria-pressed="true"] { background: var(--band); border-color: var(--band); color:#FFFFFF; font-weight:700; }
+.slclear { grid-column: 1 / -1; justify-self:start; font: inherit; font-size:.88rem; background:none; border:none; color: var(--accent); text-decoration:underline; cursor:pointer; padding:0; }
+.act-kpis { margin-top:1rem; grid-template-columns: repeat(auto-fit, minmax(150px,1fr)); }
+.cols { display:flex; align-items:flex-end; gap:6px; height:190px; padding-top:1rem; border-bottom:1px solid var(--line); }
+.col { flex:1 1 0; display:flex; flex-direction:column; justify-content:flex-end; align-items:stretch; height:100%; position:relative; min-width:0; }
+.col .grp { display:flex; align-items:flex-end; gap:2px; height:100%; }
+.col .cb { flex:1 1 0; border-radius:4px 4px 0 0; min-height:0; cursor:pointer; }
+.colx { display:flex; gap:6px; margin-top:.3rem; }
+.colx span { flex:1 1 0; text-align:center; font-size:.75rem; color: var(--text-2); white-space:nowrap; overflow:hidden; }
+.seg.click, .cb.click, .barrow.click { cursor:pointer; }
+.seg.dim, .cb.dim { opacity:.25; }
+.linkbtn { font: inherit; font-size:.85rem; background:none; border:none; color: var(--accent); text-decoration:underline; cursor:pointer; padding:0; margin-top:.75rem; }
+.empty { color: var(--text-2); font-size:.9rem; padding:.5rem 0; }
+@media (max-width: 560px) { .slicers { grid-template-columns: 1fr; } .slh { padding-top:0; } }
 #tip { position:fixed; pointer-events:none; background: var(--text); color: var(--bg); padding:.35rem .55rem; border-radius:6px; font-size:.8rem; opacity:0; transition:opacity .1s; z-index:50; }
 details.tbl { margin-top:.75rem; font-size:.85rem; }
 details.tbl summary { cursor:pointer; color: var(--accent); }
@@ -258,14 +278,32 @@ footer { margin-top:3rem; padding:2rem 16px; text-align:center; font-size:.85rem
   <!-- ACTIVIDAD -->
   <section class="view" id="actividad">
     <h2>Actividad de la unidad</h2>
-    <p class="lead">Pacientes incluidos en ensayos clínicos de 2023 a 2026, por año, área y fase. <span id="nota2026"></span></p>
+    <p class="lead">Pacientes incluidos en ensayos clínicos desde 2023 y ensayos de la unidad. Pulsa en los filtros, o en cualquier barra, para segmentar los datos. <span id="nota2026"></span></p>
+    <div class="slicers" id="slicers" aria-label="Filtros">
+      <div class="sl"><div class="slh">Año</div><div class="slb" id="slAnio"></div></div>
+      <div class="sl"><div class="slh">Área</div><div class="slb" id="slArea"></div></div>
+      <div class="sl"><div class="slh">Fase</div><div class="slb" id="slFase"></div></div>
+      <button type="button" class="slclear" id="slClear" hidden>Quitar filtros</button>
+    </div>
+    <div class="grid kpis act-kpis">
+      <div class="card kpi"><div class="n" id="kPac">–</div><div class="l">pacientes incluidos</div></div>
+      <div class="card kpi"><div class="n" id="kEnsPac">–</div><div class="l">ensayos con pacientes incluidos</div></div>
+      <div class="card kpi"><div class="n" id="kAct">–</div><div class="l">ensayos activos hoy</div></div>
+      <div class="card kpi"><div class="n" id="kIni">–</div><div class="l" id="kIniL">ensayos iniciados</div></div>
+    </div>
     <div class="grid charts">
       <div class="card chart"><h3>Pacientes incluidos por año y área</h3><p class="sub">Número de pacientes</p><div class="legend" id="legArea"></div><div class="bars" id="chArea"></div>
         <details class="tbl"><summary>Ver como tabla</summary><div class="tblwrap" id="tbArea"></div></details></div>
-      <div class="card chart"><h3>Pacientes incluidos por año y fase</h3><p class="sub">Número de pacientes</p><div class="legend" id="legFase"></div><div class="bars" id="chFase"></div>
+      <div class="card chart"><h3>Pacientes incluidos por mes</h3><p class="sub" id="subMes">Número de pacientes</p><div class="cols" id="chMes"></div>
+        <details class="tbl"><summary>Ver como tabla</summary><div class="tblwrap" id="tbMes"></div></details></div>
+      <div class="card chart"><h3>Pacientes incluidos por fase</h3><p class="sub">Porcentaje de pacientes de cada año</p><div class="legend" id="legFase"></div><div class="bars" id="chFase"></div>
         <details class="tbl"><summary>Ver como tabla</summary><div class="tblwrap" id="tbFase"></div></details></div>
-      <div class="card chart"><h3>Total de pacientes por área (2023–2026)</h3><p class="sub">Número de pacientes</p><div class="bars" id="chTot"></div></div>
-      <div class="card chart"><h3>Ensayos activos por área</h3><p class="sub">Número de ensayos</p><div class="bars" id="chAct"></div></div>
+      <div class="card chart"><h3>Pacientes incluidos por ensayo</h3><p class="sub" id="subEns">Los 12 ensayos con más pacientes</p><div class="bars" id="chEns"></div>
+        <button type="button" class="linkbtn" id="btnEns">Ver todos</button></div>
+      <div class="card chart"><h3>Ensayos activos por área</h3><p class="sub">Ensayos iniciados y no cerrados. No depende del año.</p><div class="bars" id="chAct"></div>
+        <details class="tbl"><summary>Ver como tabla</summary><div class="tblwrap" id="tbAct"></div></details></div>
+      <div class="card chart"><h3>Ensayos iniciados y cerrados por año</h3><p class="sub">Número de ensayos</p><div class="legend" id="legIC"></div><div class="cols" id="chIC"></div>
+        <details class="tbl"><summary>Ver como tabla</summary><div class="tblwrap" id="tbIC"></div></details></div>
     </div>
   </section>
 
@@ -335,75 +373,213 @@ footer { margin-top:3rem; padding:2rem 16px; text-align:center; font-size:.85rem
   function hideTip() { tip.style.opacity = 0; }
 
   function legend(id, names, cols) {
-    var l = document.getElementById(id);
+    var l = document.getElementById(id); l.innerHTML = "";
     names.forEach(function (n, i) { var s = el("span", null, n); s.style.setProperty("--c", "var(" + cols[i] + ")"); l.appendChild(s); });
   }
+  function tipOn(node, text) {
+    node.setAttribute("aria-label", text);
+    node.addEventListener("mousemove", function (e) { showTip(e, text); });
+    node.addEventListener("mouseleave", hideTip);
+  }
 
-  // rows: [{label, parts:[{name,value,col}]}]
-  function bars(id, rows) {
-    var box = document.getElementById(id);
-    var max = Math.max.apply(null, rows.map(function (r) { return r.parts.reduce(function (a, p) { return a + p.value; }, 0); }));
+  // rows: [{label, parts:[{name,value,col,onclick,dim,tip}], total?, onclick?}]
+  function bars(id, rows, opts) {
+    opts = opts || {};
+    var box = document.getElementById(id); box.innerHTML = "";
+    var tot = function (r) { return r.parts.reduce(function (a, p) { return a + p.value; }, 0); };
+    var max = opts.percent ? 1 : Math.max.apply(null, rows.map(tot).concat([1]));
+    if (!rows.length || rows.every(function (r) { return !tot(r); })) { box.appendChild(el("div", "empty", "Sin datos para este filtro.")); return; }
     rows.forEach(function (r) {
-      var total = r.parts.reduce(function (a, p) { return a + p.value; }, 0);
-      var row = el("div", "barrow");
+      var total = tot(r);
+      var row = el("div", "barrow" + (r.onclick ? " click" : ""));
       row.appendChild(el("div", "lab", r.label));
       var track = el("div", "track");
-      track.style.width = (total / max * 100) + "%";
+      track.style.width = (opts.percent ? (total ? 100 : 0) : total / max * 100) + "%";
       r.parts.forEach(function (p) {
         if (!p.value) return;
-        var s = el("div", "seg");
+        var s = el("div", "seg" + (p.onclick || r.onclick ? " click" : "") + (p.dim ? " dim" : ""));
         s.style.flex = p.value + " 1 0";
         s.style.background = "var(" + p.col + ")";
-        var t = r.label + " · " + (p.name ? p.name + ": " : "") + fmt(p.value);
-        s.setAttribute("aria-label", t);
-        s.addEventListener("mousemove", function (e) { showTip(e, t); });
-        s.addEventListener("mouseleave", hideTip);
+        tipOn(s, p.tip || (r.label + " · " + (p.name ? p.name + ": " : "") + fmt(p.value)));
+        if (p.onclick) s.addEventListener("click", function (e) { e.stopPropagation(); hideTip(); p.onclick(); });
         track.appendChild(s);
       });
+      if (r.onclick) row.addEventListener("click", function () { hideTip(); r.onclick(); });
       var wrap = el("div"); wrap.appendChild(track); row.appendChild(wrap);
-      row.appendChild(el("div", "val", fmt(total)));
+      row.appendChild(el("div", "val", opts.percent ? "" : fmt(total)));
       box.appendChild(row);
     });
   }
 
-  function table(id, rowsObj, cols) {
+  // cols: [{label, parts:[{name,value,col,tip}]}]  (barras agrupadas en vertical)
+  function columns(id, cols) {
+    var box = document.getElementById(id); box.innerHTML = "";
+    var max = 1;
+    cols.forEach(function (c) { c.parts.forEach(function (p) { max = Math.max(max, p.value); }); });
+    var axis = el("div", "colx");
+    cols.forEach(function (c) {
+      var col = el("div", "col"), grp = el("div", "grp");
+      c.parts.forEach(function (p) {
+        var b = el("div", "cb");
+        b.style.height = (p.value / max * 100) + "%";
+        b.style.background = "var(" + p.col + ")";
+        tipOn(b, p.tip || (c.label + " · " + (p.name ? p.name + ": " : "") + fmt(p.value)));
+        grp.appendChild(b);
+      });
+      col.appendChild(grp); box.appendChild(col);
+      axis.appendChild(el("span", null, c.label));
+    });
+    box.parentNode.insertBefore(axis, box.nextSibling);
+    if (box._axis) box._axis.remove();
+    box._axis = axis;
+  }
+
+  function table(id, head, rows) {
     var t = el("table"), h = el("tr");
-    h.appendChild(el("th", null, "Año"));
-    cols.forEach(function (c) { h.appendChild(el("th", null, c)); });
-    h.appendChild(el("th", null, "Total"));
+    head.forEach(function (c, i) { var th = el("th", null, c); if (!i) th.style.textAlign = "left"; h.appendChild(th); });
     var thead = el("thead"); thead.appendChild(h); t.appendChild(thead);
     var tb = el("tbody");
-    Object.keys(rowsObj).forEach(function (y) {
-      var tr = el("tr"), sum = 0;
-      tr.appendChild(el("td", null, y));
-      cols.forEach(function (c) { var v = rowsObj[y][c] || 0; sum += v; tr.appendChild(el("td", null, fmt(v))); });
-      tr.appendChild(el("td", null, fmt(sum)));
+    rows.forEach(function (r) {
+      var tr = el("tr");
+      r.forEach(function (v, i) { var td = el("td", null, typeof v === "number" ? fmt(v) : v); if (!i) td.style.textAlign = "left"; tr.appendChild(td); });
       tb.appendChild(tr);
     });
     t.appendChild(tb);
-    document.getElementById(id).appendChild(t);
+    var box = document.getElementById(id); box.innerHTML = ""; box.appendChild(t);
+  }
+
+  var MESES = ["Ene","Feb","Mar","Abr","May","Jun","Jul","Ago","Sep","Oct","Nov","Dic"];
+  var MESES_L = ["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
+  var TRIAL_AREAS = AREAS.concat(["Fase I / tumores sólidos", "Sin especificar"]);
+  var ACT = null, SEL = { anio: [], area: [], fase: [] }, ENS_ALL = false;
+
+  function toggle(dim, v) {
+    var a = SEL[dim], i = a.indexOf(v);
+    if (i >= 0) a.splice(i, 1); else a.push(v);
+    drawActividad();
+  }
+  function pass(dim, v) { return !SEL[dim].length || SEL[dim].indexOf(v) >= 0; }
+  function sum(rows) { return rows.reduce(function (a, r) { return a + r.n; }, 0); }
+  function by(rows, key) { var o = {}; rows.forEach(function (r) { o[r[key]] = (o[r[key]] || 0) + r.n; }); return o; }
+  function pct(v, t) { return t ? Math.round(v / t * 100) : 0; }
+
+  function slicer(id, dim, values) {
+    var box = document.getElementById(id); box.innerHTML = "";
+    values.forEach(function (v) {
+      var b = el("button", null, v); b.type = "button";
+      b.setAttribute("aria-pressed", SEL[dim].indexOf(v) >= 0 ? "true" : "false");
+      b.addEventListener("click", function () { toggle(dim, v); });
+      box.appendChild(b);
+    });
+  }
+
+  function drawActividad() {
+    var a = ACT;
+    slicer("slAnio", "anio", a.years);
+    slicer("slArea", "area", AREAS);
+    slicer("slFase", "fase", FASES);
+    document.getElementById("slClear").hidden = !(SEL.anio.length || SEL.area.length || SEL.fase.length);
+
+    var P = a.P.filter(function (r) { return pass("anio", r.anio) && pass("area", r.area) && pass("fase", r.fase); });
+    var Pna = a.P.filter(function (r) { return pass("area", r.area) && pass("fase", r.fase); }); // sin filtro de año (para mostrar todos los años)
+    var E = a.E.filter(function (r) { return pass("area", r.area) && pass("fase", r.fase); });
+
+    // KPIs
+    document.getElementById("kPac").textContent = fmt(sum(P));
+    document.getElementById("kEnsPac").textContent = fmt(Object.keys(by(P, "ensayo")).length);
+    document.getElementById("kAct").textContent = fmt(sum(E.filter(function (r) { return r.estado === "activo"; })));
+    var iniYears = SEL.anio.length ? SEL.anio : null;
+    var ini = E.filter(function (r) { return r.anio_inicio && (iniYears ? iniYears.indexOf(r.anio_inicio) >= 0 : r.anio_inicio >= a.iniYears[0]); });
+    document.getElementById("kIni").textContent = fmt(sum(ini));
+    document.getElementById("kIniL").textContent = iniYears ? "ensayos iniciados en " + iniYears.slice().sort().join(", ") : "ensayos iniciados desde " + a.iniYears[0];
+
+    // 1. Año × área
+    var areasShown = AREAS.filter(function (x) { return pass("area", x); });
+    legend("legArea", areasShown, areasShown.map(function (x) { return AREA_COL[AREAS.indexOf(x)]; }));
+    var byYA = {};
+    Pna.forEach(function (r) { var k = r.anio + "|" + r.area; byYA[k] = (byYA[k] || 0) + r.n; });
+    bars("chArea", a.years.map(function (y) {
+      return { label: y, parts: areasShown.map(function (ar) {
+        var v = byYA[y + "|" + ar] || 0;
+        return { name: ar, value: v, col: AREA_COL[AREAS.indexOf(ar)], dim: !pass("anio", y), onclick: function () { toggle("area", ar); } };
+      }), onclick: function () { toggle("anio", y); } };
+    }));
+    table("tbArea", ["Año"].concat(areasShown, ["Total"]), a.years.map(function (y) {
+      var vals = areasShown.map(function (ar) { return byYA[y + "|" + ar] || 0; });
+      return [y].concat(vals, [vals.reduce(function (s, v) { return s + v; }, 0)]);
+    }));
+
+    // 2. Mes
+    var mes = by(P, "mes");
+    var yrsTxt = SEL.anio.length ? SEL.anio.slice().sort().join(", ") : a.years[0] + "–" + a.years[a.years.length - 1];
+    document.getElementById("subMes").textContent = "Número de pacientes, suma de " + yrsTxt;
+    columns("chMes", MESES.map(function (m, i) {
+      var v = mes[i + 1] || 0;
+      return { label: m, parts: [{ name: "", value: v, col: "--p2", tip: MESES_L[i] + " (" + yrsTxt + "): " + fmt(v) + " pacientes" }] };
+    }));
+    table("tbMes", ["Mes", "Pacientes"], MESES_L.map(function (m, i) { return [m, mes[i + 1] || 0]; }));
+
+    // 3. Fase (porcentaje por año)
+    var fasesShown = FASES.filter(function (f) { return pass("fase", f); });
+    legend("legFase", fasesShown, fasesShown.map(function (f) { return FASE_COL[FASES.indexOf(f)]; }));
+    var byYF = {}, byY = {};
+    Pna.forEach(function (r) { byYF[r.anio + "|" + r.fase] = (byYF[r.anio + "|" + r.fase] || 0) + r.n; byY[r.anio] = (byY[r.anio] || 0) + r.n; });
+    bars("chFase", a.years.map(function (y) {
+      return { label: y, parts: fasesShown.map(function (f) {
+        var v = byYF[y + "|" + f] || 0;
+        return { name: f, value: v, col: FASE_COL[FASES.indexOf(f)], dim: !pass("anio", y), tip: y + " · " + f + ": " + pct(v, byY[y]) + " % (" + fmt(v) + " pacientes)", onclick: function () { toggle("fase", f); } };
+      }), onclick: function () { toggle("anio", y); } };
+    }), { percent: true });
+    table("tbFase", ["Año"].concat(fasesShown.map(function (f) { return f + " (%)"; })), a.years.map(function (y) {
+      return [y].concat(fasesShown.map(function (f) { return pct(byYF[y + "|" + f] || 0, byY[y]); }));
+    }));
+
+    // 4. Por ensayo
+    var byE = {}, eArea = {};
+    P.forEach(function (r) { byE[r.ensayo] = (byE[r.ensayo] || 0) + r.n; eArea[r.ensayo] = r.area; });
+    var ens = Object.keys(byE).sort(function (x, y) { return byE[y] - byE[x] || x.localeCompare(y); });
+    var lim = ENS_ALL ? ens.length : 12;
+    document.getElementById("subEns").textContent = ENS_ALL ? "Todos los ensayos (" + ens.length + ")" : "Los " + Math.min(12, ens.length) + " ensayos con más pacientes, de " + ens.length;
+    document.getElementById("btnEns").textContent = ENS_ALL ? "Ver solo los 12 primeros" : "Ver todos";
+    document.getElementById("btnEns").hidden = ens.length <= 12;
+    bars("chEns", ens.slice(0, lim).map(function (e) {
+      var i = AREAS.indexOf(eArea[e]);
+      return { label: e, parts: [{ name: eArea[e], value: byE[e], col: AREA_COL[i], tip: e + " · " + eArea[e] + ": " + fmt(byE[e]) + " pacientes" }] };
+    }));
+
+    // 5. Activos por área
+    var actA = by(E.filter(function (r) { return r.estado === "activo"; }), "area");
+    var actRows = TRIAL_AREAS.filter(function (x) { return actA[x]; }).sort(function (x, y) { return actA[y] - actA[x]; });
+    bars("chAct", actRows.map(function (x) {
+      var i = AREAS.indexOf(x);
+      return { label: x, parts: [{ name: "", value: actA[x], col: i >= 0 ? AREA_COL[i] : "--text-2", tip: x + ": " + fmt(actA[x]) + " ensayos activos" }], onclick: i >= 0 ? function () { toggle("area", x); } : null };
+    }));
+    table("tbAct", ["Área", "Ensayos activos"], actRows.map(function (x) { return [x, actA[x]]; }));
+
+    // 6. Iniciados y cerrados por año
+    var iniY = by(E.filter(function (r) { return r.anio_inicio; }).map(function (r) { return { k: r.anio_inicio, n: r.n }; }), "k");
+    var cieY = by(E.filter(function (r) { return r.anio_cierre; }).map(function (r) { return { k: r.anio_cierre, n: r.n }; }), "k");
+    legend("legIC", ["Iniciados", "Cerrados"], ["--p3", "--p1"]);
+    columns("chIC", a.iniYears.map(function (y) {
+      return { label: y, parts: [
+        { name: "Iniciados", value: iniY[y] || 0, col: "--p3", tip: y + " · iniciados: " + fmt(iniY[y] || 0) },
+        { name: "Cerrados", value: cieY[y] || 0, col: "--p1", tip: y + " · cerrados: " + fmt(cieY[y] || 0) }] };
+    }));
+    table("tbIC", ["Año", "Iniciados", "Cerrados"], a.iniYears.map(function (y) { return [y, iniY[y] || 0, cieY[y] || 0]; }));
   }
 
   function renderActividad(a) {
     document.querySelectorAll("[data-k]").forEach(function (n) { var k = n.getAttribute("data-k"); if (a[k] != null) n.textContent = fmt(a[k]); });
     if (a.nota_2026) document.getElementById("nota2026").textContent = a.nota_2026 + ".";
-    legend("legArea", AREAS, AREA_COL);
-    bars("chArea", Object.keys(a.pac_anio_area).map(function (y) {
-      return { label: y, parts: AREAS.map(function (ar, i) { return { name: ar, value: a.pac_anio_area[y][ar] || 0, col: AREA_COL[i] }; }) };
-    }));
-    table("tbArea", a.pac_anio_area, AREAS);
-    legend("legFase", FASES, FASE_COL);
-    bars("chFase", Object.keys(a.pac_anio_fase).map(function (y) {
-      return { label: y, parts: FASES.map(function (f, i) { return { name: f, value: a.pac_anio_fase[y][f] || 0, col: FASE_COL[i] }; }) };
-    }));
-    table("tbFase", a.pac_anio_fase, FASES);
-    bars("chTot", AREAS.map(function (ar, i) { return { label: ar, parts: [{ name: "", value: a.pac_area[ar] || 0, col: AREA_COL[i] }] }; })
-      .sort(function (x, y) { return y.parts[0].value - x.parts[0].value; }));
-    var act = a.activos_area || {};
-    bars("chAct", Object.keys(act).filter(function (k) { return k !== "Sin especificar"; }).map(function (k) {
-      var i = AREAS.indexOf(k);
-      return { label: k, parts: [{ name: "", value: act[k], col: i >= 0 ? AREA_COL[i] : "--text-2" }] };
-    }).sort(function (x, y) { return y.parts[0].value - x.parts[0].value; }));
+    var rowsOf = function (cols, data) { return data.map(function (r) { var o = {}; cols.forEach(function (c, i) { o[c] = r[i]; }); return o; }); };
+    a.P = rowsOf(a.pac_cols, a.pac);
+    a.E = rowsOf(a.ens_cols, a.ens);
+    a.years = Object.keys(by(a.P, "anio")).sort();
+    a.iniYears = Object.keys(by(a.E.filter(function (r) { return r.anio_inicio; }).map(function (r) { return { k: r.anio_inicio, n: 1 }; }), "k")).filter(function (y) { return y >= "2019"; }).sort();
+    ACT = a;
+    document.getElementById("slClear").addEventListener("click", function () { SEL = { anio: [], area: [], fase: [] }; drawActividad(); });
+    document.getElementById("btnEns").addEventListener("click", function () { ENS_ALL = !ENS_ALL; drawActividad(); });
+    drawActividad();
   }
 
   // ---- Ensayos ----
