@@ -386,8 +386,6 @@ footer { margin-top:3rem; padding:2rem 16px; text-align:center; font-size:.85rem
     <h2>Actividad de la Unidad de Ensayos de Oncología Médica del HUMV</h2>
     <div class="grid kpis act-kpis">
       <div class="card kpi"><div class="n roll" id="kPac">–</div><div class="l" id="kPacL">pacientes incluidos</div></div>
-      <div class="card kpi"><div class="n roll" id="kNew">–</div><div class="l" id="kNewL">ensayos nuevos</div></div>
-      <div class="card kpi"><div class="n roll" id="kAct">–</div><div class="l" id="kActL">ensayos activos hoy</div></div>
       <div class="card kpi"><div class="n roll" id="kIni">–</div><div class="l" id="kIniL">días de mediana hasta el primer paciente</div></div>
     </div>
     <div class="grid charts one">
@@ -868,11 +866,10 @@ footer { margin-top:3rem; padding:2rem 16px; text-align:center; font-size:.85rem
     var EA0 = a.E.filter(function (r) { return r.estado === "activo"; });
     var newY = sum(a.E.filter(function (r) { return inKY(r.anio_inicio) && okAF(r); }));
     var tY = (a.T || []).filter(function (r) { return inKY(r.anio_inicio) && okAF(r); }).map(function (r) { return r.dias; });
-    var K = [["kPac", sum(Pk)], ["kNew", newY], ["kAct", sum(EA0.filter(okAF))], ["kIni", Math.round(median(tY) || 0)]];
+    var K = [["kPac", sum(Pk)], ["kIni", Math.round(median(tY) || 0)]];
     document.getElementById("kPacL").textContent = "pacientes incluidos en " + yTxt;
-    document.getElementById("kNewL").textContent = "ensayos nuevos en " + yTxt;
-    var afTxt = FS.area.area.concat(FS.area.fase); document.getElementById("kActL").textContent = "ensayos activos hoy" + (afTxt.length ? " (" + afTxt.join(", ") + ")" : "");
-    if (afTxt.length) { document.getElementById("kPacL").textContent += " (" + afTxt.join(", ") + ")"; document.getElementById("kNewL").textContent += " (" + afTxt.join(", ") + ")"; }
+        var afTxt = FS.area.area.concat(FS.area.fase);
+    if (afTxt.length) { document.getElementById("kPacL").textContent += " (" + afTxt.join(", ") + ")"; }
     document.getElementById("kIniL").textContent = "días de mediana hasta el primer paciente, ensayos de " + yTxt;
     var visible = document.getElementById("actividad").classList.contains("on");
     if (visible) {
