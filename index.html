@@ -367,7 +367,6 @@ footer { margin-top:3rem; padding:2rem 16px; text-align:center; font-size:.85rem
     <p class="lead">Pacientes incluidos en ensayos clínicos desde 2023 y ensayos de la unidad. Cada gráfico tiene sus propios filtros a la derecha. <span id="nota2026"></span></p>
     <div class="grid kpis act-kpis">
       <div class="card kpi"><div class="n roll" id="kPac">–</div><div class="l" id="kPacL">pacientes incluidos</div></div>
-      <div class="card kpi"><div class="n roll" id="kEnsPac">–</div><div class="l" id="kEnsPacL">ensayos con pacientes incluidos</div></div>
       <div class="card kpi"><div class="n roll" id="kNew">–</div><div class="l" id="kNewL">ensayos nuevos</div></div>
       <div class="card kpi"><div class="n roll" id="kAct">–</div><div class="l" id="kActL">ensayos activos hoy</div></div>
       <div class="card kpi"><div class="n roll" id="kIni">–</div><div class="l" id="kIniL">días de mediana hasta el primer paciente</div></div>
@@ -846,9 +845,8 @@ footer { margin-top:3rem; padding:2rem 16px; text-align:center; font-size:.85rem
     var EA0 = a.E.filter(function (r) { return r.estado === "activo"; });
     var newY = sum(a.E.filter(function (r) { return r.anio_inicio === Y; }));
     var tY = (a.T || []).filter(function (r) { return r.anio_inicio === Y; }).map(function (r) { return r.dias; });
-    var K = [["kPac", sum(Pk)], ["kEnsPac", Object.keys(by(Pk, "ensayo")).length], ["kNew", newY], ["kAct", sum(EA0)], ["kIni", Math.round(median(tY) || 0)]];
+    var K = [["kPac", sum(Pk)], ["kNew", newY], ["kAct", sum(EA0)], ["kIni", Math.round(median(tY) || 0)]];
     document.getElementById("kPacL").textContent = "pacientes incluidos en " + Y;
-    document.getElementById("kEnsPacL").textContent = "ensayos con pacientes incluidos en " + Y;
     document.getElementById("kNewL").textContent = "ensayos nuevos en " + Y;
     document.getElementById("kActL").textContent = "ensayos activos hoy";
     document.getElementById("kIniL").textContent = "días de mediana hasta el primer paciente, ensayos de " + Y;
