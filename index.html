@@ -28,7 +28,7 @@
   --badge-soon-bg: #FFF1D6; --badge-soon-tx: #7A4A00;
   --badge-pause-bg: #EDEDED; --badge-pause-tx: #4A4A4A;
   --s1:#3F8A87; --s2:#E58A8F; --s3:#2E5578; --s4:#D9A82E; --s5:#B0453A; --s6:#6E9DB3; --s7:#8FA03A;
-  --p1:#A9C3CF; --p2:#588194; --p3:#162A41; --heat:#2F6E6C; --heat-hi:#FFFFFF; --h0:#FDEADF; --h1:#F9CAC4; --h2:#E58A8F; --h3:#B9474A; --h4:#7A2530;
+  --p1:#A9C3CF; --p2:#588194; --p3:#162A41; --heat:#2F6E6C; --heat-hi:#FFFFFF; --y1:#F6EBD9; --y1l:#C9B48F; --y2:#716F32; --y3:#A7432B; --y4:#5C847C; --h0:#FDEADF; --h1:#F9CAC4; --h2:#E58A8F; --h3:#B9474A; --h4:#7A2530;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
@@ -37,7 +37,7 @@
     --brand:#2A2F37; --brand-ink:#F1F1F3; --brand-line:#B7CCDB; --accent:#B7CCDB; --btn-bg:#B7CCDB; --btn-tx:#3E3C41; --lead:#B7CCDB; --band:#4E6B87; --brand-fade: rgba(42,47,55,.75);
     --badge-open-bg:#173A24; --badge-open-tx:#9BE0B0; --badge-soon-bg:#3D2E10; --badge-soon-tx:#F5CF85; --badge-pause-bg:#2E2E2E; --badge-pause-tx:#CFCFCF;
     --s1:#4FA39F; --s2:#EE9CA1; --s3:#8FA8E0; --s4:#D9AC3A; --s5:#D86A5C; --s6:#94BCCF; --s7:#9DB04A;
-    --p1:#3E5C6C; --p2:#7FA6B8; --p3:#D6E4E7; --heat:#8CC8C4; --heat-hi:#1C1B1F; --h0:#3B2B2D; --h1:#6A3A40; --h2:#B0545A; --h3:#E58A8F; --h4:#FBD9D3;
+    --p1:#3E5C6C; --p2:#7FA6B8; --p3:#D6E4E7; --heat:#8CC8C4; --heat-hi:#1C1B1F; --y1:#F6EBD9; --y1l:#F6EBD9; --y2:#ABA85C; --y3:#D46A50; --y4:#86B5AC; --h0:#3B2B2D; --h1:#6A3A40; --h2:#B0545A; --h3:#E58A8F; --h4:#FBD9D3;
   }
 }
 :root[data-theme="dark"] {
@@ -46,7 +46,7 @@
   --brand:#2A2F37; --brand-ink:#F1F1F3; --brand-line:#B7CCDB; --accent:#B7CCDB; --btn-bg:#B7CCDB; --btn-tx:#3E3C41; --lead:#B7CCDB; --band:#4E6B87; --brand-fade: rgba(42,47,55,.75);
   --badge-open-bg:#173A24; --badge-open-tx:#9BE0B0; --badge-soon-bg:#3D2E10; --badge-soon-tx:#F5CF85; --badge-pause-bg:#2E2E2E; --badge-pause-tx:#CFCFCF;
   --s1:#4FA39F; --s2:#EE9CA1; --s3:#8FA8E0; --s4:#D9AC3A; --s5:#D86A5C; --s6:#94BCCF; --s7:#9DB04A;
-  --p1:#3E5C6C; --p2:#7FA6B8; --p3:#D6E4E7; --heat:#8CC8C4; --heat-hi:#1C1B1F; --h0:#3B2B2D; --h1:#6A3A40; --h2:#B0545A; --h3:#E58A8F; --h4:#FBD9D3;
+  --p1:#3E5C6C; --p2:#7FA6B8; --p3:#D6E4E7; --heat:#8CC8C4; --heat-hi:#1C1B1F; --y1:#F6EBD9; --y1l:#F6EBD9; --y2:#ABA85C; --y3:#D46A50; --y4:#86B5AC; --h0:#3B2B2D; --h1:#6A3A40; --h2:#B0545A; --h3:#E58A8F; --h4:#FBD9D3;
 }
 * { box-sizing: border-box; }
 input, select, button { font-family: inherit; }
@@ -194,6 +194,11 @@ header.hero.compact h1 span::before { content: " · "; }
 .heatkey { display:flex; align-items:center; gap:.5rem; margin-top:.6rem; font-size:.75rem; color: var(--text-2); }
 .heatkey i { display:block; width:120px; height:8px; border-radius:4px; background: linear-gradient(90deg, var(--h0), var(--h1), var(--h2), var(--h3), var(--h4)); }
 .svgbox { width:100%; }
+.clickleg span { cursor:pointer; }
+.clickleg span.dim { opacity:.35; }
+.clickleg span.y1::before { box-shadow: inset 0 0 0 1px var(--y1l); }
+.slb.mini { margin:-.25rem 0 .75rem; }
+.slb.mini button { font-size:.8rem; padding:.25rem .6rem; }
 .svgbox svg { display:block; overflow:visible; }
 .svgbox text { fill: var(--text-2); font-size:11px; font-family: inherit; }
 .svgbox text.lab { fill: var(--text); font-size:12px; }
@@ -207,7 +212,7 @@ header.hero.compact h1 span::before { content: " · "; }
 .donutwrap svg text { fill: var(--text); font-family: inherit; }
 .donutwrap path { cursor:pointer; stroke: var(--surface); stroke-width:2; transition: opacity .12s; }
 .donutwrap path.dim { opacity:.25; }
-.dlist { list-style:none; margin:0; padding:0; display:grid; gap:.5rem; font-size:.9rem; flex:1 1 160px; }
+.dlist { list-style:none; margin:0; padding:0; display:grid; gap:.5rem; font-size:.9rem; flex:0 1 300px; }
 .dlist li { display:grid; grid-template-columns: .8rem 1fr auto; gap:.5rem; align-items:center; cursor:pointer; }
 .dlist li.dim { opacity:.4; }
 .dlist i { width:.8rem; height:.8rem; border-radius:3px; background: var(--c); }
@@ -219,6 +224,40 @@ header.hero.compact h1 span::before { content: " · "; }
 .tiles .tn { font-size:1.8rem; font-weight:300; line-height:1.1; font-variant-numeric: tabular-nums; }
 .tiles .ta { font-size:.85rem; }
 .tiles .ts { font-size:.75rem; color: var(--text-2); margin-top:.15rem; }
+.charts.one { grid-template-columns: 1fr; }
+.cbody { display:grid; grid-template-columns: minmax(0,1fr) 168px; gap:1.5rem; align-items:start; }
+.cmain { min-width:0; }
+.fpanel { display:grid; gap:.9rem; border-left:1px solid var(--line); padding-left:1.1rem; }
+.fpanel:empty { display:none; }
+.fg h4 { margin:0 0 .35rem; font-size:.72rem; letter-spacing:.08em; text-transform:uppercase; color: var(--text-2); font-weight:400; display:flex; justify-content:space-between; align-items:center; }
+.fg h4 button { font: inherit; text-transform:none; letter-spacing:0; font-size:.75rem; background:none; border:none; color: var(--accent); cursor:pointer; padding:0; }
+.fg .opts { display:grid; gap:3px; }
+.fg .opts button { font: inherit; font-size:.82rem; text-align:left; cursor:pointer; border:1px solid var(--line); background: var(--surface); color: var(--text); border-radius:5px; padding:.28rem .55rem; display:flex; align-items:center; gap:.45rem; }
+.fg .opts button:hover { border-color: var(--band); }
+.fg .opts button[aria-pressed="true"] { background: var(--band); border-color: var(--band); color:#FFFFFF; }
+.fg .opts button i { width:.6rem; height:.6rem; border-radius:2px; background: var(--c); flex:0 0 auto; box-shadow: 0 0 0 1px rgba(255,255,255,.6); }
+.fg.row .opts { grid-template-columns: repeat(2, 1fr); }
+@media (max-width: 760px) {
+  .cbody { grid-template-columns: 1fr; gap:.75rem; }
+  .fpanel { order:-1; border-left:none; padding-left:0; grid-template-columns: 1fr; }
+  .fg .opts { display:flex; flex-wrap:wrap; }
+}
+.act-kpis .kpi:nth-child(5) { --c: var(--s3); }
+.roll { display:flex; overflow:hidden; line-height:1.15; height:1.15em; }
+.roll .dg { display:block; height:1.15em; overflow:hidden; }
+.roll .strip { display:flex; flex-direction:column; transition: transform 1.6s cubic-bezier(.12,.75,.2,1); }
+.roll .strip span { height:1.15em; display:block; text-align:center; font-variant-numeric: tabular-nums; }
+.roll .sep { display:block; }
+@media (prefers-reduced-motion: reduce) { .roll .strip { transition:none; } }
+.organs { display:flex; flex-wrap:wrap; gap:.6rem; padding:.25rem 0 .75rem; margin:0 0 1rem; }
+.organ { flex:1 1 190px; display:flex; align-items:center; gap:.7rem; font: inherit; text-align:left; cursor:pointer; border:1px solid var(--line); border-top:4px solid var(--c); background: var(--surface); color: var(--text); border-radius:10px; padding:.65rem .9rem .65rem .7rem; min-width:170px; transition: border-color .15s, background .15s; }
+.organ svg { color: var(--c); flex:0 0 auto; }
+.organ:hover { background: var(--surface-2); }
+.organ[aria-pressed="true"] { background: var(--surface-2); border-color: var(--c); box-shadow: inset 0 0 0 1px var(--c); }
+.organ .ot { display:grid; line-height:1.2; }
+.organ .on { font-size:1.6rem; font-weight:300; font-variant-numeric: tabular-nums; }
+.organ .oa { font-size:.85rem; white-space:nowrap; }
+.organ .os { font-size:.72rem; color: var(--text-2); white-space:nowrap; }
 #tip { position:fixed; pointer-events:none; white-space:pre-line; max-width:260px; background: var(--text); color: var(--bg); padding:.35rem .55rem; border-radius:6px; font-size:.8rem; opacity:0; transition:opacity .1s; z-index:50; }
 details.tbl { margin-top:.75rem; font-size:.85rem; }
 details.tbl summary { cursor:pointer; color: var(--accent); }
@@ -226,7 +265,11 @@ table { width:100%; border-collapse:collapse; margin-top:.5rem; font-variant-num
 th, td { padding:.35rem .4rem; text-align:right; border-bottom:1px solid var(--line); }
 th:first-child, td:first-child { text-align:left; }
 .tblwrap { overflow-x:auto; }
-.team { grid-template-columns: repeat(auto-fit, minmax(230px,1fr)); }
+.team { display:grid; grid-template-columns: repeat(auto-fill, minmax(230px,1fr)); grid-auto-rows: 26px; gap: 6px 1rem; grid-auto-flow: dense; }
+.tcard { align-self:start; }
+.tcard .ticon { display:block; margin-bottom:.5rem; color: var(--accent); }
+.team .tn { margin:-.25rem 0 .5rem; font-size:.8rem; color: var(--text-2); }
+.team .tcard:nth-child(5n+1) .ticon { color: var(--s1); } .team .tcard:nth-child(5n+2) .ticon { color: var(--s2); } .team .tcard:nth-child(5n+3) .ticon { color: var(--s4); } .team .tcard:nth-child(5n+4) .ticon { color: var(--s3); } .team .tcard:nth-child(5n+5) .ticon { color: var(--s5); }
 .team h3 { margin:0 0 .4rem; font-size:.95rem; color: var(--text-2); font-weight:600; text-transform:uppercase; letter-spacing:.03em; }
 .team ul { margin:0; padding-left:1.1rem; }
 .news { list-style:none; padding:0; margin:0; display:grid; gap:.5rem; grid-template-columns: repeat(auto-fit, minmax(260px,1fr)); }
@@ -285,6 +328,7 @@ footer { margin-top:3rem; padding:2rem 16px; text-align:center; font-size:.85rem
   <!-- ENSAYOS ABIERTOS -->
   <section class="view" id="ensayos">
     <h2>Ensayos con reclutamiento abierto</h2>
+    <div class="organs" id="organs" aria-label="Ensayos con reclutamiento abierto por área"></div>
     <div class="filters">
       <div class="q"><label for="q">Buscar</label><input id="q" type="search" placeholder="Código, fármaco, población…"></div>
       <div><label for="fArea">Patología</label><select id="fArea"><option value="">Todas</option></select></div>
@@ -319,31 +363,32 @@ footer { margin-top:3rem; padding:2rem 16px; text-align:center; font-size:.85rem
   <!-- ACTIVIDAD -->
   <section class="view" id="actividad">
     <h2>Actividad de la unidad</h2>
-    <p class="lead">Pacientes incluidos en ensayos clínicos desde 2023 y ensayos de la unidad. Pulsa en los filtros, o en cualquier área, año o fase de los gráficos, para segmentar los datos. <span id="nota2026"></span></p>
-    <div class="slicers" id="slicers" aria-label="Filtros">
-      <div class="sl"><div class="slh">Año</div><div class="slb" id="slAnio"></div></div>
-      <div class="sl"><div class="slh">Área</div><div class="slb" id="slArea"></div></div>
-      <div class="sl"><div class="slh">Fase</div><div class="slb" id="slFase"></div></div>
-      <button type="button" class="slclear" id="slClear" hidden>Quitar filtros</button>
-    </div>
+    <p class="lead">Pacientes incluidos en ensayos clínicos desde 2023 y ensayos de la unidad. Cada gráfico tiene sus propios filtros a la derecha. <span id="nota2026"></span></p>
     <div class="grid kpis act-kpis">
-      <div class="card kpi"><div class="n" id="kPac">–</div><div class="l">pacientes incluidos</div></div>
-      <div class="card kpi"><div class="n" id="kEnsPac">–</div><div class="l">ensayos con pacientes incluidos</div></div>
-      <div class="card kpi"><div class="n" id="kAct">–</div><div class="l" id="kActL">ensayos activos hoy</div></div>
-      <div class="card kpi"><div class="n" id="kIni">–</div><div class="l" id="kIniL">días de mediana hasta el primer paciente</div></div>
+      <div class="card kpi"><div class="n roll" id="kPac">–</div><div class="l" id="kPacL">pacientes incluidos</div></div>
+      <div class="card kpi"><div class="n roll" id="kEnsPac">–</div><div class="l" id="kEnsPacL">ensayos con pacientes incluidos</div></div>
+      <div class="card kpi"><div class="n roll" id="kNew">–</div><div class="l" id="kNewL">ensayos nuevos</div></div>
+      <div class="card kpi"><div class="n roll" id="kAct">–</div><div class="l" id="kActL">ensayos activos hoy</div></div>
+      <div class="card kpi"><div class="n roll" id="kIni">–</div><div class="l" id="kIniL">días de mediana hasta el primer paciente</div></div>
     </div>
-    <div class="grid charts">
-      <div class="card chart"><h3>Pacientes incluidos por área y año</h3><p class="sub">Número de pacientes. Pulsa un área o un año para filtrar.</p><div class="heat" id="chArea"></div><div class="heatkey" id="keyArea"></div></div>
-      <div class="card chart"><h3>Pacientes incluidos por fase</h3><p class="sub" id="subFase">Porcentaje de pacientes</p><div class="donutwrap" id="chFase"></div></div>
-      <div class="card chart wide"><h3>Pacientes incluidos por mes</h3><p class="sub">Número de pacientes incluidos cada mes. Las celdas más oscuras son los meses con más inclusiones.</p><div class="heat" id="chMes"></div><div class="heatkey" id="keyMes"></div></div>
-      <div class="card chart"><h3>Pacientes incluidos por ensayo</h3><p class="sub" id="subEns">Los 12 ensayos con más pacientes</p><div class="legend" id="legEns"></div><div class="bars" id="chEns"></div>
-        <button type="button" class="linkbtn" id="btnEns">Ver todos</button></div>
-      <div class="card chart"><h3>Media de pacientes por ensayo</h3><p class="sub">Pacientes incluidos entre el número de ensayos con algún paciente, por área</p><div class="svgbox" id="chMed"></div></div>
-      <div class="card chart"><h3>Ensayos con reclutamiento abierto</h3><p class="sub">Según las newsletters vigentes. Pulsa un área para ver sus ensayos.</p><div class="tiles" id="chRec"></div></div>
-      <div class="card chart"><h3>Ensayos activos por área</h3><p class="sub">Ensayos iniciados y no cerrados, y cuántos tienen ya pacientes incluidos desde 2023. No depende del año.</p><div class="legend" id="legAct"></div><div class="bars" id="chAct"></div></div>
-      <div class="card chart"><h3>Ensayos nuevos y cerrados por año</h3><p class="sub">Número de ensayos que se iniciaron (visita de inicio) y que se cerraron cada año</p><div class="legend" id="legIC"></div><div class="svgbox" id="chIC"></div></div>
-      <div class="card chart"><h3>Tiempo hasta el primer paciente</h3><p class="sub" id="subTpp">Días desde la visita de inicio hasta el primer paciente incluido. Cada punto es un ensayo; la raya marca la mediana del año.</p><div class="svgbox" id="chTpp"></div>
-        <details class="tbl"><summary>Ver mínimo y máximo por año</summary><div class="tblwrap" id="tbTpp"></div></details></div>
+    <div class="grid charts one">
+      <div class="card chart"><h3>Pacientes incluidos por área</h3><p class="sub" id="subArea">Número de pacientes de cada año</p>
+        <div class="cbody"><div class="cmain"><div class="legend" id="legArea"></div><div class="svgbox" id="chArea"></div></div><aside class="fpanel" id="fpArea"></aside></div></div>
+      <div class="card chart"><h3>Pacientes incluidos por mes</h3><p class="sub" id="subMes">Número de pacientes incluidos cada mes, por área</p>
+        <div class="cbody"><div class="cmain"><div class="legend" id="legMes"></div><div class="svgbox" id="chMes"></div></div><aside class="fpanel" id="fpMes"></aside></div></div>
+      <div class="card chart"><h3>Pacientes incluidos por fase</h3><p class="sub" id="subFase">Porcentaje de pacientes</p>
+        <div class="cbody"><div class="cmain"><div class="donutwrap" id="chFase"></div></div><aside class="fpanel" id="fpFase"></aside></div></div>
+      <div class="card chart"><h3>Pacientes incluidos por ensayo</h3><p class="sub" id="subEns">Los 12 ensayos con más pacientes</p>
+        <div class="cbody"><div class="cmain"><div class="legend" id="legEns"></div><div class="bars" id="chEns"></div><button type="button" class="linkbtn" id="btnEns">Ver todos</button></div><aside class="fpanel" id="fpEns"></aside></div></div>
+      <div class="card chart"><h3>Media de pacientes por ensayo</h3><p class="sub" id="subMed">Pacientes incluidos entre el número de ensayos con algún paciente, por área</p>
+        <div class="cbody"><div class="cmain"><div class="svgbox" id="chMed"></div></div><aside class="fpanel" id="fpMed"></aside></div></div>
+      <div class="card chart"><h3>Ensayos activos por área</h3><p class="sub">Ensayos iniciados y no cerrados, y cuántos tienen ya pacientes incluidos desde 2023</p>
+        <div class="cbody"><div class="cmain"><div class="legend" id="legAct"></div><div class="bars" id="chAct"></div></div><aside class="fpanel" id="fpAct"></aside></div></div>
+      <div class="card chart"><h3>Ensayos nuevos y cerrados por año</h3><p class="sub">Número de ensayos que se iniciaron (visita de inicio) y que se cerraron cada año</p>
+        <div class="cbody"><div class="cmain"><div class="legend" id="legIC"></div><div class="svgbox" id="chIC"></div></div><aside class="fpanel" id="fpIC"></aside></div></div>
+      <div class="card chart"><h3>Tiempo hasta el primer paciente</h3><p class="sub" id="subTpp">Días desde la visita de inicio hasta el primer paciente incluido. Cada punto es un ensayo; la raya marca la mediana del año.</p>
+        <div class="cbody"><div class="cmain"><div class="svgbox" id="chTpp"></div>
+        <details class="tbl"><summary>Ver mínimo y máximo por año</summary><div class="tblwrap" id="tbTpp"></div></details></div><aside class="fpanel" id="fpTpp"></aside></div></div>
     </div>
   </section>
 
@@ -351,17 +396,17 @@ footer { margin-top:3rem; padding:2rem 16px; text-align:center; font-size:.85rem
   <section class="view" id="equipo">
     <h2>Equipo</h2>
     <p class="lead">La unidad reúne a oncólogos investigadores, coordinadores de ensayos, enfermería, farmacia, gestión de datos y gestión de proyectos.</p>
-    <div class="grid team">
-      <div class="card"><h3>Farmacología</h3><ul><li>Yolanda Blanco</li></ul></div>
-      <div class="card"><h3>Gestión de la unidad</h3><ul><li>María del Campo</li></ul></div>
-      <div class="card"><h3>Coordinadores de ensayos</h3><ul><li>Aurora Gutiérrez</li><li>Melissa Sarmiento</li><li>Iván Bedia</li><li>Mario Torre</li><li>Laura Revuelta</li><li>Laura Carmona</li></ul></div>
-      <div class="card"><h3>Coordinación de estudios</h3><ul><li>Andrea Pereira (observacionales)</li><li>Helena Zarrabeitia</li></ul></div>
-      <div class="card"><h3>Enfermería</h3><ul><li>María Lanza</li><li>David García</li></ul></div>
-      <div class="card"><h3>Técnico de muestras</h3><ul><li>Verónica Ares</li></ul></div>
-      <div class="card"><h3>Técnico de farmacia</h3><ul><li>Amaya Sierra</li><li>Mª Eugenia Zabala</li><li>Raisa Racovita</li></ul></div>
-      <div class="card"><h3>Equipo administrativo</h3><ul><li>Gustavo del Campo</li><li>Laura Andrea Palacio Otero</li></ul></div>
-      <div class="card"><h3>Gestión de datos</h3><ul><li>Almudena Zabala</li><li>Sonia López</li><li>Alicia Martín</li><li>Manuel Rubiales</li></ul></div>
-      <div class="card"><h3>Gestión de proyectos</h3><ul><li>Fernanda Genre</li><li>Elena de la Concepción</li><li>Andrés Ramos</li></ul></div>
+    <div class="team">
+      <div class="card tcard"><svg class="ticon" viewBox="0 0 40 40" width="34" height="34" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="15" width="24" height="10" rx="5" transform="rotate(-35 20 20)"/><path d="M16.5 11.5l7 11"/></g></svg><h3>Farmacología</h3><p class="tn">1 persona</p><ul><li>Yolanda Blanco</li></ul></div>
+      <div class="card tcard"><svg class="ticon" viewBox="0 0 40 40" width="34" height="34" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 33V12l12-6 12 6v21M8 33h24M15 33v-7h10v7M14 15h3M23 15h3M14 21h3M23 21h3"/></g></svg><h3>Gestión de la unidad</h3><p class="tn">1 persona</p><ul><li>María del Campo</li></ul></div>
+      <div class="card tcard"><svg class="ticon" viewBox="0 0 40 40" width="34" height="34" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="10" y="8" width="20" height="26" rx="2"/><path d="M16 6h8v4h-8zM14 17h12M14 22h12M14 27h8"/></g></svg><h3>Coordinadores de ensayos</h3><p class="tn">6 personas</p><ul><li>Aurora Gutiérrez</li><li>Melissa Sarmiento</li><li>Iván Bedia</li><li>Mario Torre</li><li>Laura Revuelta</li><li>Laura Carmona</li></ul></div>
+      <div class="card tcard"><svg class="ticon" viewBox="0 0 40 40" width="34" height="34" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="18" r="9"/><path d="M25 25l8 8M14 18h8M18 14v8"/></g></svg><h3>Coordinación de estudios</h3><p class="tn">2 personas</p><ul><li>Andrea Pereira (observacionales)</li><li>Helena Zarrabeitia</li></ul></div>
+      <div class="card tcard"><svg class="ticon" viewBox="0 0 40 40" width="34" height="34" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 33s-12-7-12-16c0-4 3-7 6-7 3 0 5 2 6 4 1-2 3-4 6-4 3 0 6 3 6 7 0 9-12 16-12 16z"/><path d="M11 20h5l2-3 3 6 2-3h6"/></g></svg><h3>Enfermería</h3><p class="tn">2 personas</p><ul><li>María Lanza</li><li>David García</li></ul></div>
+      <div class="card tcard"><svg class="ticon" viewBox="0 0 40 40" width="34" height="34" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6h10M17 6v22a3 3 0 006 0V6M17 19h6"/></g></svg><h3>Técnico de muestras</h3><p class="tn">1 persona</p><ul><li>Verónica Ares</li></ul></div>
+      <div class="card tcard"><svg class="ticon" viewBox="0 0 40 40" width="34" height="34" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14 6h12v5H14zM13 11h14v21a2 2 0 01-2 2H15a2 2 0 01-2-2zM20 18v8M16 22h8"/></g></svg><h3>Técnico de farmacia</h3><p class="tn">3 personas</p><ul><li>Amaya Sierra</li><li>Mª Eugenia Zabala</li><li>Raisa Racovita</li></ul></div>
+      <div class="card tcard"><svg class="ticon" viewBox="0 0 40 40" width="34" height="34" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 12h10l3 3h15v17H6z"/></g></svg><h3>Equipo administrativo</h3><p class="tn">2 personas</p><ul><li>Gustavo del Campo</li><li>Laura Andrea Palacio Otero</li></ul></div>
+      <div class="card tcard"><svg class="ticon" viewBox="0 0 40 40" width="34" height="34" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="20" cy="10" rx="11" ry="4"/><path d="M9 10v20c0 2 5 4 11 4s11-2 11-4V10M9 20c0 2 5 4 11 4s11-2 11-4"/></g></svg><h3>Gestión de datos</h3><p class="tn">4 personas</p><ul><li>Almudena Zabala</li><li>Sonia López</li><li>Alicia Martín</li><li>Manuel Rubiales</li></ul></div>
+      <div class="card tcard"><svg class="ticon" viewBox="0 0 40 40" width="34" height="34" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="9" width="26" height="24" rx="2"/><path d="M7 15h26M13 6v6M27 6v6M12 21h4M18 21h4M24 21h4M12 27h4M18 27h4"/></g></svg><h3>Gestión de proyectos</h3><p class="tn">3 personas</p><ul><li>Fernanda Genre</li><li>Elena de la Concepción</li><li>Andrés Ramos</li></ul></div>
     </div>
   </section>
 
@@ -492,7 +537,7 @@ footer { margin-top:3rem; padding:2rem 16px; text-align:center; font-size:.85rem
   var MESES = ["Ene","Feb","Mar","Abr","May","Jun","Jul","Ago","Sep","Oct","Nov","Dic"];
   var MESES_L = ["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
   var TRIAL_AREAS = AREAS.concat(["Tiroides y neuroendocrinos", "Cerebrales", "Fase I / tumores sólidos", "Otros", "Sin especificar"]);
-  var ACT = null, SEL = { anio: [], area: [], fase: [] }, ENS_ALL = false;
+  var ACT = null, SEL = { anio: [], area: [], fase: [] }, ENS_ALL = false, DON_Y = null;
 
   function toggle(dim, v) {
     var a = SEL[dim], i = a.indexOf(v);
@@ -560,6 +605,72 @@ footer { margin-top:3rem; padding:2rem 16px; text-align:center; font-size:.85rem
     return max;
   }
   function heatKey(id, max) { var k = document.getElementById(id); k.innerHTML = ""; k.appendChild(el("span", null, "1")); k.appendChild(el("i")); k.appendChild(el("span", null, fmt(max) + " pacientes")); }
+
+  // Columnas agrupadas (como el dashboard): groups:[{label,key,dim,onclick}], series:[{name,key,col,line,dim}]
+  function groupedCols(id, groups, series, val, tipf) {
+    var box = document.getElementById(id); box.innerHTML = "";
+    var W = boxW(id), H = 290, L = 34, R = 8, T = 18, B = 44, iw = W - L - R, ih = H - T - B;
+    var svg = sv("svg", { width: W, height: H, viewBox: "0 0 " + W + " " + H, role: "img" }, box);
+    var mx = 1; groups.forEach(function (g) { series.forEach(function (s) { mx = Math.max(mx, val(g, s)); }); });
+    var max = niceMax(mx), y = function (v) { return T + ih - ih * v / max; };
+    var gw = iw / groups.length, inner = gw * 0.78, bw = Math.max(3, (inner - 2 * (series.length - 1)) / series.length);
+    var showVals = bw >= 18;
+    var gr = sv("g", { "class": "grid" }, svg);
+    for (var t = 0; t <= 4; t++) { var v = max * t / 4; sv("line", { x1: L, x2: L + iw, y1: y(v), y2: y(v) }, gr); stext(svg, L - 6, y(v) + 4, fmt(v), null, "end"); }
+    groups.forEach(function (g, gi) {
+      var x0 = L + gw * gi + (gw - inner) / 2;
+      series.forEach(function (s, si) {
+        var v = val(g, s), x = x0 + si * (bw + 2), h = ih * v / max, op = (g.dim || s.dim) ? .25 : 1;
+        if (v) {
+          var r = Math.min(4, bw / 2, h);
+          var path = sv("path", { d: "M" + x + " " + (T + ih) + " V" + (T + ih - h + r) + " Q" + x + " " + (T + ih - h) + " " + (x + r) + " " + (T + ih - h) + " H" + (x + bw - r) + " Q" + (x + bw) + " " + (T + ih - h) + " " + (x + bw) + " " + (T + ih - h + r) + " V" + (T + ih) + " Z" }, svg);
+          path.style.fill = "var(" + s.col + ")"; path.style.opacity = op; path.style.cursor = "pointer";
+          if (s.line) { path.style.stroke = "var(" + s.line + ")"; path.style.strokeWidth = "1"; }
+          tipOn(path, tipf(g, s, v));
+          if (g.onclick) path.addEventListener("click", function () { hideTip(); g.onclick(); });
+          if (showVals) { var tv = stext(svg, x + bw / 2, T + ih - h - 4, fmt(v), null, "middle"); tv.style.opacity = op; tv.style.fontSize = "10px"; }
+        }
+      });
+      var lab = g.label.split(" ");
+      var mid = L + gw * gi + gw / 2, lines = [];
+      if (gw < 90 && lab.length > 1) { lines = [lab[0], lab.slice(1).join(" ")]; } else lines = [g.label];
+      lines.forEach(function (ln, li) {
+        var tl = stext(svg, mid, T + ih + 16 + li * 13, ln.length > 14 && gw < 70 ? ln.slice(0, 12) + "…" : ln, "lab", "middle");
+        tl.style.opacity = g.dim ? .35 : 1; tl.style.fontSize = "11px";
+      });
+    });
+    sv("line", { x1: L, x2: L + iw, y1: T + ih, y2: T + ih, "class": "base" }, svg);
+  }
+
+  // Barras finas apiladas: xs:[{label,tick,tip}], series:[{name,col}]
+  function stackCols(id, xs, series, val) {
+    var box = document.getElementById(id); box.innerHTML = "";
+    var W = boxW(id), H = 240, L = 30, R = 6, T = 12, B = 26, iw = W - L - R, ih = H - T - B;
+    var tots = xs.map(function (x) { return series.reduce(function (t, s) { return t + val(x, s); }, 0); });
+    if (!tots.some(Boolean)) { box.appendChild(el("div", "empty", "Sin datos para este filtro.")); return; }
+    var max = niceMax(Math.max.apply(null, tots.concat([1]))), y = function (v) { return T + ih - ih * v / max; };
+    var svg = sv("svg", { width: W, height: H, viewBox: "0 0 " + W + " " + H, role: "img" }, box);
+    var gr = sv("g", { "class": "grid" }, svg);
+    for (var t = 0; t <= 4; t++) { var v = max * t / 4; sv("line", { x1: L, x2: L + iw, y1: y(v), y2: y(v) }, gr); stext(svg, L - 6, y(v) + 4, fmt(v), null, "end"); }
+    var cw = iw / xs.length, bw = Math.max(2, Math.min(14, cw * 0.55));
+    xs.forEach(function (x, i) {
+      var cx = L + cw * i + cw / 2, acc = 0, parts = [];
+      series.forEach(function (s) {
+        var v = val(x, s); if (!v) return;
+        var y0 = y(acc), y1 = y(acc + v); acc += v;
+        var r = sv("rect", { x: cx - bw / 2, y: y1, width: bw, height: Math.max(0, y0 - y1 - 1), rx: Math.min(2, bw / 2) }, svg);
+        r.style.fill = "var(" + s.col + ")";
+        parts.push(s.name + ": " + fmt(v));
+      });
+      if (x.tick) { var tl = sv("line", { x1: L + cw * i, x2: L + cw * i, y1: T, y2: T + ih + 6 }, svg); tl.style.stroke = "var(--line)"; }
+      if (x.label) stext(svg, x.tick ? L + cw * i + 3 : cx, H - 8, x.label, null, x.tick ? "start" : "middle");
+      var hit = sv("rect", { "class": "hit", x: L + cw * i, y: T, width: cw, height: ih }, svg);
+      var txt = x.tip + ": " + fmt(tots[i]) + " pacientes" + (parts.length > 1 ? "\n" + parts.join("\n") : "");
+      hit.addEventListener("mousemove", function (e) { showTip(e, txt); });
+      hit.addEventListener("mouseleave", hideTip);
+    });
+    sv("line", { x1: L, x2: L + iw, y1: T + ih, y2: T + ih, "class": "base" }, svg);
+  }
 
   // Línea: xs:[label], series:[{name,col,vals}]
   function lineChart(id, xs, series) {
@@ -678,135 +789,164 @@ footer { margin-top:3rem; padding:2rem 16px; text-align:center; font-size:.85rem
     box.appendChild(ul);
   }
 
+  // ---- filtros por gráfico (segmentadores a la derecha) ----
+  var FS = {
+    area: { anio: [], fase: [] }, mes: { anio: [], area: [] }, fase: { anio: [], area: [] },
+    ens: { anio: [], area: [] }, med: { anio: [], fase: [] }, act: { fase: [] }, ic: { area: [] }, tpp: { area: [], fase: [] }
+  };
+  function fok(st, dim, v) { var s = st[dim]; return !s || !s.length || s.indexOf(v) >= 0; }
+  // groups: [[dim, title, values, colors?]]
+  function fpanel(id, key, groups) {
+    var box = document.getElementById(id); box.innerHTML = "";
+    var st = FS[key];
+    groups.forEach(function (g) {
+      var dim = g[0], wrap = el("div", "fg" + (g[2].length <= 4 ? " row" : "")), h = el("h4", null, g[1]);
+      if (st[dim].length) { var clr = el("button", null, "Todos"); clr.type = "button"; clr.addEventListener("click", function () { st[dim] = []; drawActividad(); }); h.appendChild(clr); }
+      wrap.appendChild(h);
+      var opts = el("div", "opts");
+      g[2].forEach(function (v, i) {
+        var b = el("button"); b.type = "button";
+        if (g[3]) { var ic = el("i"); ic.style.setProperty("--c", "var(" + g[3][i] + ")"); b.appendChild(ic); }
+        b.appendChild(document.createTextNode(v));
+        b.setAttribute("aria-pressed", st[dim].indexOf(v) >= 0 ? "true" : "false");
+        b.addEventListener("click", function () { var a = st[dim], k = a.indexOf(v); if (k >= 0) a.splice(k, 1); else a.push(v); drawActividad(); });
+        opts.appendChild(b);
+      });
+      wrap.appendChild(opts); box.appendChild(wrap);
+    });
+  }
+  function selTxt(arr, all) { return arr.length ? arr.slice().sort().join(", ") : all; }
+
+  // ---- números tipo tragaperras ----
+  var ROLLED = false;
+  function rollTo(id, n) {
+    var node = document.getElementById(id), txt = fmt(n);
+    node.innerHTML = ""; node.setAttribute("aria-label", txt);
+    var strips = [];
+    txt.split("").forEach(function (ch, i) {
+      if (!/\d/.test(ch)) { node.appendChild(el("span", "sep", ch)); return; }
+      var d = el("span", "dg"), st = el("span", "strip"), loops = 2 + i;
+      for (var k = 0; k < loops * 10 + (+ch) + 1; k++) st.appendChild(el("span", null, String(k % 10)));
+      st.setAttribute("aria-hidden", "true");
+      d.appendChild(st); node.appendChild(d);
+      strips.push([st, loops * 10 + (+ch), i]);
+    });
+    requestAnimationFrame(function () { requestAnimationFrame(function () {
+      strips.forEach(function (s) { s[0].style.transitionDuration = (1.3 + s[2] * 0.25) + "s"; s[0].style.transform = "translateY(-" + (s[1] * 1.15) + "em)"; });
+    }); });
+  }
+
   function drawActividad() {
-    var a = ACT;
-    slicer("slAnio", "anio", a.years);
-    slicer("slArea", "area", AREAS);
-    slicer("slFase", "fase", FASES);
-    document.getElementById("slClear").hidden = !(SEL.anio.length || SEL.area.length || SEL.fase.length);
-    var f = function (rows, skip) { return rows.filter(function (r) { return ["anio", "area", "fase"].every(function (d) { return d === skip || r[d] == null || pass(d, r[d]); }); }); };
+    var a = ACT, Y = a.years[a.years.length - 1];
+    var areaColsOf = function (list) { return list.map(function (x) { return AREA_COL[AREAS.indexOf(x)]; }); };
 
-    var P = f(a.P);
-    var E = a.E.filter(function (r) { return pass("area", r.area) && pass("fase", r.fase); });
-    var TP = (a.T || []).filter(function (r) { return pass("area", r.area) && pass("fase", r.fase); });
+    // KPIs: solo el año en curso
+    var Pk = a.P.filter(function (r) { return r.anio === Y; });
+    var EA0 = a.E.filter(function (r) { return r.estado === "activo"; });
+    var newY = sum(a.E.filter(function (r) { return r.anio_inicio === Y; }));
+    var tY = (a.T || []).filter(function (r) { return r.anio_inicio === Y; }).map(function (r) { return r.dias; });
+    var K = [["kPac", sum(Pk)], ["kEnsPac", Object.keys(by(Pk, "ensayo")).length], ["kNew", newY], ["kAct", sum(EA0)], ["kIni", Math.round(median(tY) || 0)]];
+    document.getElementById("kPacL").textContent = "pacientes incluidos en " + Y;
+    document.getElementById("kEnsPacL").textContent = "ensayos con pacientes incluidos en " + Y;
+    document.getElementById("kNewL").textContent = "ensayos nuevos en " + Y;
+    document.getElementById("kActL").textContent = "ensayos activos hoy, " + fmt(sum(EA0.filter(function (r) { return r.con_pac; }))) + " ya con pacientes";
+    document.getElementById("kIniL").textContent = "días de mediana hasta el primer paciente, ensayos de " + Y;
+    var visible = document.getElementById("actividad").classList.contains("on");
+    if (!ROLLED && visible) { ROLLED = true; K.forEach(function (k) { rollTo(k[0], k[1]); }); }
+    else if (!ROLLED) K.forEach(function (k) { document.getElementById(k[0]).textContent = fmt(k[1]); });
 
-    // KPIs
-    document.getElementById("kPac").textContent = fmt(sum(P));
-    document.getElementById("kEnsPac").textContent = fmt(Object.keys(by(P, "ensayo")).length);
-    var EA = E.filter(function (r) { return r.estado === "activo"; });
-    document.getElementById("kAct").textContent = fmt(sum(EA));
-    document.getElementById("kActL").textContent = "ensayos activos hoy, " + fmt(sum(EA.filter(function (r) { return r.con_pac; }))) + " ya con pacientes";
-    var TPk = TP.filter(function (r) { return pass("anio", r.anio_inicio); });
-    var mk = median(TPk.map(function (r) { return r.dias; }));
-    document.getElementById("kIni").textContent = mk == null ? "–" : fmt(Math.round(mk));
-    document.getElementById("kIniL").textContent = "días de mediana hasta el primer paciente (" + fmt(TPk.length) + " ensayos iniciados " + (SEL.anio.length ? "en " + SEL.anio.slice().sort().join(", ") : "desde 2023") + ")";
-
-    // 1. Mapa de calor área × año
-    var Pa = f(a.P, "area"), Py = f(a.P, "anio");
-    var Pay = a.P.filter(function (r) { return pass("fase", r.fase); });
+    // 1. Por área (columnas agrupadas por año, como el dashboard)
+    var F1 = FS.area;
+    fpanel("fpArea", "area", [["anio", "Año", a.years], ["fase", "Fase", FASES]]);
     var byYA = {};
-    Pay.forEach(function (r) { var k = r.anio + "|" + r.area; byYA[k] = (byYA[k] || 0) + r.n; });
-    var aRows = AREAS.map(function (ar) { return { label: ar, key: ar, dim: !pass("area", ar), onclick: function () { toggle("area", ar); } }; });
-    var yCols = a.years.map(function (y) { return { label: y, key: y, dim: !pass("anio", y), onclick: function () { toggle("anio", y); } }; });
-    var mA = heatmap("chArea", aRows, yCols, function (r, c) { return byYA[c.key + "|" + r.key] || 0; },
-      function (r, c, v) { return r.key + " · " + c.key + ": " + fmt(v) + " pacientes"; }, function (r) { toggle("area", r.key); });
-    heatKey("keyArea", mA);
-    table("tbArea", ["Área"].concat(a.years, ["Total"]), AREAS.map(function (ar) {
-      var vals = a.years.map(function (y) { return byYA[y + "|" + ar] || 0; });
-      return [ar].concat(vals, [vals.reduce(function (s, v) { return s + v; }, 0)]);
-    }));
+    a.P.filter(function (r) { return fok(F1, "fase", r.fase); }).forEach(function (r) { var k = r.anio + "|" + r.area; byYA[k] = (byYA[k] || 0) + r.n; });
+    var YCOL = ["--y1", "--y2", "--y3", "--y4"];
+    var ySer = a.years.map(function (y, i) { return { name: y, key: y, col: YCOL[i % 4], line: i % 4 === 0 ? "--y1l" : null }; }).filter(function (s) { return fok(F1, "anio", s.key); });
+    legend("legArea", ySer.map(function (s) { return s.name; }), ySer.map(function (s) { return s.col; }));
+    var aTot = {}; AREAS.forEach(function (ar) { aTot[ar] = ySer.reduce(function (t, s) { return t + (byYA[s.key + "|" + ar] || 0); }, 0); });
+    document.getElementById("subArea").textContent = "Número de pacientes de cada año" + (F1.fase.length ? ", " + selTxt(F1.fase) : "");
+    groupedCols("chArea", AREAS.slice().sort(function (x, y) { return aTot[y] - aTot[x]; }).map(function (ar) { return { label: ar, key: ar }; }),
+      ySer, function (g, sr) { return byYA[sr.key + "|" + g.key] || 0; },
+      function (g, sr, v) { return g.key + " · " + sr.key + ": " + fmt(v) + " pacientes"; });
 
-    // 2. Donut por fase
-    var Pf = f(a.P, "fase"), byF = by(Pf, "fase");
-    var yrsTxt = SEL.anio.length ? SEL.anio.slice().sort().join(", ") : a.years[0] + "–" + a.years[a.years.length - 1];
-    document.getElementById("subFase").textContent = "Porcentaje de pacientes, " + yrsTxt + ". Pulsa una fase para filtrar.";
-    donut("chFase", FASES.map(function (fz, i) { return { name: fz, value: byF[fz] || 0, col: FASE_COL[i], dim: !pass("fase", fz), onclick: function () { toggle("fase", fz); } }; }));
-    var totF = sum(Pf);
-    table("tbFase", ["Fase", "Pacientes", "%"], FASES.map(function (fz) { return [fz, byF[fz] || 0, pct(byF[fz] || 0, totF)]; }));
+    // 2. Por mes (barras finas apiladas por área)
+    var F2 = FS.mes;
+    fpanel("fpMes", "mes", [["anio", "Año", a.years], ["area", "Área", AREAS, AREA_COL]]);
+    var yrs = a.years.filter(function (y) { return fok(F2, "anio", y); }), ars = AREAS.filter(function (x) { return fok(F2, "area", x); });
+    var byM = {};
+    a.P.forEach(function (r) { if (fok(F2, "anio", r.anio) && fok(F2, "area", r.area)) { var k = r.anio + "|" + r.mes + "|" + r.area; byM[k] = (byM[k] || 0) + r.n; } });
+    var xs = [];
+    yrs.forEach(function (y) { MESES.forEach(function (m, i) { xs.push({ y: y, m: i + 1, label: yrs.length === 1 ? m : (i === 0 ? y : ""), tick: yrs.length > 1 && i === 0, tip: MESES_L[i] + " de " + y }); }); });
+    legend("legMes", ars, areaColsOf(ars));
+    document.getElementById("subMes").textContent = "Número de pacientes incluidos cada mes, por área · " + selTxt(F2.anio, a.years[0] + "–" + Y);
+    stackCols("chMes", xs, ars.map(function (ar) { return { name: ar, col: AREA_COL[AREAS.indexOf(ar)] }; }), function (x, s) { return byM[x.y + "|" + x.m + "|" + s.name] || 0; });
 
-    // 3. Mapa de calor año × mes
-    var byYM = {};
-    Py.forEach(function (r) { var k = r.anio + "|" + r.mes; byYM[k] = (byYM[k] || 0) + r.n; });
-    var mCols = MESES.map(function (m, i) { return { label: m, short: m.charAt(0), key: i + 1 }; });
-    var mRows = a.years.map(function (y) { return { label: y, key: y, dim: !pass("anio", y), onclick: function () { toggle("anio", y); } }; });
-    var mM = heatmap("chMes", mRows, mCols, function (r, c) { return byYM[r.key + "|" + c.key] || 0; },
-      function (r, c, v) { return MESES_L[c.key - 1] + " de " + r.key + ": " + fmt(v) + " pacientes"; }, null, "3.2rem");
-    heatKey("keyMes", mM);
-    table("tbMes", ["Año"].concat(MESES, ["Total"]), a.years.map(function (y) {
-      var vals = MESES.map(function (m, i) { return byYM[y + "|" + (i + 1)] || 0; });
-      return [y].concat(vals, [vals.reduce(function (s, v) { return s + v; }, 0)]);
-    }));
+    // 3. Por fase (donut)
+    var F3 = FS.fase;
+    fpanel("fpFase", "fase", [["anio", "Año", a.years], ["area", "Área", AREAS, AREA_COL]]);
+    var Pf = a.P.filter(function (r) { return fok(F3, "anio", r.anio) && fok(F3, "area", r.area); }), byF = by(Pf, "fase");
+    document.getElementById("subFase").textContent = "Porcentaje de pacientes · " + selTxt(F3.anio, a.years[0] + "–" + Y) + (F3.area.length ? " · " + selTxt(F3.area) : "");
+    donut("chFase", FASES.map(function (fz, i) { return { name: fz, value: byF[fz] || 0, col: FASE_COL[i], onclick: function () {} }; }));
 
     // 4. Ranking por ensayo
+    var F4 = FS.ens;
+    fpanel("fpEns", "ens", [["anio", "Año", a.years], ["area", "Área", AREAS, AREA_COL]]);
     var byE = {}, eArea = {};
-    P.forEach(function (r) { byE[r.ensayo] = (byE[r.ensayo] || 0) + r.n; eArea[r.ensayo] = r.area; });
+    a.P.forEach(function (r) { if (fok(F4, "anio", r.anio) && fok(F4, "area", r.area)) { byE[r.ensayo] = (byE[r.ensayo] || 0) + r.n; eArea[r.ensayo] = r.area; } });
     var ens = Object.keys(byE).sort(function (x, y) { return byE[y] - byE[x] || x.localeCompare(y); });
     var lim = ENS_ALL ? ens.length : 12;
-    document.getElementById("subEns").textContent = ENS_ALL ? "Todos los ensayos (" + ens.length + "), color según el área" : "Los " + Math.min(12, ens.length) + " ensayos con más pacientes, de " + ens.length + ". Color según el área.";
+    document.getElementById("subEns").textContent = (ENS_ALL ? "Todos los ensayos (" + ens.length + ")" : "Los " + Math.min(12, ens.length) + " ensayos con más pacientes, de " + ens.length) + " · " + selTxt(F4.anio, a.years[0] + "–" + Y);
     document.getElementById("btnEns").textContent = ENS_ALL ? "Ver solo los 12 primeros" : "Ver todos";
     document.getElementById("btnEns").hidden = ens.length <= 12;
     var shownE = ens.slice(0, lim), aInE = AREAS.filter(function (ar) { return shownE.some(function (e) { return eArea[e] === ar; }); });
-    legend("legEns", aInE, aInE.map(function (ar) { return AREA_COL[AREAS.indexOf(ar)]; }));
+    legend("legEns", aInE, areaColsOf(aInE));
     bars("chEns", shownE.map(function (e) {
-      var i = AREAS.indexOf(eArea[e]);
-      return { label: e, parts: [{ name: eArea[e], value: byE[e], col: AREA_COL[i], tip: e + " · " + eArea[e] + ": " + fmt(byE[e]) + " pacientes" }] };
+      return { label: e, parts: [{ name: eArea[e], value: byE[e], col: AREA_COL[AREAS.indexOf(eArea[e])], tip: e + " · " + eArea[e] + ": " + fmt(byE[e]) + " pacientes" }] };
     }));
 
     // 5. Media de pacientes por ensayo (piruleta)
+    var F5 = FS.med;
+    fpanel("fpMed", "med", [["anio", "Año", a.years], ["fase", "Fase", FASES]]);
+    var P5 = a.P.filter(function (r) { return fok(F5, "anio", r.anio) && fok(F5, "fase", r.fase); });
+    document.getElementById("subMed").textContent = "Pacientes incluidos entre el número de ensayos con algún paciente, por área · " + selTxt(F5.anio, a.years[0] + "–" + Y);
     var medRows = AREAS.map(function (ar) {
-      var rs = Pa.filter(function (r) { return r.area === ar; }), n = sum(rs), k = Object.keys(by(rs, "ensayo")).length;
+      var rs = P5.filter(function (r) { return r.area === ar; }), n = sum(rs), k = Object.keys(by(rs, "ensayo")).length;
       return { ar: ar, n: n, k: k, v: k ? Math.round(n / k * 10) / 10 : 0 };
     }).filter(function (x) { return x.k; }).sort(function (x, y) { return y.v - x.v; });
-    var allN = sum(P), allK = Object.keys(by(P, "ensayo")).length;
+    var allN = sum(P5), allK = Object.keys(by(P5, "ensayo")).length;
     lollipop("chMed", medRows.map(function (x) {
-      return { label: x.ar, value: x.v, col: AREA_COL[AREAS.indexOf(x.ar)], dim: !pass("area", x.ar), tip: x.ar + ": " + fmt(x.n) + " pacientes en " + fmt(x.k) + " ensayos (" + x.v.toLocaleString("es-ES") + " por ensayo)", onclick: function () { toggle("area", x.ar); } };
+      return { label: x.ar, value: x.v, col: AREA_COL[AREAS.indexOf(x.ar)], tip: x.ar + ": " + fmt(x.n) + " pacientes en " + fmt(x.k) + " ensayos (" + x.v.toLocaleString("es-ES") + " por ensayo)" };
     }), allK ? allN / allK : 0, "media " + (allK ? (allN / allK).toLocaleString("es-ES", { maximumFractionDigits: 1 }) : "–"));
-    table("tbMed", ["Área", "Pacientes", "Ensayos con pacientes", "Media"], medRows.map(function (x) { return [x.ar, x.n, x.k, x.v.toLocaleString("es-ES")]; }));
-
-    // 6. Reclutamiento abierto (fichas)
-    var rec = document.getElementById("chRec"); rec.innerHTML = "";
-    var byAr = {};
-    TRIALS.forEach(function (t) { if (!t.area) return; var o = byAr[t.area] = byAr[t.area] || { ab: 0, px: 0 }; if (t.estado === "proxima_apertura") o.px++; else if (t.estado === "abierto") o.ab++; });
-    var recAreas = Object.keys(byAr).filter(function (ar) { return SEL.area.length ? SEL.area.indexOf(ar) >= 0 : true; }).sort(function (x, y) { return byAr[y].ab - byAr[x].ab || x.localeCompare(y, "es"); });
-    if (!TRIALS.length) rec.appendChild(el("div", "empty", "Cargando…"));
-    else if (!recAreas.length) rec.appendChild(el("div", "empty", "Sin ensayos con reclutamiento abierto en esta área."));
-    recAreas.forEach(function (ar) {
-      var o = byAr[ar], t = el("a"); t.href = "#ensayos"; var ai = AREAS.indexOf(ar); t.style.setProperty("--c", ai >= 0 ? "var(" + AREA_COL[ai] + ")" : "var(--line)");
-      t.appendChild(el("div", "tn", fmt(o.ab)));
-      t.appendChild(el("div", "ta", ar));
-      if (o.px) t.appendChild(el("div", "ts", "+" + o.px + " en próxima apertura"));
-      t.setAttribute("aria-label", ar + ": " + o.ab + " ensayos con reclutamiento abierto");
-      t.addEventListener("click", function () { var s = document.getElementById("fArea"); s.value = ar; renderTrials(); });
-      rec.appendChild(t);
-    });
 
     // 7. Activos por área (con / sin pacientes)
+    fpanel("fpAct", "act", [["fase", "Fase", FASES]]);
+    var EA = EA0.filter(function (r) { return fok(FS.act, "fase", r.fase); });
     var actC = by(EA.filter(function (r) { return r.con_pac; }), "area"), actS = by(EA.filter(function (r) { return !r.con_pac; }), "area");
     var actT = by(EA, "area");
     var actRows = TRIAL_AREAS.filter(function (x) { return actT[x]; }).sort(function (x, y) { return actT[y] - actT[x]; });
     legend("legAct", ["Con pacientes incluidos", "Aún sin pacientes"], ["--p3", "--p1"]);
     bars("chAct", actRows.map(function (x) {
-      var i = AREAS.indexOf(x);
       return { label: x, parts: [
         { name: "con pacientes", value: actC[x] || 0, col: "--p3", tip: x + ": " + fmt(actC[x] || 0) + " activos con pacientes incluidos" },
-        { name: "sin pacientes", value: actS[x] || 0, col: "--p1", tip: x + ": " + fmt(actS[x] || 0) + " activos aún sin pacientes" }],
-        onclick: i >= 0 ? function () { toggle("area", x); } : null };
+        { name: "sin pacientes", value: actS[x] || 0, col: "--p1", tip: x + ": " + fmt(actS[x] || 0) + " activos aún sin pacientes" }] };
     }));
-    table("tbAct", ["Área", "Activos", "Con pacientes", "Aún sin pacientes"], actRows.map(function (x) { return [x, actT[x], actC[x] || 0, actS[x] || 0]; }));
 
-    // 8. Iniciados y cerrados por año (líneas)
-    var iniY = by(E.filter(function (r) { return r.anio_inicio; }).map(function (r) { return { k: r.anio_inicio, n: r.n }; }), "k");
-    var cieY = by(E.filter(function (r) { return r.anio_cierre; }).map(function (r) { return { k: r.anio_cierre, n: r.n }; }), "k");
+    // 8. Nuevos y cerrados por año (líneas)
+    fpanel("fpIC", "ic", [["area", "Área", AREAS, AREA_COL]]);
+    var E8 = a.E.filter(function (r) { return fok(FS.ic, "area", r.area); });
+    var iniY = by(E8.filter(function (r) { return r.anio_inicio; }).map(function (r) { return { k: r.anio_inicio, n: r.n }; }), "k");
+    var cieY = by(E8.filter(function (r) { return r.anio_cierre; }).map(function (r) { return { k: r.anio_cierre, n: r.n }; }), "k");
     legend("legIC", ["Nuevos (visita de inicio)", "Cerrados"], ["--s1", "--s2"]);
     lineChart("chIC", a.iniYears, [
       { name: "Nuevos", col: "--s1", vals: a.iniYears.map(function (y) { return iniY[y] || 0; }) },
       { name: "Cerrados", col: "--s2", dash: true, vals: a.iniYears.map(function (y) { return cieY[y] || 0; }) }]);
-    table("tbIC", ["Año", "Nuevos", "Cerrados"], a.iniYears.map(function (y) { return [y, iniY[y] || 0, cieY[y] || 0]; }));
 
     // 9. Tiempo hasta el primer paciente (puntos)
+    fpanel("fpTpp", "tpp", [["area", "Área", AREAS, AREA_COL], ["fase", "Fase", FASES]]);
+    var TP = (a.T || []).filter(function (r) { return fok(FS.tpp, "area", r.area) && fok(FS.tpp, "fase", r.fase); });
     var tYears = Object.keys(by((a.T || []).map(function (r) { return { k: r.anio_inicio, n: 1 }; }), "k")).sort();
     dotPlot("chTpp", tYears.map(function (y) {
-      return { label: y, dim: !pass("anio", y), pts: TP.filter(function (r) { return r.anio_inicio === y; }).map(function (r) {
+      return { label: y, pts: TP.filter(function (r) { return r.anio_inicio === y; }).map(function (r) {
         return { v: r.dias, tip: "Iniciado en " + y + " · " + r.area + (r.fase ? " · " + r.fase : "") + ": " + fmt(r.dias) + " días" };
       }) };
     }), "días");
@@ -826,9 +966,54 @@ footer { margin-top:3rem; padding:2rem 16px; text-align:center; font-size:.85rem
     a.years = Object.keys(by(a.P, "anio")).sort();
     a.iniYears = Object.keys(by(a.E.filter(function (r) { return r.anio_inicio; }).map(function (r) { return { k: r.anio_inicio, n: 1 }; }), "k")).filter(function (y) { return y >= "2019"; }).sort();
     ACT = a;
-    document.getElementById("slClear").addEventListener("click", function () { SEL = { anio: [], area: [], fase: [] }; drawActividad(); });
     document.getElementById("btnEns").addEventListener("click", function () { ENS_ALL = !ENS_ALL; drawActividad(); });
     drawActividad();
+  }
+
+  // ---- iconos de órgano (trazo simple) ----
+  var M = function (d) { return '<g transform="matrix(-1 0 0 1 40 0)">' + d + "</g>"; };
+  var KID = '<path d="M15 7c-5 0-8 5-8 12s3 12 8 12c3 0 4-3 2-6-1-2-1-9 0-11 2-3 1-7-2-7z"/><path d="M16 19h3l1 15"/>';
+  var LUNG = '<path d="M15 13c-4 1-8 8-8 16 0 4 3 5 6 4 3-1 4-3 4-7V15c0-1-1-2-2-2z"/>';
+  var LOBE = '<path d="M20 17c-2-5-9-6-10 0-1 5 2 10 6 10 2 0 4-2 4-4"/>';
+  var BRAIN = '<path d="M20 8c-2-2-6-2-7 1-4 0-6 4-4 7-3 2-2 7 1 8 0 4 4 6 7 4 1 2 3 2 3 0"/><path d="M13 15c2 0 3 1 3 3M11 24c2-1 4 0 5 1"/>';
+  var ORGAN = {
+    "Digestivo": '<path d="M15 5v7c0 3-5 4-5 10 0 7 6 12 13 12 6 0 10-4 10-8 0-5-5-7-8-4-2 2-5 0-5-3V5"/>',
+    "Genitourinario": KID + M(KID) + '<path d="M17 34h6"/>',
+    "Pulmón": '<path d="M20 5v12M20 17l-3 3M20 17l3 3"/>' + LUNG + M(LUNG),
+    "Mama": '<path d="M16 6c2-2 6-2 8 0 2 3 0 7-4 12l-8 15M20 18l8 15M16 6c-2 3 0 7 4 12"/>',
+    "Cabeza y cuello": '<path d="M25 35v-5h4c1 0 2-1 2-2v-4l3-1-3-6c0-6-5-11-11-11S8 10 8 17c0 4 2 7 5 9v9"/>',
+    "Melanoma y piel": '<path d="M5 27c4-3 8-3 12 0s9 3 13 0c2-1 4-1 5 0M5 33h30"/><path d="M17 12c2-3 7-2 8 1s-1 6-4 6-6-3-4-7z"/>',
+    "Ginecológico": '<path d="M11 13c3 0 5 2 6 4h6c1-2 3-4 6-4M17 17c0 6 1 9 3 9s3-3 3-9M20 26v8"/><circle cx="8" cy="14" r="2.5"/><circle cx="32" cy="14" r="2.5"/>',
+    "Tiroides y neuroendocrinos": '<path d="M20 10v20"/>' + LOBE + M(LOBE),
+    "Cerebrales": BRAIN + M(BRAIN),
+    "Fase I / tumores sólidos": '<path d="M16 6h8M17 6v9l-8 15c-1 2 0 4 2 4h18c2 0 3-2 2-4l-8-15V6M12 26h16"/>'
+  };
+  function organSvg(area) {
+    var s = document.createElementNS(SVGNS, "svg");
+    s.setAttribute("viewBox", "0 0 40 40"); s.setAttribute("width", "40"); s.setAttribute("height", "40"); s.setAttribute("aria-hidden", "true");
+    s.innerHTML = '<g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">' + (ORGAN[area] || '<circle cx="20" cy="20" r="12"/>') + "</g>";
+    return s;
+  }
+  var ORG_COL = { "Tiroides y neuroendocrinos": "--s6", "Cerebrales": "--s3", "Fase I / tumores sólidos": "--s5" };
+  function renderOrgans() {
+    var box = document.getElementById("organs"); if (!box) return; box.innerHTML = "";
+    var byAr = {};
+    TRIALS.forEach(function (t) { if (!t.area) return; var o = byAr[t.area] = byAr[t.area] || { ab: 0, px: 0 }; if (t.estado === "proxima_apertura") o.px++; else if (t.estado === "abierto" || t.estado === "pausado") o.ab++; });
+    var cur = document.getElementById("fArea").value;
+    Object.keys(byAr).sort(function (x, y) { return byAr[y].ab - byAr[x].ab || x.localeCompare(y, "es"); }).forEach(function (ar) {
+      var o = byAr[ar], b = el("button", "organ"); b.type = "button";
+      var ai = AREAS.indexOf(ar);
+      b.style.setProperty("--c", "var(" + (ai >= 0 ? AREA_COL[ai] : (ORG_COL[ar] || "--text-2")) + ")");
+      b.setAttribute("aria-pressed", cur === ar ? "true" : "false");
+      b.appendChild(organSvg(ar));
+      var tx = el("span", "ot");
+      tx.appendChild(el("span", "on", fmt(o.ab)));
+      tx.appendChild(el("span", "oa", ar));
+      if (o.px) tx.appendChild(el("span", "os", "+" + o.px + " en próxima apertura"));
+      b.appendChild(tx);
+      b.addEventListener("click", function () { var s = document.getElementById("fArea"); s.value = s.value === ar ? "" : ar; renderTrials(); });
+      box.appendChild(b);
+    });
   }
 
   // ---- Ensayos ----
@@ -872,6 +1057,7 @@ footer { margin-top:3rem; padding:2rem 16px; text-align:center; font-size:.85rem
     var q = norm(document.getElementById("q").value);
     var fa = document.getElementById("fArea").value, ff = document.getElementById("fFase").value, fb = document.getElementById("fBio").value;
     var list = document.getElementById("trialList"); list.innerHTML = "";
+    renderOrgans();
     var open = TRIALS.filter(function (t) { return t.estado !== "proxima_apertura"; });
     var shown = open.filter(function (t) {
       if (fa && t.area !== fa) return false;
@@ -883,18 +1069,10 @@ footer { margin-top:3rem; padding:2rem 16px; text-align:center; font-size:.85rem
     var active = !!(q || fa || ff || fb || SHOW_ALL);
     var countEl = document.getElementById("count"); countEl.innerHTML = "";
     if (open.length && !active) {
-      countEl.textContent = "Hay " + open.length + " ensayos en el listado. Elige una patología, una fase o un biomarcador, o escribe en el buscador, para ver los que encajan. ";
+      countEl.textContent = "Hay " + open.length + " ensayos en el listado. Pulsa un área arriba, elige una fase o un biomarcador, o escribe en el buscador. ";
       var all = el("button", "linkbtn", "Ver todos"); all.type = "button";
       all.addEventListener("click", function () { SHOW_ALL = true; renderTrials(); });
       countEl.appendChild(all);
-      var quick = el("div", "quick");
-      uniq(open.map(function (t) { return t.area; })).forEach(function (a) {
-        var b = el("button", null, a); b.type = "button";
-        b.appendChild(el("b", null, String(open.filter(function (t) { return t.area === a; }).length)));
-        b.addEventListener("click", function () { document.getElementById("fArea").value = a; renderTrials(); });
-        quick.appendChild(b);
-      });
-      list.appendChild(quick);
       return;
     }
     if (open.length) {
@@ -922,6 +1100,13 @@ footer { margin-top:3rem; padding:2rem 16px; text-align:center; font-size:.85rem
     soon.sort(function (a, b) { return (a.area || "").localeCompare(b.area || "", "es"); }).forEach(function (t) { sl.appendChild(trialCard(t)); });
   }
 
+  function sizeTeam() {
+    var g = document.querySelector(".team"); if (!g || !g.offsetParent) return;
+    var cs = getComputedStyle(g), row = parseFloat(cs.gridAutoRows), gap = parseFloat(cs.rowGap);
+    g.querySelectorAll(".tcard").forEach(function (c) { c.style.gridRowEnd = "auto"; });
+    g.querySelectorAll(".tcard").forEach(function (c) { c.style.gridRowEnd = "span " + Math.ceil((c.getBoundingClientRect().height + gap) / (row + gap)); });
+  }
+  window.addEventListener("resize", function () { setTimeout(sizeTeam, 100); });
   var VIEWS = Array.prototype.slice.call(document.querySelectorAll("section.view"));
   function route() {
     var id = (location.hash || "#unidad").slice(1);
@@ -931,12 +1116,13 @@ footer { margin-top:3rem; padding:2rem 16px; text-align:center; font-size:.85rem
     document.querySelector("header.hero").classList.toggle("compact", id !== "unidad");
     window.scrollTo(0, 0);
     if (id === "actividad" && ACT) drawActividad();
+    if (id === "equipo") sizeTeam();
   }
   window.addEventListener("hashchange", route);
   var rzT = null;
   window.addEventListener("resize", function () { clearTimeout(rzT); rzT = setTimeout(function () { if (ACT && document.getElementById("actividad").classList.contains("on")) drawActividad(); }, 150); });
   route();
-  window.addEventListener("load", function () { setTimeout(function () { window.scrollTo(0, 0); }, 0); });
+  window.addEventListener("load", function () { setTimeout(function () { window.scrollTo(0, 0); sizeTeam(); }, 0); });
 
   fetch("data/actividad.json").then(function (r) { return r.json(); }).then(renderActividad).catch(function () {});
   fetch("data/ensayos.json").then(function (r) { return r.json(); }).then(initTrials).catch(function () { initTrials([]); });
