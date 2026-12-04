@@ -258,6 +258,18 @@ header.hero.compact h1 span::before { content: " · "; }
 .organ .on { font-size:1.6rem; font-weight:300; font-variant-numeric: tabular-nums; }
 .organ .oa { font-size:.85rem; }
 .organ .os { font-size:.72rem; color: var(--text-2); white-space:nowrap; }
+.pairrow { display:grid; grid-template-columns: 1fr 1fr; gap:1rem; }
+.pairrow .cbody { grid-template-columns: minmax(0,1fr) 150px; gap:1rem; }
+@media (max-width: 1060px) { .pairrow { grid-template-columns: 1fr; } }
+.donuts { display:grid; grid-template-columns: repeat(auto-fit, minmax(190px,1fr)); gap:1rem; }
+.dcell { border:1px solid var(--line); border-radius:10px; padding:.6rem .7rem; }
+.dcell .dy { font-weight:700; font-size:.9rem; margin-bottom:.3rem; }
+.dcell .donutwrap { flex-direction:column; align-items:center; gap:.6rem; }
+.dcell .dy { text-align:center; }
+.dcell .dlist { font-size:.82rem; gap:.25rem; flex:0 0 auto; width:100%; max-width:170px; }
+.dcell .dlist li { grid-template-columns: .6rem 1fr auto; gap:.35rem; }
+.dcell .dlist i { width:.6rem; height:.6rem; }
+.dcell .dlist span.n { display:none; }
 #tip { position:fixed; pointer-events:none; white-space:pre-line; max-width:260px; background: var(--text); color: var(--bg); padding:.35rem .55rem; border-radius:6px; font-size:.8rem; opacity:0; transition:opacity .1s; z-index:50; }
 details.tbl { margin-top:.75rem; font-size:.85rem; }
 details.tbl summary { cursor:pointer; color: var(--accent); }
@@ -374,10 +386,10 @@ footer { margin-top:3rem; padding:2rem 16px; text-align:center; font-size:.85rem
     <div class="grid charts one">
       <div class="card chart"><h3>Pacientes incluidos por área</h3><p class="sub" id="subArea">Número de pacientes de cada año</p>
         <div class="cbody"><div class="cmain"><div class="legend" id="legArea"></div><div class="svgbox" id="chArea"></div></div><aside class="fpanel" id="fpArea"></aside></div></div>
+      <div class="card chart"><h3>Pacientes incluidos por fase</h3><p class="sub" id="subFase">Porcentaje de pacientes de cada año</p>
+        <div class="cbody"><div class="cmain"><div class="legend" id="legFase"></div><div class="donuts" id="chFase"></div></div><aside class="fpanel" id="fpFase"></aside></div></div>
       <div class="card chart"><h3>Pacientes incluidos por mes</h3><p class="sub" id="subMes">Número de pacientes incluidos cada mes, por área</p>
         <div class="cbody"><div class="cmain"><div class="legend" id="legMes"></div><div class="svgbox" id="chMes"></div></div><aside class="fpanel" id="fpMes"></aside></div></div>
-      <div class="card chart"><h3>Pacientes incluidos por fase</h3><p class="sub" id="subFase">Porcentaje de pacientes</p>
-        <div class="cbody"><div class="cmain"><div class="donutwrap" id="chFase"></div></div><aside class="fpanel" id="fpFase"></aside></div></div>
       <div class="card chart"><h3>Pacientes incluidos por ensayo</h3><p class="sub" id="subEns">Los 12 ensayos con más pacientes</p>
         <div class="cbody"><div class="cmain"><div class="legend" id="legEns"></div><div class="bars" id="chEns"></div><button type="button" class="linkbtn" id="btnEns">Ver todos</button></div><aside class="fpanel" id="fpEns"></aside></div></div>
       <div class="card chart"><h3>Media de pacientes por ensayo</h3><p class="sub" id="subMed">Pacientes incluidos entre el número de ensayos con algún paciente, por área</p>
@@ -757,11 +769,11 @@ footer { margin-top:3rem; padding:2rem 16px; text-align:center; font-size:.85rem
   }
 
   // Donut: parts:[{name,value,col,dim,onclick}]
-  function donut(id, parts) {
-    var box = document.getElementById(id); box.innerHTML = "";
+  function donut(id, parts, S) {
+    var box = typeof id === "string" ? document.getElementById(id) : id; box.innerHTML = "";
     var tot = parts.reduce(function (a, p) { return a + p.value; }, 0);
     if (!tot) { box.appendChild(el("div", "empty", "Sin datos para este filtro.")); return; }
-    var S = 180, c = S / 2, R = 86, r = 56;
+    S = S || 180; var c = S / 2, R = S * 0.478, r = S * 0.311;
     var svg = sv("svg", { width: S, height: S, viewBox: "0 0 " + S + " " + S, role: "img" }, box);
     var a0 = -Math.PI / 2;
     parts.forEach(function (p) {
@@ -776,7 +788,7 @@ footer { margin-top:3rem; padding:2rem 16px; text-align:center; font-size:.85rem
       path.addEventListener("click", function () { hideTip(); p.onclick(); });
       a0 = a1;
     });
-    var t1 = stext(svg, c, c + 4, fmt(parts.filter(function (p) { return !p.dim; }).reduce(function (a, p) { return a + p.value; }, 0)), null, "middle"); t1.style.fontSize = "26px"; t1.style.fontWeight = "300";
+    var t1 = stext(svg, c, c + 4, fmt(parts.filter(function (p) { return !p.dim; }).reduce(function (a, p) { return a + p.value; }, 0)), null, "middle"); t1.style.fontSize = (S < 150 ? 20 : 26) + "px"; t1.style.fontWeight = "300";
     var t2 = stext(svg, c, c + 22, "pacientes", null, "middle"); t2.style.fontSize = "11px"; t2.style.fill = "var(--text-2)";
     var ul = el("ul", "dlist");
     parts.forEach(function (p) {
@@ -791,7 +803,7 @@ footer { margin-top:3rem; padding:2rem 16px; text-align:center; font-size:.85rem
 
   // ---- filtros por gráfico (segmentadores a la derecha) ----
   var FS = {
-    area: { anio: [], fase: [], area: [] }, mes: { anio: [], area: [] }, fase: { anio: [], area: [] },
+    area: { anio: [], fase: [], area: [] }, mes: { anio: [], area: [] }, fase: { area: [] },
     ens: { anio: [], area: [] }, med: { anio: [], fase: [] }, act: { fase: [] }, ic: { area: [] }, tpp: { area: [], fase: [] }
   };
   function fok(st, dim, v) { var s = st[dim]; return !s || !s.length || s.indexOf(v) >= 0; }
@@ -880,12 +892,18 @@ footer { margin-top:3rem; padding:2rem 16px; text-align:center; font-size:.85rem
     document.getElementById("subMes").textContent = "Número de pacientes incluidos cada mes, por área · " + selTxt(F2.anio, a.years[0] + "–" + Y);
     stackCols("chMes", xs, ars.map(function (ar) { return { name: ar, col: AREA_COL[AREAS.indexOf(ar)] }; }), function (x, s) { return byM[x.y + "|" + x.m + "|" + s.name] || 0; });
 
-    // 3. Por fase (donut)
+    // 3. Por fase: un donut por año
     var F3 = FS.fase;
-    fpanel("fpFase", "fase", [["anio", "Año", a.years], ["area", "Área", AREAS, AREA_COL]]);
-    var Pf = a.P.filter(function (r) { return fok(F3, "anio", r.anio) && fok(F3, "area", r.area); }), byF = by(Pf, "fase");
-    document.getElementById("subFase").textContent = "Porcentaje de pacientes · " + selTxt(F3.anio, a.years[0] + "–" + Y) + (F3.area.length ? " · " + selTxt(F3.area) : "");
-    donut("chFase", FASES.map(function (fz, i) { return { name: fz, value: byF[fz] || 0, col: FASE_COL[i], onclick: function () {} }; }));
+    fpanel("fpFase", "fase", [["area", "Área", AREAS, AREA_COL]]);
+    document.getElementById("subFase").textContent = "Porcentaje de pacientes de cada año" + (F3.area.length ? " · " + selTxt(F3.area) : "");
+    legend("legFase", FASES, FASE_COL);
+    var dbox = document.getElementById("chFase"); dbox.innerHTML = "";
+    a.years.forEach(function (y) {
+      var cell = el("div", "dcell"); cell.appendChild(el("div", "dy", y + (y === Y ? " (hasta hoy)" : "")));
+      var w = el("div", "donutwrap"); cell.appendChild(w); dbox.appendChild(cell);
+      var byF = by(a.P.filter(function (r) { return r.anio === y && fok(F3, "area", r.area); }), "fase");
+      donut(w, FASES.map(function (fz, i) { return { name: fz, value: byF[fz] || 0, col: FASE_COL[i], onclick: function () {} }; }), 130);
+    });
 
     // 4. Ranking por ensayo
     var F4 = FS.ens;
