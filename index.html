@@ -8,15 +8,17 @@
 <style>
 :root {
   color-scheme: light;
-  --bg: #F4F7FA;
+  --bg: #F1F1F3;
   --surface: #FFFFFF;
-  --surface-2: #EEF3F8;
-  --text: #1E2B38;
-  --text-2: #4A5D70;
-  --line: #D9E4EF;
-  --brand: #092F53;
-  --brand-ink: #FFFFFF;
-  --accent: #1B64BE;
+  --surface-2: #E1E7EE;
+  --text: #3E3C41;
+  --text-2: #6A6870;
+  --line: #DCE2E9;
+  --brand: #E1E7EE;
+  --brand-ink: #3E3C41;
+  --brand-line: #B7CCDB;
+  --accent: #45677F;
+  --btn-bg: #3E3C41; --btn-tx: #F1F1F3;
   --badge-open-bg: #E1F3E6; --badge-open-tx: #11592A;
   --badge-soon-bg: #FFF1D6; --badge-soon-tx: #7A4A00;
   --badge-pause-bg: #EDEDED; --badge-pause-tx: #4A4A4A;
@@ -26,8 +28,8 @@
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     color-scheme: dark;
-    --bg:#0F1720; --surface:#16212D; --surface-2:#1D2B3A; --text:#E8EEF4; --text-2:#A7B6C6; --line:#2A3B4D;
-    --brand:#0B2540; --brand-ink:#FFFFFF; --accent:#6AABF1;
+    --bg:#1C1B1F; --surface:#26252A; --surface-2:#30363F; --text:#F1F1F3; --text-2:#B5B3BA; --line:#3A3941;
+    --brand:#2A2F37; --brand-ink:#F1F1F3; --brand-line:#B7CCDB; --accent:#B7CCDB; --btn-bg:#B7CCDB; --btn-tx:#3E3C41;
     --badge-open-bg:#173A24; --badge-open-tx:#9BE0B0; --badge-soon-bg:#3D2E10; --badge-soon-tx:#F5CF85; --badge-pause-bg:#2E2E2E; --badge-pause-tx:#CFCFCF;
     --s1:#338ced; --s2:#e76624; --s3:#00a888; --s4:#d28e05; --s5:#e24d8b; --s6:#0aac23; --s7:#9887ef;
     --p1:#9dc8f7; --p2:#338ced; --p3:#1757ac;
@@ -35,8 +37,8 @@
 }
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --bg:#0F1720; --surface:#16212D; --surface-2:#1D2B3A; --text:#E8EEF4; --text-2:#A7B6C6; --line:#2A3B4D;
-  --brand:#0B2540; --brand-ink:#FFFFFF; --accent:#6AABF1;
+  --bg:#1C1B1F; --surface:#26252A; --surface-2:#30363F; --text:#F1F1F3; --text-2:#B5B3BA; --line:#3A3941;
+  --brand:#2A2F37; --brand-ink:#F1F1F3; --brand-line:#B7CCDB; --accent:#B7CCDB; --btn-bg:#B7CCDB; --btn-tx:#3E3C41;
   --badge-open-bg:#173A24; --badge-open-tx:#9BE0B0; --badge-soon-bg:#3D2E10; --badge-soon-tx:#F5CF85; --badge-pause-bg:#2E2E2E; --badge-pause-tx:#CFCFCF;
   --s1:#338ced; --s2:#e76624; --s3:#00a888; --s4:#d28e05; --s5:#e24d8b; --s6:#0aac23; --s7:#9887ef;
   --p1:#9dc8f7; --p2:#338ced; --p3:#1757ac;
@@ -45,14 +47,16 @@
 html { scroll-behavior: smooth; scroll-padding-top: 64px; }
 body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--text); background: var(--bg); line-height: 1.55; }
 a { color: var(--accent); }
-header.hero { background: var(--brand); color: var(--brand-ink); padding: 3rem 1rem 2.5rem; }
+header.hero { background: var(--brand); color: var(--brand-ink); padding: 3.25rem 0 2.75rem; border-bottom: 4px solid var(--brand-line); }
+.hero .eyebrow { font-size:.8rem; letter-spacing:.12em; text-transform:uppercase; color: var(--text-2); margin:0 0 .9rem; opacity:1; }
 .wrap { max-width: 1100px; margin: 0 auto; padding: 0 16px; }
-.hero h1 { margin: 0 0 .4rem; font-size: clamp(1.6rem, 4vw, 2.3rem); line-height: 1.2; }
-.hero p { margin: 0; opacity: .9; font-size: 1.05rem; max-width: 46rem; }
+.hero h1 { margin: 0 0 .9rem; font-size: clamp(1.8rem, 4.5vw, 2.8rem); line-height: 1.12; font-weight: 700; letter-spacing: -.01em; }
+.hero h1 span { display:block; font-weight: 400; color: var(--text-2); }
+.hero p { margin: 0; font-size: 1.05rem; max-width: 42rem; color: var(--brand-ink); }
 .hero .cta { display:flex; gap:.75rem; flex-wrap:wrap; margin-top:1.5rem; }
 .btn { display:inline-block; padding:.65rem 1.1rem; border-radius:8px; font-weight:600; text-decoration:none; }
-.btn-light { background:#FFFFFF; color:#092F53; }
-.btn-ghost { border:1px solid rgba(255,255,255,.6); color:#FFFFFF; }
+.btn-light { background: var(--btn-bg); color: var(--btn-tx); }
+.btn-ghost { border:1px solid var(--brand-ink); color: var(--brand-ink); }
 nav.top { position: sticky; top:0; z-index:10; background: var(--surface); border-bottom:1px solid var(--line); }
 nav.top ul { list-style:none; margin:0; padding:0 16px; display:flex; gap:1.25rem; overflow-x:auto; max-width:1100px; margin:0 auto; white-space:nowrap; }
 nav.top a { display:block; padding:.85rem 0; color: var(--text-2); text-decoration:none; font-size:.95rem; }
@@ -97,7 +101,7 @@ details.soonwrap > summary { cursor:pointer; color: var(--accent); font-weight:6
 .empty { padding:1.5rem; text-align:center; color: var(--text-2); background: var(--surface); border:1px dashed var(--line); border-radius:10px; }
 .steps { counter-reset: s; display:grid; gap:1rem; grid-template-columns: repeat(auto-fit, minmax(230px,1fr)); }
 .step { position:relative; padding-top:2.6rem; }
-.step::before { counter-increment:s; content: counter(s); position:absolute; top:1rem; left:1.25rem; width:1.8rem; height:1.8rem; border-radius:50%; background: var(--brand); color:#fff; display:grid; place-items:center; font-weight:700; font-size:.9rem; }
+.step::before { counter-increment:s; content: counter(s); position:absolute; top:1rem; left:1.25rem; width:1.8rem; height:1.8rem; border-radius:50%; background: var(--btn-bg); color: var(--btn-tx); display:grid; place-items:center; font-weight:700; font-size:.9rem; }
 .step h3 { margin:0 0 .3rem; font-size:1rem; }
 .step p { margin:0; color: var(--text-2); font-size:.95rem; }
 .contacts { grid-template-columns: repeat(auto-fit, minmax(260px,1fr)); margin-top:1rem; }
@@ -144,8 +148,9 @@ footer { margin-top:3rem; padding:2rem 16px; text-align:center; font-size:.85rem
 
 <header class="hero">
   <div class="wrap">
-    <h1>Unidad de Ensayos Clínicos de Oncología Médica</h1>
-    <p>Hospital Universitario Marqués de Valdecilla (HUMV), Santander. Ensayos clínicos en cáncer de fase I a III para pacientes de Cantabria y de otros hospitales.</p>
+    <p class="eyebrow">Hospital Universitario Marqués de Valdecilla · Santander</p>
+    <h1>Unidad de Ensayos Clínicos <span>Oncología Médica</span></h1>
+    <p>Ensayos clínicos en cáncer de fase I a III para pacientes de Cantabria y de otros hospitales.</p>
     <div class="cta">
       <a class="btn btn-light" href="#ensayos">Ver ensayos abiertos</a>
       <a class="btn btn-ghost" href="#derivar">Derivar un paciente</a>
@@ -170,7 +175,7 @@ footer { margin-top:3rem; padding:2rem 16px; text-align:center; font-size:.85rem
     <div class="card kpi"><div class="n" data-k="pacientes_total">428</div><div class="l">pacientes incluidos en ensayos (2023–2026)</div></div>
     <div class="card kpi"><div class="n" data-k="ensayos_activos">168</div><div class="l">ensayos activos: iniciados y aún no cerrados, estén reclutando o en seguimiento</div></div>
     <div class="card kpi"><div class="n" data-k="ensayos_pendientes">34</div><div class="l">ensayos pendientes de abrir</div></div>
-    <div class="card kpi"><div class="n" id="nAbiertos">78</div><div class="l">ensayos con reclutamiento abierto: se pueden incluir pacientes ahora en el HUMV</div></div>
+    <div class="card kpi"><div class="n" id="nAbiertos">77</div><div class="l">ensayos con reclutamiento abierto: se pueden incluir pacientes ahora en el HUMV</div></div>
   </div>
   <div class="areas" aria-label="Áreas">
     <span class="chip">Digestivo</span><span class="chip">Genitourinario</span><span class="chip">Pulmón</span><span class="chip">Mama</span><span class="chip">Ginecológico</span><span class="chip">Cabeza y cuello</span><span class="chip">Melanoma y piel</span><span class="chip">Cerebrales</span><span class="chip">Tiroides y neuroendocrinos</span><span class="chip">Fase I / tumores sólidos</span>
