@@ -166,6 +166,14 @@ header.hero.compact h1 span::before { content: " · "; }
 .slb button:hover { border-color: var(--band); }
 .slb button[aria-pressed="true"] { background: var(--band); border-color: var(--band); color:#FFFFFF; font-weight:700; }
 .slclear { grid-column: 1 / -1; justify-self:start; font: inherit; font-size:.88rem; background:none; border:none; color: var(--accent); text-decoration:underline; cursor:pointer; padding:0; }
+.tops { display:grid; grid-template-columns:auto repeat(5, minmax(0,1fr)); gap:.6rem; align-items:stretch; margin:.2rem 0 1.2rem; }
+.tops .trofeo { width:64px; align-self:center; }
+.top { border:1px solid var(--line); border-top:4px solid var(--c, var(--line)); border-radius:10px; padding:.55rem .7rem; min-width:0; }
+.top .tn { font-size:.7rem; letter-spacing:.08em; color:var(--muted); text-transform:uppercase; }
+.top .tl { font-size:.68rem; color:var(--muted); text-transform:uppercase; letter-spacing:.04em; }
+.top .te { font-weight:700; font-size:1rem; margin:.15rem 0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.top .tv { font-size:.85rem; color:var(--muted); } .top .tv b { font-size:1.25rem; color:var(--ink, inherit); }
+@media (max-width:720px) { .tops { grid-template-columns:repeat(2, minmax(0,1fr)); } .tops .trofeo { display:none; } }
 .act-kpis .kpi { border-top:4px solid var(--c, var(--line)); }
 .act-kpis .kpi:nth-child(1) { --c: var(--s1); } .act-kpis .kpi:nth-child(2) { --c: var(--s2); } .act-kpis .kpi:nth-child(3) { --c: var(--s4); } .act-kpis .kpi:nth-child(4) { --c: var(--s5); }
 .act-kpis { margin-top:1rem; grid-template-columns: repeat(auto-fit, minmax(150px,1fr)); }
@@ -391,7 +399,7 @@ footer { margin-top:3rem; padding:2rem 16px; text-align:center; font-size:.85rem
       <div class="card chart"><h3>Pacientes incluidos por mes</h3><p class="sub" id="subMes">Número de pacientes incluidos cada mes, por área</p>
         <div class="cbody"><div class="cmain"><div class="legend" id="legMes"></div><div class="svgbox" id="chMes"></div></div><aside class="fpanel" id="fpMes"></aside></div></div>
       <div class="card chart"><h3>Pacientes incluidos por ensayo</h3><p class="sub" id="subEns">Los 12 ensayos con más pacientes</p>
-        <div class="cbody"><div class="cmain"><div class="bars" id="chEns"></div><button type="button" class="linkbtn" id="btnEns">Ver todos</button></div><aside class="fpanel" id="fpEns"></aside></div></div>
+        <div class="cbody"><div class="cmain"><div class="tops" id="topEns"></div><div class="bars" id="chEns"></div><button type="button" class="linkbtn" id="btnEns">Ver todos</button></div><aside class="fpanel" id="fpEns"></aside></div></div>
       
       <div class="card chart"><h3>Ensayos activos por área</h3><p class="sub">Ensayos iniciados y no cerrados, y cuántos tienen ya pacientes incluidos desde 2023</p>
         <div class="cbody"><div class="cmain"><div class="legend" id="legAct"></div><div class="bars" id="chAct"></div></div><aside class="fpanel" id="fpAct"></aside></div></div>
@@ -462,6 +470,7 @@ footer { margin-top:3rem; padding:2rem 16px; text-align:center; font-size:.85rem
   var FASES = ["Fase I","Fase II","Fase III"];
   var FASE_COL = ["--p1","--p2","--p3"];
   var tip = document.getElementById("tip");
+  var TROFEO = '<svg class="trofeo" viewBox="0 0 64 64" aria-hidden="true"><path d="M18 8h28v14a14 14 0 0 1-28 0z" fill="#E8B83A"/><path d="M18 12H9v4a10 10 0 0 0 10 10M46 12h9v4a10 10 0 0 1-10 10" fill="none" stroke="#C9952A" stroke-width="3"/><rect x="29" y="35" width="6" height="9" fill="#C9952A"/><rect x="21" y="44" width="22" height="6" rx="2" fill="#E8B83A"/><rect x="17" y="50" width="30" height="6" rx="2" fill="#B0453A"/><path d="M32 13l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z" fill="#fff"/></svg>';
   function el(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
   function fmt(n) { return n.toLocaleString("es-ES"); }
 
@@ -922,6 +931,16 @@ footer { margin-top:3rem; padding:2rem 16px; text-align:center; font-size:.85rem
     document.getElementById("btnEns").textContent = ENS_ALL ? "Ver solo los 12 primeros" : "Ver todos";
     document.getElementById("btnEns").hidden = ens.length <= 12;
     var shownE = ens.slice(0, lim), XN = a.ens_excel || {};
+    var tbox = document.getElementById("topEns"); tbox.innerHTML = TROFEO;
+    ens.slice(0, 5).forEach(function (e, i) {
+      var c = el("div", "top"); c.style.setProperty("--c", "var(" + AREA_COL[AREAS.indexOf(eArea[e])] + ")");
+      c.title = e + " · " + eArea[e];
+      c.appendChild(el("div", "tn", "Top " + (i + 1) + " · récord"));
+      c.appendChild(el("div", "te", XN[e] || e));
+      var v = el("div", "tv"); v.appendChild(el("b", null, fmt(byE[e]))); v.appendChild(document.createTextNode(" pacientes")); c.appendChild(v);
+      c.appendChild(el("div", "tl", eArea[e]));
+      tbox.appendChild(c);
+    });
     bars("chEns", shownE.map(function (e) {
       return { label: XN[e] || e, parts: [{ name: eArea[e], value: byE[e], col: AREA_COL[AREAS.indexOf(eArea[e])], tip: e + " · " + eArea[e] + ": " + fmt(byE[e]) + " pacientes" }] };
     }));
