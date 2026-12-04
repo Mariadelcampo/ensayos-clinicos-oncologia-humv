@@ -452,7 +452,7 @@ footer { margin-top:3rem; padding:2rem 16px; text-align:center; font-size:.85rem
 
   var MESES = ["Ene","Feb","Mar","Abr","May","Jun","Jul","Ago","Sep","Oct","Nov","Dic"];
   var MESES_L = ["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
-  var TRIAL_AREAS = AREAS.concat(["Fase I / tumores sólidos", "Sin especificar"]);
+  var TRIAL_AREAS = AREAS.concat(["Tiroides y neuroendocrinos", "Cerebrales", "Fase I / tumores sólidos", "Otros", "Sin especificar"]);
   var ACT = null, SEL = { anio: [], area: [], fase: [] }, ENS_ALL = false;
 
   function toggle(dim, v) {
@@ -566,7 +566,7 @@ footer { margin-top:3rem; padding:2rem 16px; text-align:center; font-size:.85rem
     table("tbAct", ["Área", "Activos", "Con pacientes", "Aún sin pacientes"], actRows.map(function (x) { return [x, actT[x], actC[x] || 0, actS[x] || 0]; }));
 
     // 5b. Pacientes según estado del ensayo
-    var EST = [["activo", "Ensayo activo", "--p3"], ["cerrado", "Ensayo cerrado", "--p1"], ["otro", "Sin vincular", "--text-2"]];
+    var EST = [["activo", "Ensayo activo", "--p3"], ["cerrado", "Ensayo cerrado", "--p1"], ["otro", "Sin fecha o sin vincular", "--text-2"]];
     var byYE = {};
     Pna.forEach(function (r) { var e = r.estado === "activo" || r.estado === "cerrado" ? r.estado : "otro"; byYE[r.anio + "|" + e] = (byYE[r.anio + "|" + e] || 0) + r.n; });
     legend("legEst", EST.map(function (x) { return x[1]; }), EST.map(function (x) { return x[2]; }));
