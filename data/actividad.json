@@ -1,0 +1,117 @@
+{
+ "pacientes_total": 428,
+ "ensayos_con_inclusiones": 139,
+ "pac_anio": {
+  "2023": 124,
+  "2024": 92,
+  "2025": 90,
+  "2026": 122
+ },
+ "pac_anio_area": {
+  "2023": {
+   "Digestivo": 73,
+   "Genitourinario": 19,
+   "Pulmón": 15,
+   "Mama": 1,
+   "Cabeza y cuello": 10,
+   "Melanoma y piel": 3,
+   "Ginecológico": 3
+  },
+  "2024": {
+   "Digestivo": 45,
+   "Genitourinario": 23,
+   "Pulmón": 9,
+   "Mama": 7,
+   "Cabeza y cuello": 3,
+   "Melanoma y piel": 5,
+   "Ginecológico": 0
+  },
+  "2025": {
+   "Digestivo": 34,
+   "Genitourinario": 16,
+   "Pulmón": 8,
+   "Mama": 17,
+   "Cabeza y cuello": 4,
+   "Melanoma y piel": 10,
+   "Ginecológico": 1
+  },
+  "2026": {
+   "Digestivo": 62,
+   "Genitourinario": 30,
+   "Pulmón": 9,
+   "Mama": 6,
+   "Cabeza y cuello": 9,
+   "Melanoma y piel": 5,
+   "Ginecológico": 1
+  }
+ },
+ "pac_anio_fase": {
+  "2023": {
+   "Fase I": 21,
+   "Fase II": 59,
+   "Fase III": 44
+  },
+  "2024": {
+   "Fase I": 9,
+   "Fase II": 54,
+   "Fase III": 29
+  },
+  "2025": {
+   "Fase I": 11,
+   "Fase II": 36,
+   "Fase III": 43
+  },
+  "2026": {
+   "Fase I": 10,
+   "Fase II": 36,
+   "Fase III": 76
+  }
+ },
+ "pac_area": {
+  "Digestivo": 214,
+  "Genitourinario": 88,
+  "Pulmón": 41,
+  "Mama": 31,
+  "Cabeza y cuello": 26,
+  "Melanoma y piel": 23,
+  "Ginecológico": 5
+ },
+ "pac_fase": {
+  "Fase I": 51,
+  "Fase II": 185,
+  "Fase III": 192
+ },
+ "ensayos_activos": 168,
+ "ensayos_pendientes": 34,
+ "activos_area": {
+  "Digestivo": 55,
+  "Genitourinario": 29,
+  "Sin especificar": 18,
+  "Mama": 15,
+  "Melanoma y piel": 15,
+  "Pulmón": 14,
+  "Fase I / tumores sólidos": 10,
+  "Cabeza y cuello": 10,
+  "Ginecológico": 2
+ },
+ "activos_fase": {
+  "Fase III": 67,
+  "Fase II": 47,
+  "Sin especificar": 22,
+  "Fase I": 19,
+  "Observacional": 13
+ },
+ "ensayos_inicio_anio": {
+  "2019": 17,
+  "2020": 18,
+  "2021": 32,
+  "2022": 28,
+  "2023": 30,
+  "2024": 24,
+  "2025": 37,
+  "2026": 44
+ },
+ "fuente": "Dashboard de la Unidad (tablas dinámicas), cifras agregadas sin datos individuales",
+ "actualizado": "2026-12-04",
+ "nota_2026": "2026 incluye inclusiones hasta la fecha de actualización"
+}
