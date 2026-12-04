@@ -188,21 +188,6 @@
   "tipo_estudio": "ensayo"
  },
  {
-  "eu_ct": "2024-516322-60-00",
-  "enlace_eu": "https://euclinicaltrials.eu/search-for-clinical-trials/?lang=es&EUCT=2024-516322-60-00",
-  "id": "winb",
-  "nombre": "WINB",
-  "area": "Mama",
-  "subtipo": "Mama",
-  "contexto": "Avanzado / metastásico",
-  "fase": "Fase Ib/II",
-  "biomarcador": "Triple negativo o HR+/HER2-",
-  "poblacion": "Cáncer de mama triple negativo o HR+/HER2- avanzado o metastásico",
-  "intervencion": "Inhibidor de WEE1 Debio 0123 + sacituzumab govitecán",
-  "estado": "proxima_apertura",
-  "tipo_estudio": "ensayo"
- },
- {
   "eu_ct": "2024-515787-31-00",
   "enlace_eu": "https://euclinicaltrials.eu/search-for-clinical-trials/?lang=es&EUCT=2024-515787-31-00",
   "id": "opt-pembro",
@@ -226,7 +211,7 @@
   "contexto": "Perioperatorio (neoadyuvancia + cirugía + adyuvancia)",
   "poblacion": "Tratamiento perioperatorio de pacientes con cáncer de pulmón no microcítico resecable",
   "intervencion": "Neoadyuvancia: QT + cemiplimab vs QT + cemiplimab + REGN7075. Adyuvancia: cemiplimab",
-  "estado": "abierto",
+  "estado": "pausado",
   "enlace": "https://clinicaltrials.gov/study/NCT06465329",
   "tipo_estudio": "ensayo"
  },
