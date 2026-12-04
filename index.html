@@ -373,7 +373,8 @@ footer { margin-top:3rem; padding:2rem 16px; text-align:center; font-size:.85rem
     c.appendChild(meta);
     if (t.poblacion) { var p = el("p"); p.appendChild(el("span", "k", "Población: ")); p.appendChild(document.createTextNode(t.poblacion)); c.appendChild(p); }
     if (t.intervencion) { var q = el("p"); q.appendChild(el("span", "k", "Tratamiento: ")); q.appendChild(document.createTextNode(t.intervencion)); c.appendChild(q); }
-    if (t.enlace && /^https?:\/\//.test(t.enlace)) { var r = el("p"), a = el("a", null, "Ver registro del ensayo"); a.href = t.enlace; a.rel = "noopener"; a.target = "_blank"; r.appendChild(a); c.appendChild(r); }
+    var links = [[t.enlace, "ClinicalTrials.gov"], [t.enlace_eu, "Registro europeo" + (t.eu_ct ? " (" + t.eu_ct + ")" : "")]].filter(function (l) { return l[0] && /^https?:\/\//.test(l[0]); });
+    if (links.length) { var r = el("p"); r.appendChild(el("span", "k", "Registro: ")); links.forEach(function (l, i) { if (i) r.appendChild(document.createTextNode(" · ")); var a = el("a", null, l[1]); a.href = l[0]; a.rel = "noopener"; a.target = "_blank"; r.appendChild(a); }); c.appendChild(r); }
     return c;
   }
 
@@ -392,7 +393,7 @@ footer { margin-top:3rem; padding:2rem 16px; text-align:center; font-size:.85rem
       if (fa && t.area !== fa) return false;
       if (ff && t.fase !== ff) return false;
       if (fb && bioList(t).indexOf(fb) < 0) return false;
-      if (q) { var hay = norm([t.codigo, t.nombre, t.area, t.subtipo, t.contexto, t.fase, t.poblacion, t.intervencion, bioList(t).join(" ")].join(" ")); if (hay.indexOf(q) < 0) return false; }
+      if (q) { var hay = norm([t.codigo, t.nombre, t.area, t.subtipo, t.contexto, t.fase, t.poblacion, t.intervencion, t.eu_ct, bioList(t).join(" ")].join(" ")); if (hay.indexOf(q) < 0) return false; }
       return true;
     });
     document.getElementById("nAbiertos").textContent = TRIALS.filter(function (t) { return t.estado === "abierto"; }).length;
