@@ -173,7 +173,9 @@ th:first-child, td:first-child { text-align:left; }
 .team h3 { margin:0 0 .4rem; font-size:.95rem; color: var(--text-2); font-weight:600; text-transform:uppercase; letter-spacing:.03em; }
 .team ul { margin:0; padding-left:1.1rem; }
 .news { list-style:none; padding:0; margin:0; display:grid; gap:.5rem; grid-template-columns: repeat(auto-fit, minmax(260px,1fr)); }
-.news li { background: var(--surface); border:1px solid var(--line); border-radius:10px; padding:.8rem 1rem; }
+.news li a { position:relative; display:block; background: var(--surface); border:1px solid var(--line); border-radius:10px; padding:.8rem 2.6rem .8rem 1rem; color: var(--text); text-decoration:none; transition: border-color .15s, background .15s; }
+.news li a:hover, .news li a:focus-visible { border-color: var(--brand-line); background: var(--surface-2); }
+.news .dl { position:absolute; right:1rem; top:50%; transform:translateY(-50%); color: var(--accent); font-size:1.1rem; }
 .news .d { color: var(--text-2); font-size:.85rem; }
 .faq details { background: var(--surface); border:1px solid var(--line); border-radius:10px; padding:.8rem 1rem; margin-bottom:.6rem; }
 .faq summary { cursor:pointer; font-weight:600; }
@@ -292,14 +294,14 @@ footer { margin-top:3rem; padding:2rem 16px; text-align:center; font-size:.85rem
   <!-- NEWSLETTERS -->
   <section class="view" id="newsletters">
     <h2>Newsletters</h2>
-    <p class="lead">Cada mes enviamos a los servicios de oncología una newsletter por patología con los ensayos con reclutamiento abierto. Si quieres recibirla, escribe a <a href="mailto:yolanda.blanco@idival.org">yolanda.blanco@idival.org</a>.</p>
+    <p class="lead">Cada mes enviamos a los servicios de oncología una newsletter por patología con los ensayos con reclutamiento abierto y las próximas aperturas. Aquí tienes las últimas ediciones. Si quieres recibirlas por correo, escribe a <a href="mailto:yolanda.blanco@idival.org">yolanda.blanco@idival.org</a>.</p>
     <ul class="news">
-      <li><strong>Genitourinario</strong><div class="d">Diciembre 2026</div></li>
-      <li><strong>Mama</strong><div class="d">Noviembre 2026</div></li>
-      <li><strong>Pulmón</strong><div class="d">Noviembre 2026</div></li>
-      <li><strong>Ovario</strong><div class="d">Noviembre 2026</div></li>
-      <li><strong>Digestivo</strong><div class="d">Noviembre 2026</div></li>
-      <li><strong>Cabeza y cuello, piel y cerebrales</strong><div class="d">Octubre 2026</div></li>
+      <li><a href="newsletter-2026-12-genitourinario.pdf" target="_blank" rel="noopener"><strong>Genitourinario</strong><div class="d">Diciembre 2026 · PDF</div><span class="dl" aria-hidden="true">↓</span></a></li>
+      <li><a href="newsletter-2026-11-mama.pdf" target="_blank" rel="noopener"><strong>Mama</strong><div class="d">Noviembre 2026 · PDF</div><span class="dl" aria-hidden="true">↓</span></a></li>
+      <li><a href="newsletter-2026-11-pulmon.pdf" target="_blank" rel="noopener"><strong>Pulmón</strong><div class="d">Noviembre 2026 · PDF</div><span class="dl" aria-hidden="true">↓</span></a></li>
+      <li><a href="newsletter-2026-11-ovario.pdf" target="_blank" rel="noopener"><strong>Ovario</strong><div class="d">Noviembre 2026 · PDF</div><span class="dl" aria-hidden="true">↓</span></a></li>
+      <li><a href="newsletter-2026-11-digestivo.pdf" target="_blank" rel="noopener"><strong>Digestivo</strong><div class="d">Noviembre 2026 · PDF</div><span class="dl" aria-hidden="true">↓</span></a></li>
+      <li><a href="newsletter-2026-10-cabeza-cuello-piel-cerebrales.pdf" target="_blank" rel="noopener"><strong>Cabeza y cuello, piel y cerebrales</strong><div class="d">Octubre 2026 · PDF</div><span class="dl" aria-hidden="true">↓</span></a></li>
     </ul>
   </section>
 
