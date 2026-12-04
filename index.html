@@ -27,8 +27,8 @@
   --badge-open-bg: #E1F3E6; --badge-open-tx: #11592A;
   --badge-soon-bg: #FFF1D6; --badge-soon-tx: #7A4A00;
   --badge-pause-bg: #EDEDED; --badge-pause-tx: #4A4A4A;
-  --s1:#257de0; --s2:#f47230; --s3:#00b894; --s4:#f2a600; --s5:#ee7fac; --s6:#008a17; --s7:#6a4ce2;
-  --p1:#84b9f3; --p2:#257de0; --p3:#0f4a96;
+  --s1:#4D8F8D; --s2:#D9786B; --s3:#00b894; --s4:#f2a600; --s5:#ee7fac; --s6:#008a17; --s7:#6a4ce2;
+  --p1:#A9C3CF; --p2:#588194; --p3:#162A41; --heat:#2F6E6C; --heat-hi:#FFFFFF;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
@@ -36,8 +36,8 @@
     --bg:#1C1B1F; --surface:#26252A; --surface-2:#30363F; --text:#F1F1F3; --text-2:#B5B3BA; --line:#3A3941;
     --brand:#2A2F37; --brand-ink:#F1F1F3; --brand-line:#B7CCDB; --accent:#B7CCDB; --btn-bg:#B7CCDB; --btn-tx:#3E3C41; --lead:#B7CCDB; --band:#4E6B87; --brand-fade: rgba(42,47,55,.75);
     --badge-open-bg:#173A24; --badge-open-tx:#9BE0B0; --badge-soon-bg:#3D2E10; --badge-soon-tx:#F5CF85; --badge-pause-bg:#2E2E2E; --badge-pause-tx:#CFCFCF;
-    --s1:#338ced; --s2:#e76624; --s3:#00a888; --s4:#d28e05; --s5:#e24d8b; --s6:#0aac23; --s7:#9887ef;
-    --p1:#9dc8f7; --p2:#338ced; --p3:#1757ac;
+    --s1:#6FB3B0; --s2:#E8968A; --s3:#00a888; --s4:#d28e05; --s5:#e24d8b; --s6:#0aac23; --s7:#9887ef;
+    --p1:#3E5C6C; --p2:#7FA6B8; --p3:#D6E4E7; --heat:#8CC8C4; --heat-hi:#1C1B1F;
   }
 }
 :root[data-theme="dark"] {
@@ -45,8 +45,8 @@
   --bg:#1C1B1F; --surface:#26252A; --surface-2:#30363F; --text:#F1F1F3; --text-2:#B5B3BA; --line:#3A3941;
   --brand:#2A2F37; --brand-ink:#F1F1F3; --brand-line:#B7CCDB; --accent:#B7CCDB; --btn-bg:#B7CCDB; --btn-tx:#3E3C41; --lead:#B7CCDB; --band:#4E6B87; --brand-fade: rgba(42,47,55,.75);
   --badge-open-bg:#173A24; --badge-open-tx:#9BE0B0; --badge-soon-bg:#3D2E10; --badge-soon-tx:#F5CF85; --badge-pause-bg:#2E2E2E; --badge-pause-tx:#CFCFCF;
-  --s1:#338ced; --s2:#e76624; --s3:#00a888; --s4:#d28e05; --s5:#e24d8b; --s6:#0aac23; --s7:#9887ef;
-  --p1:#9dc8f7; --p2:#338ced; --p3:#1757ac;
+  --s1:#6FB3B0; --s2:#E8968A; --s3:#00a888; --s4:#d28e05; --s5:#e24d8b; --s6:#0aac23; --s7:#9887ef;
+  --p1:#3E5C6C; --p2:#7FA6B8; --p3:#D6E4E7; --heat:#8CC8C4; --heat-hi:#1C1B1F;
 }
 * { box-sizing: border-box; }
 input, select, button { font-family: inherit; }
@@ -178,7 +178,46 @@ header.hero.compact h1 span::before { content: " · "; }
 .linkbtn { font: inherit; font-size:.85rem; background:none; border:none; color: var(--accent); text-decoration:underline; cursor:pointer; padding:0; margin-top:.75rem; }
 .empty { color: var(--text-2); font-size:.9rem; padding:.5rem 0; }
 @media (max-width: 560px) { .slicers { grid-template-columns: 1fr; } .slh { padding-top:0; } }
-#tip { position:fixed; pointer-events:none; background: var(--text); color: var(--bg); padding:.35rem .55rem; border-radius:6px; font-size:.8rem; opacity:0; transition:opacity .1s; z-index:50; }
+.chart.wide { grid-column: 1 / -1; }
+.heat { display:grid; gap:2px; font-size:.82rem; }
+.heat .hh { color: var(--text-2); font-size:.75rem; text-align:center; align-self:end; padding-bottom:.15rem; white-space:nowrap; overflow:hidden; }
+.heat .hl { color: var(--text); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; align-self:center; padding-right:.4rem; }
+.heat .hc { border-radius:4px; min-height:32px; display:grid; place-items:center; font-variant-numeric: tabular-nums; cursor:pointer; transition: opacity .12s; }
+.heat .hc.dim, .heat .hl.dim, .heat .hh.dim, .heat .ht.dim { opacity:.3; }
+.heat.narrow { gap:1px; font-size:.68rem; }
+.heat.narrow .hc { min-height:26px; border-radius:3px; }
+.heat .ht { display:grid; place-items:center; font-weight:700; font-variant-numeric: tabular-nums; color: var(--text); }
+.heat .click { cursor:pointer; }
+.heat .click:hover { text-decoration:underline; }
+.heatkey { display:flex; align-items:center; gap:.5rem; margin-top:.6rem; font-size:.75rem; color: var(--text-2); }
+.heatkey i { display:block; width:120px; height:8px; border-radius:4px; background: linear-gradient(90deg, color-mix(in oklab, var(--heat) 10%, var(--surface)), var(--heat)); }
+.svgbox { width:100%; }
+.svgbox svg { display:block; overflow:visible; }
+.svgbox text { fill: var(--text-2); font-size:11px; font-family: inherit; }
+.svgbox text.lab { fill: var(--text); font-size:12px; }
+.svgbox text.val { fill: var(--text); font-size:12px; font-weight:700; }
+.svgbox .grid line { stroke: var(--line); stroke-width:1; }
+.svgbox .base { stroke: var(--text-2); stroke-width:1; }
+.svgbox .hit { fill: transparent; cursor:default; }
+.svgbox .xh { stroke: var(--text-2); stroke-width:1; stroke-dasharray:3 3; opacity:0; }
+.donutwrap { display:flex; align-items:center; gap:1.5rem; flex-wrap:wrap; }
+.donutwrap svg { flex:0 0 auto; }
+.donutwrap svg text { fill: var(--text); font-family: inherit; }
+.donutwrap path { cursor:pointer; stroke: var(--surface); stroke-width:2; transition: opacity .12s; }
+.donutwrap path.dim { opacity:.25; }
+.dlist { list-style:none; margin:0; padding:0; display:grid; gap:.5rem; font-size:.9rem; flex:1 1 160px; }
+.dlist li { display:grid; grid-template-columns: .8rem 1fr auto; gap:.5rem; align-items:center; cursor:pointer; }
+.dlist li.dim { opacity:.4; }
+.dlist i { width:.8rem; height:.8rem; border-radius:3px; background: var(--c); }
+.dlist b { font-variant-numeric: tabular-nums; }
+.dlist span.n { color: var(--text-2); font-size:.8rem; font-weight:400; }
+.tiles { display:grid; grid-template-columns: repeat(auto-fill, minmax(130px,1fr)); gap:.5rem; }
+.tiles a { display:block; border:1px solid var(--line); border-radius:10px; padding:.7rem .8rem; color: var(--text); text-decoration:none; background: var(--surface); transition: border-color .15s, background .15s; }
+.tiles a:hover, .tiles a:focus-visible { border-color: var(--brand-line); background: var(--surface-2); }
+.tiles .tn { font-size:1.8rem; font-weight:300; line-height:1.1; font-variant-numeric: tabular-nums; }
+.tiles .ta { font-size:.85rem; }
+.tiles .ts { font-size:.75rem; color: var(--text-2); margin-top:.15rem; }
+#tip { position:fixed; pointer-events:none; white-space:pre-line; max-width:260px; background: var(--text); color: var(--bg); padding:.35rem .55rem; border-radius:6px; font-size:.8rem; opacity:0; transition:opacity .1s; z-index:50; }
 details.tbl { margin-top:.75rem; font-size:.85rem; }
 details.tbl summary { cursor:pointer; color: var(--accent); }
 table { width:100%; border-collapse:collapse; margin-top:.5rem; font-variant-numeric: tabular-nums; }
@@ -278,7 +317,7 @@ footer { margin-top:3rem; padding:2rem 16px; text-align:center; font-size:.85rem
   <!-- ACTIVIDAD -->
   <section class="view" id="actividad">
     <h2>Actividad de la unidad</h2>
-    <p class="lead">Pacientes incluidos en ensayos clínicos desde 2023 y ensayos de la unidad. Pulsa en los filtros, o en cualquier barra, para segmentar los datos. <span id="nota2026"></span></p>
+    <p class="lead">Pacientes incluidos en ensayos clínicos desde 2023 y ensayos de la unidad. Pulsa en los filtros, o en cualquier área, año o fase de los gráficos, para segmentar los datos. <span id="nota2026"></span></p>
     <div class="slicers" id="slicers" aria-label="Filtros">
       <div class="sl"><div class="slh">Año</div><div class="slb" id="slAnio"></div></div>
       <div class="sl"><div class="slh">Área</div><div class="slb" id="slArea"></div></div>
@@ -289,23 +328,26 @@ footer { margin-top:3rem; padding:2rem 16px; text-align:center; font-size:.85rem
       <div class="card kpi"><div class="n" id="kPac">–</div><div class="l">pacientes incluidos</div></div>
       <div class="card kpi"><div class="n" id="kEnsPac">–</div><div class="l">ensayos con pacientes incluidos</div></div>
       <div class="card kpi"><div class="n" id="kAct">–</div><div class="l" id="kActL">ensayos activos hoy</div></div>
-      <div class="card kpi"><div class="n" id="kIni">–</div><div class="l" id="kIniL">ensayos iniciados</div></div>
+      <div class="card kpi"><div class="n" id="kIni">–</div><div class="l" id="kIniL">días de mediana hasta el primer paciente</div></div>
     </div>
     <div class="grid charts">
-      <div class="card chart"><h3>Pacientes incluidos por año y área</h3><p class="sub">Número de pacientes</p><div class="legend" id="legArea"></div><div class="bars" id="chArea"></div>
+      <div class="card chart"><h3>Pacientes incluidos por área y año</h3><p class="sub">Número de pacientes. Pulsa un área o un año para filtrar.</p><div class="heat" id="chArea"></div><div class="heatkey" id="keyArea"></div>
         <details class="tbl"><summary>Ver como tabla</summary><div class="tblwrap" id="tbArea"></div></details></div>
-      <div class="card chart"><h3>Pacientes según el estado del ensayo</h3><p class="sub">Número de pacientes incluidos cada año, según si el ensayo sigue activo hoy</p><div class="legend" id="legEst"></div><div class="bars" id="chEst"></div>
-        <details class="tbl"><summary>Ver como tabla</summary><div class="tblwrap" id="tbEst"></div></details></div>
-      <div class="card chart"><h3>Pacientes incluidos por mes</h3><p class="sub" id="subMes">Número de pacientes</p><div class="cols" id="chMes"></div>
-        <details class="tbl"><summary>Ver como tabla</summary><div class="tblwrap" id="tbMes"></div></details></div>
-      <div class="card chart"><h3>Pacientes incluidos por fase</h3><p class="sub">Porcentaje de pacientes de cada año</p><div class="legend" id="legFase"></div><div class="bars" id="chFase"></div>
+      <div class="card chart"><h3>Pacientes incluidos por fase</h3><p class="sub" id="subFase">Porcentaje de pacientes</p><div class="donutwrap" id="chFase"></div>
         <details class="tbl"><summary>Ver como tabla</summary><div class="tblwrap" id="tbFase"></div></details></div>
+      <div class="card chart wide"><h3>Pacientes incluidos por mes</h3><p class="sub">Número de pacientes incluidos cada mes. Las celdas más oscuras son los meses con más inclusiones.</p><div class="heat" id="chMes"></div><div class="heatkey" id="keyMes"></div>
+        <details class="tbl"><summary>Ver como tabla</summary><div class="tblwrap" id="tbMes"></div></details></div>
       <div class="card chart"><h3>Pacientes incluidos por ensayo</h3><p class="sub" id="subEns">Los 12 ensayos con más pacientes</p><div class="bars" id="chEns"></div>
         <button type="button" class="linkbtn" id="btnEns">Ver todos</button></div>
+      <div class="card chart"><h3>Media de pacientes por ensayo</h3><p class="sub">Pacientes incluidos entre el número de ensayos con algún paciente, por área</p><div class="svgbox" id="chMed"></div>
+        <details class="tbl"><summary>Ver como tabla</summary><div class="tblwrap" id="tbMed"></div></details></div>
+      <div class="card chart"><h3>Ensayos con reclutamiento abierto</h3><p class="sub">Según las newsletters vigentes. Pulsa un área para ver sus ensayos.</p><div class="tiles" id="chRec"></div></div>
       <div class="card chart"><h3>Ensayos activos por área</h3><p class="sub">Ensayos iniciados y no cerrados, y cuántos tienen ya pacientes incluidos desde 2023. No depende del año.</p><div class="legend" id="legAct"></div><div class="bars" id="chAct"></div>
         <details class="tbl"><summary>Ver como tabla</summary><div class="tblwrap" id="tbAct"></div></details></div>
-      <div class="card chart"><h3>Ensayos iniciados y cerrados por año</h3><p class="sub">Número de ensayos</p><div class="legend" id="legIC"></div><div class="cols" id="chIC"></div>
+      <div class="card chart"><h3>Ensayos nuevos y cerrados por año</h3><p class="sub">Número de ensayos que se iniciaron (visita de inicio) y que se cerraron cada año</p><div class="legend" id="legIC"></div><div class="svgbox" id="chIC"></div>
         <details class="tbl"><summary>Ver como tabla</summary><div class="tblwrap" id="tbIC"></div></details></div>
+      <div class="card chart"><h3>Tiempo hasta el primer paciente</h3><p class="sub" id="subTpp">Días desde la visita de inicio hasta el primer paciente incluido. Cada punto es un ensayo; la raya marca la mediana del año.</p><div class="svgbox" id="chTpp"></div>
+        <details class="tbl"><summary>Ver como tabla</summary><div class="tblwrap" id="tbTpp"></div></details></div>
     </div>
   </section>
 
@@ -475,16 +517,177 @@ footer { margin-top:3rem; padding:2rem 16px; text-align:center; font-size:.85rem
     });
   }
 
+  // ---- helpers de gráficos ----
+  var SVGNS = "http://www.w3.org/2000/svg";
+  function sv(tag, attrs, parent) { var n = document.createElementNS(SVGNS, tag); for (var k in attrs) n.setAttribute(k, attrs[k]); if (parent) parent.appendChild(n); return n; }
+  function stext(parent, x, y, txt, cls, anchor) { var t = sv("text", { x: x, y: y, "text-anchor": anchor || "start" }, parent); if (cls) t.setAttribute("class", cls); t.textContent = txt; return t; }
+  function boxW(id) { var b = document.getElementById(id); return Math.max(260, b.clientWidth || 520); }
+  function niceMax(v, n) { if (v <= 0) return n || 4; var step = Math.pow(10, Math.floor(Math.log10(v / (n || 4)))); var m = [1, 2, 2.5, 5, 10].map(function (k) { return k * step; }).filter(function (s) { return s * (n || 4) >= v; })[0]; return m * (n || 4); }
+  function median(arr) { if (!arr.length) return null; var s = arr.slice().sort(function (a, b) { return a - b; }), m = Math.floor(s.length / 2); return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; }
+  function heatBg(v, max) { if (!v) return { bg: "color-mix(in oklab, var(--line) 45%, var(--surface))", tx: "var(--text-2)" }; var p = Math.round(12 + 88 * v / max); return { bg: "color-mix(in oklab, var(--heat) " + p + "%, var(--surface))", tx: p >= 55 ? "var(--heat-hi)" : "var(--text)" }; }
+
+  // rows:[{label, dim, onclick}], cols:[{label, dim, onclick}], val(r,c), tipf(r,c,v)
+  function heatmap(id, rows, cols, val, tipf, cellClick, labW) {
+    var box = document.getElementById(id); box.innerHTML = "";
+    var narrow = cols.length > 8 && boxW(id) < 560; box.classList.toggle("narrow", narrow);
+    box.style.gridTemplateColumns = (labW || "7.5rem") + " repeat(" + cols.length + ", minmax(0,1fr)) 3rem";
+    var max = 1;
+    rows.forEach(function (r) { cols.forEach(function (c) { max = Math.max(max, val(r, c)); }); });
+    box.appendChild(el("div"));
+    cols.forEach(function (c) {
+      var h = el("div", "hh" + (c.dim ? " dim" : "") + (c.onclick ? " click" : ""), narrow && c.short ? c.short : c.label);
+      if (c.onclick) h.addEventListener("click", function () { hideTip(); c.onclick(); });
+      box.appendChild(h);
+    });
+    box.appendChild(el("div", "hh", "Total"));
+    rows.forEach(function (r) {
+      var l = el("div", "hl" + (r.dim ? " dim" : "") + (r.onclick ? " click" : ""), r.label);
+      if (r.onclick) l.addEventListener("click", function () { hideTip(); r.onclick(); });
+      box.appendChild(l);
+      var tot = 0;
+      cols.forEach(function (c) {
+        var v = val(r, c), k = heatBg(v, max);
+        if (!c.dim) tot += v;
+        var cell = el("div", "hc" + (c.dim || r.dim ? " dim" : ""), v ? fmt(v) : "");
+        cell.style.background = k.bg; cell.style.color = k.tx;
+        tipOn(cell, tipf(r, c, v));
+        if (cellClick) cell.addEventListener("click", function () { hideTip(); cellClick(r, c); });
+        box.appendChild(cell);
+      });
+      box.appendChild(el("div", "ht" + (r.dim ? " dim" : ""), fmt(tot)));
+    });
+    return max;
+  }
+  function heatKey(id, max) { var k = document.getElementById(id); k.innerHTML = ""; k.appendChild(el("span", null, "1")); k.appendChild(el("i")); k.appendChild(el("span", null, fmt(max) + " pacientes")); }
+
+  // Línea: xs:[label], series:[{name,col,vals}]
+  function lineChart(id, xs, series) {
+    var box = document.getElementById(id); box.innerHTML = "";
+    var W = boxW(id), H = 230, L = 34, R = 86, T = 14, B = 26, iw = W - L - R, ih = H - T - B;
+    var svg = sv("svg", { width: W, height: H, viewBox: "0 0 " + W + " " + H, role: "img" }, box);
+    var max = niceMax(Math.max.apply(null, [1].concat.apply([1], series.map(function (s) { return s.vals; }))));
+    var x = function (i) { return L + (xs.length > 1 ? iw * i / (xs.length - 1) : iw / 2); }, y = function (v) { return T + ih - ih * v / max; };
+    var g = sv("g", { "class": "grid" }, svg);
+    for (var t = 0; t <= 4; t++) { var v = max * t / 4; sv("line", { x1: L, x2: L + iw, y1: y(v), y2: y(v) }, g); stext(svg, L - 6, y(v) + 4, fmt(v), null, "end"); }
+    xs.forEach(function (lab, i) { stext(svg, x(i), H - 6, lab, null, "middle"); });
+    var labs = [];
+    series.forEach(function (s) {
+      var d = s.vals.map(function (v, i) { return (i ? "L" : "M") + x(i).toFixed(1) + " " + y(v).toFixed(1); }).join(" ");
+      var p = sv("path", { d: d, fill: "none", "stroke-width": 2, "stroke-linejoin": "round", "stroke-linecap": "round" }, svg); p.style.stroke = "var(" + s.col + ")"; if (s.dash) p.setAttribute("stroke-dasharray", "6 4");
+      s.vals.forEach(function (v, i) { var c = sv("circle", { cx: x(i), cy: y(v), r: 4, "stroke-width": 2 }, svg); c.style.fill = "var(" + s.col + ")"; c.style.stroke = "var(--surface)"; });
+      labs.push({ s: s, y: y(s.vals[s.vals.length - 1]) });
+    });
+    labs.sort(function (a, b) { return a.y - b.y; });
+    for (var i = 1; i < labs.length; i++) if (labs[i].y - labs[i - 1].y < 14) labs[i].y = labs[i - 1].y + 14;
+    labs.forEach(function (l) { stext(svg, L + iw + 8, l.y + 4, l.s.name + " " + fmt(l.s.vals[l.s.vals.length - 1]), "lab"); });
+    var xh = sv("line", { "class": "xh", y1: T, y2: T + ih }, svg);
+    xs.forEach(function (lab, i) {
+      var w = xs.length > 1 ? iw / (xs.length - 1) : iw;
+      var r = sv("rect", { "class": "hit", x: x(i) - w / 2, y: T, width: w, height: ih }, svg);
+      var txt = lab + "\n" + series.map(function (s) { return s.name + ": " + fmt(s.vals[i]); }).join("\n");
+      r.addEventListener("mousemove", function (e) { xh.setAttribute("x1", x(i)); xh.setAttribute("x2", x(i)); xh.style.opacity = 1; showTip(e, txt); });
+      r.addEventListener("mouseleave", function () { xh.style.opacity = 0; hideTip(); });
+    });
+  }
+
+  // Puntos por fila: rows:[{label, pts:[{v,tip}], dim}]
+  function dotPlot(id, rows, unit) {
+    var box = document.getElementById(id); box.innerHTML = "";
+    if (!rows.some(function (r) { return r.pts.length; })) { box.appendChild(el("div", "empty", "Sin datos para este filtro.")); return; }
+    var W = boxW(id), RH = 46, L = 44, R = 110, T = 6, B = 28, H = T + RH * rows.length + B, iw = W - L - R;
+    var all = [].concat.apply([], rows.map(function (r) { return r.pts.map(function (p) { return p.v; }); }));
+    var max = niceMax(Math.max.apply(null, all.concat([1])), 5);
+    var x = function (v) { return L + iw * Math.min(v, max) / max; };
+    var svg = sv("svg", { width: W, height: H, viewBox: "0 0 " + W + " " + H, role: "img" }, box);
+    var g = sv("g", { "class": "grid" }, svg);
+    for (var t = 0; t <= 5; t++) { var v = max * t / 5; sv("line", { x1: x(v), x2: x(v), y1: T, y2: T + RH * rows.length }, g); stext(svg, x(v), H - 10, fmt(v), null, "middle"); }
+    stext(svg, L + iw, H + 4, unit, null, "end");
+    rows.forEach(function (r, ri) {
+      var cy = T + RH * ri + RH / 2, op = r.dim ? .3 : 1;
+      stext(svg, L - 8, cy + 4, r.label, "lab", "end").style.opacity = op;
+      r.pts.forEach(function (p, i) {
+        var c = sv("circle", { cx: x(p.v), cy: cy + (((i * 7) % 9) - 4) * 3, r: 5, "stroke-width": 1.5 }, svg);
+        c.style.fill = "var(--p2)"; c.style.stroke = "var(--surface)"; c.style.opacity = r.dim ? .25 : .85;
+        tipOn(c, p.tip);
+      });
+      var m = median(r.pts.map(function (p) { return p.v; }));
+      if (m != null) {
+        var ml = sv("line", { x1: x(m), x2: x(m), y1: cy - 17, y2: cy + 17, "stroke-width": 3, "stroke-linecap": "round" }, svg); ml.style.stroke = "var(--text)"; ml.style.opacity = op;
+        var tx = stext(svg, L + iw + 10, cy + 4, "mediana " + fmt(Math.round(m)) + " d", "val"); tx.style.opacity = op;
+        stext(svg, L + iw + 10, cy + 18, r.pts.length + (r.pts.length === 1 ? " ensayo" : " ensayos")).style.opacity = op;
+      }
+    });
+  }
+
+  // Piruleta: rows:[{label,value,col,tip,onclick,dim}], ref
+  function lollipop(id, rows, ref, refLabel) {
+    var box = document.getElementById(id); box.innerHTML = "";
+    if (!rows.length) { box.appendChild(el("div", "empty", "Sin datos para este filtro.")); return; }
+    var W = boxW(id), RH = 30, L = Math.min(130, W * .36), R = 40, T = 22, B = 8, H = T + RH * rows.length + B, iw = W - L - R;
+    var max = niceMax(Math.max.apply(null, rows.map(function (r) { return r.value; }).concat([ref || 0, 1])));
+    var x = function (v) { return L + iw * v / max; };
+    var svg = sv("svg", { width: W, height: H, viewBox: "0 0 " + W + " " + H, role: "img" }, box);
+    if (ref) {
+      var rl = sv("line", { x1: x(ref), x2: x(ref), y1: T - 6, y2: H - B, "stroke-width": 1, "stroke-dasharray": "4 3" }, svg); rl.style.stroke = "var(--text-2)";
+      stext(svg, x(ref), T - 10, refLabel, null, "middle");
+    }
+    rows.forEach(function (r, i) {
+      var cy = T + RH * i + RH / 2, g = sv("g", {}, svg);
+      if (r.dim) g.style.opacity = .3;
+      stext(g, L - 10, cy + 4, r.label.length > 18 ? r.label.slice(0, 17) + "…" : r.label, "lab", "end");
+      var ln = sv("line", { x1: L, x2: x(r.value), y1: cy, y2: cy, "stroke-width": 2, "stroke-linecap": "round" }, g); ln.style.stroke = "var(" + r.col + ")";
+      var c = sv("circle", { cx: x(r.value), cy: cy, r: 6, "stroke-width": 2 }, g); c.style.fill = "var(" + r.col + ")"; c.style.stroke = "var(--surface)";
+      stext(g, x(r.value) + 10, cy + 4, r.value.toLocaleString("es-ES", { maximumFractionDigits: 1 }), "val");
+      var hit = sv("rect", { "class": "hit", x: 0, y: cy - RH / 2, width: W, height: RH }, g);
+      tipOn(hit, r.tip);
+      if (r.onclick) { hit.style.cursor = "pointer"; hit.addEventListener("click", function () { hideTip(); r.onclick(); }); }
+    });
+  }
+
+  // Donut: parts:[{name,value,col,dim,onclick}]
+  function donut(id, parts) {
+    var box = document.getElementById(id); box.innerHTML = "";
+    var tot = parts.reduce(function (a, p) { return a + p.value; }, 0);
+    if (!tot) { box.appendChild(el("div", "empty", "Sin datos para este filtro.")); return; }
+    var S = 180, c = S / 2, R = 86, r = 56;
+    var svg = sv("svg", { width: S, height: S, viewBox: "0 0 " + S + " " + S, role: "img" }, box);
+    var a0 = -Math.PI / 2;
+    parts.forEach(function (p) {
+      if (!p.value) return;
+      var a1 = a0 + 2 * Math.PI * p.value / tot, big = a1 - a0 > Math.PI ? 1 : 0;
+      if (p.value === tot) a1 -= 0.0001;
+      var pt = function (rad, a) { return (c + rad * Math.cos(a)).toFixed(2) + " " + (c + rad * Math.sin(a)).toFixed(2); };
+      var path = sv("path", { d: "M" + pt(R, a0) + " A" + R + " " + R + " 0 " + big + " 1 " + pt(R, a1) + " L" + pt(r, a1) + " A" + r + " " + r + " 0 " + big + " 0 " + pt(r, a0) + " Z" }, svg);
+      path.style.fill = "var(" + p.col + ")";
+      if (p.dim) path.setAttribute("class", "dim");
+      tipOn(path, p.name + ": " + pct(p.value, tot) + " % (" + fmt(p.value) + " pacientes)");
+      path.addEventListener("click", function () { hideTip(); p.onclick(); });
+      a0 = a1;
+    });
+    var t1 = stext(svg, c, c + 4, fmt(parts.filter(function (p) { return !p.dim; }).reduce(function (a, p) { return a + p.value; }, 0)), null, "middle"); t1.style.fontSize = "26px"; t1.style.fontWeight = "300";
+    var t2 = stext(svg, c, c + 22, "pacientes", null, "middle"); t2.style.fontSize = "11px"; t2.style.fill = "var(--text-2)";
+    var ul = el("ul", "dlist");
+    parts.forEach(function (p) {
+      var li = el("li", p.dim ? "dim" : null), i = el("i"); i.style.setProperty("--c", "var(" + p.col + ")");
+      li.appendChild(i); li.appendChild(el("span", null, p.name));
+      var b = el("b", null, pct(p.value, tot) + " % "); b.appendChild(el("span", "n", "(" + fmt(p.value) + ")")); li.appendChild(b);
+      li.addEventListener("click", p.onclick);
+      ul.appendChild(li);
+    });
+    box.appendChild(ul);
+  }
+
   function drawActividad() {
     var a = ACT;
     slicer("slAnio", "anio", a.years);
     slicer("slArea", "area", AREAS);
     slicer("slFase", "fase", FASES);
     document.getElementById("slClear").hidden = !(SEL.anio.length || SEL.area.length || SEL.fase.length);
+    var f = function (rows, skip) { return rows.filter(function (r) { return ["anio", "area", "fase"].every(function (d) { return d === skip || r[d] == null || pass(d, r[d]); }); }); };
 
-    var P = a.P.filter(function (r) { return pass("anio", r.anio) && pass("area", r.area) && pass("fase", r.fase); });
-    var Pna = a.P.filter(function (r) { return pass("area", r.area) && pass("fase", r.fase); }); // sin filtro de año (para mostrar todos los años)
+    var P = f(a.P);
     var E = a.E.filter(function (r) { return pass("area", r.area) && pass("fase", r.fase); });
+    var TP = (a.T || []).filter(function (r) { return pass("area", r.area) && pass("fase", r.fase); });
 
     // KPIs
     document.getElementById("kPac").textContent = fmt(sum(P));
@@ -492,66 +695,90 @@ footer { margin-top:3rem; padding:2rem 16px; text-align:center; font-size:.85rem
     var EA = E.filter(function (r) { return r.estado === "activo"; });
     document.getElementById("kAct").textContent = fmt(sum(EA));
     document.getElementById("kActL").textContent = "ensayos activos hoy, " + fmt(sum(EA.filter(function (r) { return r.con_pac; }))) + " ya con pacientes";
-    var iniYears = SEL.anio.length ? SEL.anio : null;
-    var ini = E.filter(function (r) { return r.anio_inicio && (iniYears ? iniYears.indexOf(r.anio_inicio) >= 0 : r.anio_inicio >= a.iniYears[0]); });
-    document.getElementById("kIni").textContent = fmt(sum(ini));
-    document.getElementById("kIniL").textContent = iniYears ? "ensayos iniciados en " + iniYears.slice().sort().join(", ") : "ensayos iniciados desde " + a.iniYears[0];
+    var TPk = TP.filter(function (r) { return pass("anio", r.anio_inicio); });
+    var mk = median(TPk.map(function (r) { return r.dias; }));
+    document.getElementById("kIni").textContent = mk == null ? "–" : fmt(Math.round(mk));
+    document.getElementById("kIniL").textContent = "días de mediana hasta el primer paciente (" + fmt(TPk.length) + " ensayos iniciados " + (SEL.anio.length ? "en " + SEL.anio.slice().sort().join(", ") : "desde 2023") + ")";
 
-    // 1. Año × área
-    var areasShown = AREAS.filter(function (x) { return pass("area", x); });
-    legend("legArea", areasShown, areasShown.map(function (x) { return AREA_COL[AREAS.indexOf(x)]; }));
+    // 1. Mapa de calor área × año
+    var Pa = f(a.P, "area"), Py = f(a.P, "anio");
+    var Pay = a.P.filter(function (r) { return pass("fase", r.fase); });
     var byYA = {};
-    Pna.forEach(function (r) { var k = r.anio + "|" + r.area; byYA[k] = (byYA[k] || 0) + r.n; });
-    bars("chArea", a.years.map(function (y) {
-      return { label: y, parts: areasShown.map(function (ar) {
-        var v = byYA[y + "|" + ar] || 0;
-        return { name: ar, value: v, col: AREA_COL[AREAS.indexOf(ar)], dim: !pass("anio", y), onclick: function () { toggle("area", ar); } };
-      }), onclick: function () { toggle("anio", y); } };
+    Pay.forEach(function (r) { var k = r.anio + "|" + r.area; byYA[k] = (byYA[k] || 0) + r.n; });
+    var aRows = AREAS.map(function (ar) { return { label: ar, key: ar, dim: !pass("area", ar), onclick: function () { toggle("area", ar); } }; });
+    var yCols = a.years.map(function (y) { return { label: y, key: y, dim: !pass("anio", y), onclick: function () { toggle("anio", y); } }; });
+    var mA = heatmap("chArea", aRows, yCols, function (r, c) { return byYA[c.key + "|" + r.key] || 0; },
+      function (r, c, v) { return r.key + " · " + c.key + ": " + fmt(v) + " pacientes"; }, function (r) { toggle("area", r.key); });
+    heatKey("keyArea", mA);
+    table("tbArea", ["Área"].concat(a.years, ["Total"]), AREAS.map(function (ar) {
+      var vals = a.years.map(function (y) { return byYA[y + "|" + ar] || 0; });
+      return [ar].concat(vals, [vals.reduce(function (s, v) { return s + v; }, 0)]);
     }));
-    table("tbArea", ["Año"].concat(areasShown, ["Total"]), a.years.map(function (y) {
-      var vals = areasShown.map(function (ar) { return byYA[y + "|" + ar] || 0; });
+
+    // 2. Donut por fase
+    var Pf = f(a.P, "fase"), byF = by(Pf, "fase");
+    var yrsTxt = SEL.anio.length ? SEL.anio.slice().sort().join(", ") : a.years[0] + "–" + a.years[a.years.length - 1];
+    document.getElementById("subFase").textContent = "Porcentaje de pacientes, " + yrsTxt + ". Pulsa una fase para filtrar.";
+    donut("chFase", FASES.map(function (fz, i) { return { name: fz, value: byF[fz] || 0, col: FASE_COL[i], dim: !pass("fase", fz), onclick: function () { toggle("fase", fz); } }; }));
+    var totF = sum(Pf);
+    table("tbFase", ["Fase", "Pacientes", "%"], FASES.map(function (fz) { return [fz, byF[fz] || 0, pct(byF[fz] || 0, totF)]; }));
+
+    // 3. Mapa de calor año × mes
+    var byYM = {};
+    Py.forEach(function (r) { var k = r.anio + "|" + r.mes; byYM[k] = (byYM[k] || 0) + r.n; });
+    var mCols = MESES.map(function (m, i) { return { label: m, short: m.charAt(0), key: i + 1 }; });
+    var mRows = a.years.map(function (y) { return { label: y, key: y, dim: !pass("anio", y), onclick: function () { toggle("anio", y); } }; });
+    var mM = heatmap("chMes", mRows, mCols, function (r, c) { return byYM[r.key + "|" + c.key] || 0; },
+      function (r, c, v) { return MESES_L[c.key - 1] + " de " + r.key + ": " + fmt(v) + " pacientes"; }, null, "3.2rem");
+    heatKey("keyMes", mM);
+    table("tbMes", ["Año"].concat(MESES, ["Total"]), a.years.map(function (y) {
+      var vals = MESES.map(function (m, i) { return byYM[y + "|" + (i + 1)] || 0; });
       return [y].concat(vals, [vals.reduce(function (s, v) { return s + v; }, 0)]);
     }));
 
-    // 2. Mes
-    var mes = by(P, "mes");
-    var yrsTxt = SEL.anio.length ? SEL.anio.slice().sort().join(", ") : a.years[0] + "–" + a.years[a.years.length - 1];
-    document.getElementById("subMes").textContent = "Número de pacientes, suma de " + yrsTxt;
-    columns("chMes", MESES.map(function (m, i) {
-      var v = mes[i + 1] || 0;
-      return { label: m, parts: [{ name: "", value: v, col: "--p2", tip: MESES_L[i] + " (" + yrsTxt + "): " + fmt(v) + " pacientes" }] };
-    }));
-    table("tbMes", ["Mes", "Pacientes"], MESES_L.map(function (m, i) { return [m, mes[i + 1] || 0]; }));
-
-    // 3. Fase (porcentaje por año)
-    var fasesShown = FASES.filter(function (f) { return pass("fase", f); });
-    legend("legFase", fasesShown, fasesShown.map(function (f) { return FASE_COL[FASES.indexOf(f)]; }));
-    var byYF = {}, byY = {};
-    Pna.forEach(function (r) { byYF[r.anio + "|" + r.fase] = (byYF[r.anio + "|" + r.fase] || 0) + r.n; byY[r.anio] = (byY[r.anio] || 0) + r.n; });
-    bars("chFase", a.years.map(function (y) {
-      return { label: y, parts: fasesShown.map(function (f) {
-        var v = byYF[y + "|" + f] || 0;
-        return { name: f, value: v, col: FASE_COL[FASES.indexOf(f)], dim: !pass("anio", y), tip: y + " · " + f + ": " + pct(v, byY[y]) + " % (" + fmt(v) + " pacientes)", onclick: function () { toggle("fase", f); } };
-      }), onclick: function () { toggle("anio", y); } };
-    }), { percent: true });
-    table("tbFase", ["Año"].concat(fasesShown.map(function (f) { return f + " (%)"; })), a.years.map(function (y) {
-      return [y].concat(fasesShown.map(function (f) { return pct(byYF[y + "|" + f] || 0, byY[y]); }));
-    }));
-
-    // 4. Por ensayo
+    // 4. Ranking por ensayo
     var byE = {}, eArea = {};
     P.forEach(function (r) { byE[r.ensayo] = (byE[r.ensayo] || 0) + r.n; eArea[r.ensayo] = r.area; });
     var ens = Object.keys(byE).sort(function (x, y) { return byE[y] - byE[x] || x.localeCompare(y); });
     var lim = ENS_ALL ? ens.length : 12;
-    document.getElementById("subEns").textContent = ENS_ALL ? "Todos los ensayos (" + ens.length + ")" : "Los " + Math.min(12, ens.length) + " ensayos con más pacientes, de " + ens.length;
+    document.getElementById("subEns").textContent = ENS_ALL ? "Todos los ensayos (" + ens.length + "), color según el área" : "Los " + Math.min(12, ens.length) + " ensayos con más pacientes, de " + ens.length + ". Pasa el ratón para ver el área.";
     document.getElementById("btnEns").textContent = ENS_ALL ? "Ver solo los 12 primeros" : "Ver todos";
     document.getElementById("btnEns").hidden = ens.length <= 12;
-    bars("chEns", ens.slice(0, lim).map(function (e) {
+    var shownE = ens.slice(0, lim);
+    bars("chEns", shownE.map(function (e) {
       var i = AREAS.indexOf(eArea[e]);
-      return { label: e, parts: [{ name: eArea[e], value: byE[e], col: AREA_COL[i], tip: e + " · " + eArea[e] + ": " + fmt(byE[e]) + " pacientes" }] };
+      return { label: e, parts: [{ name: eArea[e], value: byE[e], col: "--s1", tip: e + " · " + eArea[e] + ": " + fmt(byE[e]) + " pacientes" }] };
     }));
 
-    // 5. Activos por área (con / sin pacientes)
+    // 5. Media de pacientes por ensayo (piruleta)
+    var medRows = AREAS.map(function (ar) {
+      var rs = Pa.filter(function (r) { return r.area === ar; }), n = sum(rs), k = Object.keys(by(rs, "ensayo")).length;
+      return { ar: ar, n: n, k: k, v: k ? Math.round(n / k * 10) / 10 : 0 };
+    }).filter(function (x) { return x.k; }).sort(function (x, y) { return y.v - x.v; });
+    var allN = sum(P), allK = Object.keys(by(P, "ensayo")).length;
+    lollipop("chMed", medRows.map(function (x) {
+      return { label: x.ar, value: x.v, col: "--s1", dim: !pass("area", x.ar), tip: x.ar + ": " + fmt(x.n) + " pacientes en " + fmt(x.k) + " ensayos (" + x.v.toLocaleString("es-ES") + " por ensayo)", onclick: function () { toggle("area", x.ar); } };
+    }), allK ? allN / allK : 0, "media " + (allK ? (allN / allK).toLocaleString("es-ES", { maximumFractionDigits: 1 }) : "–"));
+    table("tbMed", ["Área", "Pacientes", "Ensayos con pacientes", "Media"], medRows.map(function (x) { return [x.ar, x.n, x.k, x.v.toLocaleString("es-ES")]; }));
+
+    // 6. Reclutamiento abierto (fichas)
+    var rec = document.getElementById("chRec"); rec.innerHTML = "";
+    var byAr = {};
+    TRIALS.forEach(function (t) { if (!t.area) return; var o = byAr[t.area] = byAr[t.area] || { ab: 0, px: 0 }; if (t.estado === "proxima_apertura") o.px++; else if (t.estado === "abierto") o.ab++; });
+    var recAreas = Object.keys(byAr).filter(function (ar) { return SEL.area.length ? SEL.area.indexOf(ar) >= 0 : true; }).sort(function (x, y) { return byAr[y].ab - byAr[x].ab || x.localeCompare(y, "es"); });
+    if (!TRIALS.length) rec.appendChild(el("div", "empty", "Cargando…"));
+    else if (!recAreas.length) rec.appendChild(el("div", "empty", "Sin ensayos con reclutamiento abierto en esta área."));
+    recAreas.forEach(function (ar) {
+      var o = byAr[ar], t = el("a"); t.href = "#ensayos";
+      t.appendChild(el("div", "tn", fmt(o.ab)));
+      t.appendChild(el("div", "ta", ar));
+      if (o.px) t.appendChild(el("div", "ts", "+" + o.px + " en próxima apertura"));
+      t.setAttribute("aria-label", ar + ": " + o.ab + " ensayos con reclutamiento abierto");
+      t.addEventListener("click", function () { var s = document.getElementById("fArea"); s.value = ar; renderTrials(); });
+      rec.appendChild(t);
+    });
+
+    // 7. Activos por área (con / sin pacientes)
     var actC = by(EA.filter(function (r) { return r.con_pac; }), "area"), actS = by(EA.filter(function (r) { return !r.con_pac; }), "area");
     var actT = by(EA, "area");
     var actRows = TRIAL_AREAS.filter(function (x) { return actT[x]; }).sort(function (x, y) { return actT[y] - actT[x]; });
@@ -565,29 +792,26 @@ footer { margin-top:3rem; padding:2rem 16px; text-align:center; font-size:.85rem
     }));
     table("tbAct", ["Área", "Activos", "Con pacientes", "Aún sin pacientes"], actRows.map(function (x) { return [x, actT[x], actC[x] || 0, actS[x] || 0]; }));
 
-    // 5b. Pacientes según estado del ensayo
-    var EST = [["activo", "Ensayo activo", "--p3"], ["cerrado", "Ensayo cerrado", "--p1"], ["otro", "Sin fecha o sin vincular", "--text-2"]];
-    var byYE = {};
-    Pna.forEach(function (r) { var e = r.estado === "activo" || r.estado === "cerrado" ? r.estado : "otro"; byYE[r.anio + "|" + e] = (byYE[r.anio + "|" + e] || 0) + r.n; });
-    legend("legEst", EST.map(function (x) { return x[1]; }), EST.map(function (x) { return x[2]; }));
-    bars("chEst", a.years.map(function (y) {
-      return { label: y, parts: EST.map(function (x) {
-        var v = byYE[y + "|" + x[0]] || 0;
-        return { name: x[1], value: v, col: x[2], dim: !pass("anio", y) };
-      }), onclick: function () { toggle("anio", y); } };
-    }));
-    table("tbEst", ["Año"].concat(EST.map(function (x) { return x[1]; })), a.years.map(function (y) { return [y].concat(EST.map(function (x) { return byYE[y + "|" + x[0]] || 0; })); }));
-
-    // 6. Iniciados y cerrados por año
+    // 8. Iniciados y cerrados por año (líneas)
     var iniY = by(E.filter(function (r) { return r.anio_inicio; }).map(function (r) { return { k: r.anio_inicio, n: r.n }; }), "k");
     var cieY = by(E.filter(function (r) { return r.anio_cierre; }).map(function (r) { return { k: r.anio_cierre, n: r.n }; }), "k");
-    legend("legIC", ["Iniciados", "Cerrados"], ["--p3", "--p1"]);
-    columns("chIC", a.iniYears.map(function (y) {
-      return { label: y, parts: [
-        { name: "Iniciados", value: iniY[y] || 0, col: "--p3", tip: y + " · iniciados: " + fmt(iniY[y] || 0) },
-        { name: "Cerrados", value: cieY[y] || 0, col: "--p1", tip: y + " · cerrados: " + fmt(cieY[y] || 0) }] };
+    legend("legIC", ["Nuevos (visita de inicio)", "Cerrados"], ["--s1", "--s2"]);
+    lineChart("chIC", a.iniYears, [
+      { name: "Nuevos", col: "--s1", vals: a.iniYears.map(function (y) { return iniY[y] || 0; }) },
+      { name: "Cerrados", col: "--s2", dash: true, vals: a.iniYears.map(function (y) { return cieY[y] || 0; }) }]);
+    table("tbIC", ["Año", "Nuevos", "Cerrados"], a.iniYears.map(function (y) { return [y, iniY[y] || 0, cieY[y] || 0]; }));
+
+    // 9. Tiempo hasta el primer paciente (puntos)
+    var tYears = Object.keys(by((a.T || []).map(function (r) { return { k: r.anio_inicio, n: 1 }; }), "k")).sort();
+    dotPlot("chTpp", tYears.map(function (y) {
+      return { label: y, dim: !pass("anio", y), pts: TP.filter(function (r) { return r.anio_inicio === y; }).map(function (r) {
+        return { v: r.dias, tip: "Iniciado en " + y + " · " + r.area + (r.fase ? " · " + r.fase : "") + ": " + fmt(r.dias) + " días" };
+      }) };
+    }), "días");
+    table("tbTpp", ["Año de inicio", "Ensayos", "Mediana (días)", "Mínimo", "Máximo"], tYears.map(function (y) {
+      var d = TP.filter(function (r) { return r.anio_inicio === y; }).map(function (r) { return r.dias; });
+      return [y, d.length, d.length ? Math.round(median(d)) : "–", d.length ? Math.min.apply(null, d) : "–", d.length ? Math.max.apply(null, d) : "–"];
     }));
-    table("tbIC", ["Año", "Iniciados", "Cerrados"], a.iniYears.map(function (y) { return [y, iniY[y] || 0, cieY[y] || 0]; }));
   }
 
   function renderActividad(a) {
@@ -596,6 +820,7 @@ footer { margin-top:3rem; padding:2rem 16px; text-align:center; font-size:.85rem
     var rowsOf = function (cols, data) { return data.map(function (r) { var o = {}; cols.forEach(function (c, i) { o[c] = r[i]; }); return o; }); };
     a.P = rowsOf(a.pac_cols, a.pac);
     a.E = rowsOf(a.ens_cols, a.ens);
+    a.T = a.tpp ? rowsOf(a.tpp_cols, a.tpp) : [];
     a.years = Object.keys(by(a.P, "anio")).sort();
     a.iniYears = Object.keys(by(a.E.filter(function (r) { return r.anio_inicio; }).map(function (r) { return { k: r.anio_inicio, n: 1 }; }), "k")).filter(function (y) { return y >= "2019"; }).sort();
     ACT = a;
@@ -688,6 +913,7 @@ footer { margin-top:3rem; padding:2rem 16px; text-align:center; font-size:.85rem
     fillSelect("fBio", uniq([].concat.apply([], TRIALS.map(bioList))));
     ["q", "fArea", "fFase", "fBio"].forEach(function (id) { document.getElementById(id).addEventListener("input", renderTrials); });
     renderTrials();
+    if (ACT) drawActividad();
     var soon = TRIALS.filter(function (t) { return t.estado === "proxima_apertura"; });
     var sl = document.getElementById("soonList");
     if (!soon.length) { sl.appendChild(el("div", "empty", "No hay próximas aperturas anunciadas en este momento.")); return; }
@@ -702,8 +928,11 @@ footer { margin-top:3rem; padding:2rem 16px; text-align:center; font-size:.85rem
     document.querySelectorAll("nav.top a").forEach(function (a) { a.classList.toggle("on", a.getAttribute("href") === "#" + id); });
     document.querySelector("header.hero").classList.toggle("compact", id !== "unidad");
     window.scrollTo(0, 0);
+    if (id === "actividad" && ACT) drawActividad();
   }
   window.addEventListener("hashchange", route);
+  var rzT = null;
+  window.addEventListener("resize", function () { clearTimeout(rzT); rzT = setTimeout(function () { if (ACT && document.getElementById("actividad").classList.contains("on")) drawActividad(); }, 150); });
   route();
   window.addEventListener("load", function () { setTimeout(function () { window.scrollTo(0, 0); }, 0); });
 
