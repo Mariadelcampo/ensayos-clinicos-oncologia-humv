@@ -166,13 +166,13 @@ header.hero.compact h1 span::before { content: " · "; }
 .slb button:hover { border-color: var(--band); }
 .slb button[aria-pressed="true"] { background: var(--band); border-color: var(--band); color:#FFFFFF; font-weight:700; }
 .slclear { grid-column: 1 / -1; justify-self:start; font: inherit; font-size:.88rem; background:none; border:none; color: var(--accent); text-decoration:underline; cursor:pointer; padding:0; }
-.tops { display:grid; grid-template-columns:auto repeat(5, minmax(0,1fr)); gap:.6rem; align-items:stretch; margin:.2rem 0 1.2rem; }
-.tops .trofeo { width:64px; align-self:center; }
-.top { border:1px solid var(--line); border-top:4px solid var(--c, var(--line)); border-radius:10px; padding:.55rem .7rem; min-width:0; }
-.top .tn { font-size:.7rem; letter-spacing:.08em; color:var(--muted); text-transform:uppercase; }
-.top .tl { font-size:.68rem; color:var(--muted); text-transform:uppercase; letter-spacing:.04em; }
-.top .te { font-weight:700; font-size:1rem; margin:.15rem 0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
-.top .tv { font-size:.85rem; color:var(--muted); } .top .tv b { font-size:1.25rem; color:var(--ink, inherit); }
+.tops { display:grid; grid-template-columns:auto repeat(5, minmax(0,1fr)); gap:.45rem; align-items:stretch; margin:0 0 .9rem; }
+.tops .trofeo { width:44px; align-self:center; }
+.top { border:1px solid var(--line); border-top:4px solid var(--c, var(--line)); border-radius:8px; padding:.35rem .55rem; border-top-width:3px; min-width:0; }
+.top .tn { font-size:.62rem; letter-spacing:.08em; color:var(--muted); text-transform:uppercase; }
+.top .tl { font-size:.6rem; color:var(--muted); text-transform:uppercase; letter-spacing:.04em; }
+.top .te { font-weight:700; font-size:.85rem; margin:.05rem 0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.top .tv { font-size:.75rem; color:var(--muted); } .top .tv b { font-size:1rem; color:var(--ink, inherit); }
 @media (max-width:720px) { .tops { grid-template-columns:repeat(2, minmax(0,1fr)); } .tops .trofeo { display:none; } }
 .act-kpis .kpi { border-top:4px solid var(--c, var(--line)); }
 .act-kpis .kpi:nth-child(1) { --c: var(--s1); } .act-kpis .kpi:nth-child(2) { --c: var(--s2); } .act-kpis .kpi:nth-child(3) { --c: var(--s4); } .act-kpis .kpi:nth-child(4) { --c: var(--s5); }
