@@ -613,7 +613,7 @@ footer { margin-top:3rem; padding:2rem 16px; text-align:center; font-size:.85rem
     var svg = sv("svg", { width: W, height: H, viewBox: "0 0 " + W + " " + H, role: "img" }, box);
     var mx = 1; groups.forEach(function (g) { series.forEach(function (s) { mx = Math.max(mx, val(g, s)); }); });
     var max = niceMax(mx), y = function (v) { return T + ih - ih * v / max; };
-    var gw = iw / groups.length, inner = gw * 0.78, bw = Math.max(3, (inner - 2 * (series.length - 1)) / series.length);
+    var gw = iw / groups.length, bw = Math.min(46, Math.max(3, (gw * 0.78 - 2 * (series.length - 1)) / series.length)), inner = bw * series.length + 2 * (series.length - 1);
     var showVals = bw >= 18;
     var gr = sv("g", { "class": "grid" }, svg);
     for (var t = 0; t <= 4; t++) { var v = max * t / 4; sv("line", { x1: L, x2: L + iw, y1: y(v), y2: y(v) }, gr); stext(svg, L - 6, y(v) + 4, fmt(v), null, "end"); }
