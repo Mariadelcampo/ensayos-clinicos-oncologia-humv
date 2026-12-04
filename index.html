@@ -1,119 +1,423 @@
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ensayos Clínicos Oncología - HUMV</title>
-    <style>
-    body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; margin: 0; padding: 0; color: #2B3A4A; background-color: #F4F7FA; }
-    header { background-color: #092F53; color: white; padding: 2rem 1rem; text-align: center; }
-    header h1 { margin: 0; font-size: 2rem; }
-    header p { margin-top: 0.5rem; font-size: 1.1rem; opacity: 0.9; }
-    .container { max-width: 1100px; margin: 2rem auto; padding: 0 1rem; }
-    .card { background: white; padding: 1.5rem; border-radius: 12px; box-shadow: 0 1px 3px rgba(9,47,83,0.08); margin-bottom: 2rem; }
-    h2 { color: #092F53; border-bottom: 1px solid #D9E4EF; padding-bottom: 0.5rem; }
-    .search-box { margin-bottom: 1rem; }
-    .search-box input { width: 100%; padding: 0.75rem; border: 1px solid #D9E4EF; border-radius: 6px; box-sizing: border-box; font-size: 1rem; }
-    table { width: 100%; border-collapse: collapse; margin-top: 1rem; }
-    th, td { padding: 0.75rem; text-align: left; border-bottom: 1px solid #E3EBF3; }
-    th { background-color: #EEF3F8; color: #092F53; }
-    .badge { background-color: #E3EEF8; color: #092F53; padding: 0.25rem 0.6rem; border-radius: 999px; font-size: 0.85rem; }
-    footer { text-align: center; padding: 2rem; font-size: 0.9rem; color: #3F6A94; border-top: 1px solid #D9E4EF; }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ensayos Clínicos Oncología HUMV</title>
+<meta name="description" content="Unidad de Ensayos Clínicos de Oncología Médica del Hospital Universitario Marqués de Valdecilla (Santander): ensayos abiertos, cómo derivar pacientes y actividad de la unidad.">
+<style>
+:root {
+  color-scheme: light;
+  --bg: #F4F7FA;
+  --surface: #FFFFFF;
+  --surface-2: #EEF3F8;
+  --text: #1E2B38;
+  --text-2: #4A5D70;
+  --line: #D9E4EF;
+  --brand: #092F53;
+  --brand-ink: #FFFFFF;
+  --accent: #1B64BE;
+  --badge-open-bg: #E1F3E6; --badge-open-tx: #11592A;
+  --badge-soon-bg: #FFF1D6; --badge-soon-tx: #7A4A00;
+  --badge-pause-bg: #EDEDED; --badge-pause-tx: #4A4A4A;
+  --s1:#257de0; --s2:#f47230; --s3:#00b894; --s4:#f2a600; --s5:#ee7fac; --s6:#008a17; --s7:#6a4ce2;
+  --p1:#84b9f3; --p2:#257de0; --p3:#0f4a96;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg:#0F1720; --surface:#16212D; --surface-2:#1D2B3A; --text:#E8EEF4; --text-2:#A7B6C6; --line:#2A3B4D;
+    --brand:#0B2540; --brand-ink:#FFFFFF; --accent:#6AABF1;
+    --badge-open-bg:#173A24; --badge-open-tx:#9BE0B0; --badge-soon-bg:#3D2E10; --badge-soon-tx:#F5CF85; --badge-pause-bg:#2E2E2E; --badge-pause-tx:#CFCFCF;
+    --s1:#338ced; --s2:#e76624; --s3:#00a888; --s4:#d28e05; --s5:#e24d8b; --s6:#0aac23; --s7:#9887ef;
+    --p1:#9dc8f7; --p2:#338ced; --p3:#1757ac;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg:#0F1720; --surface:#16212D; --surface-2:#1D2B3A; --text:#E8EEF4; --text-2:#A7B6C6; --line:#2A3B4D;
+  --brand:#0B2540; --brand-ink:#FFFFFF; --accent:#6AABF1;
+  --badge-open-bg:#173A24; --badge-open-tx:#9BE0B0; --badge-soon-bg:#3D2E10; --badge-soon-tx:#F5CF85; --badge-pause-bg:#2E2E2E; --badge-pause-tx:#CFCFCF;
+  --s1:#338ced; --s2:#e76624; --s3:#00a888; --s4:#d28e05; --s5:#e24d8b; --s6:#0aac23; --s7:#9887ef;
+  --p1:#9dc8f7; --p2:#338ced; --p3:#1757ac;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 64px; }
+body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--text); background: var(--bg); line-height: 1.55; }
+a { color: var(--accent); }
+header.hero { background: var(--brand); color: var(--brand-ink); padding: 3rem 1rem 2.5rem; }
+.wrap { max-width: 1100px; margin: 0 auto; padding: 0 16px; }
+.hero h1 { margin: 0 0 .4rem; font-size: clamp(1.6rem, 4vw, 2.3rem); line-height: 1.2; }
+.hero p { margin: 0; opacity: .9; font-size: 1.05rem; max-width: 46rem; }
+.hero .cta { display:flex; gap:.75rem; flex-wrap:wrap; margin-top:1.5rem; }
+.btn { display:inline-block; padding:.65rem 1.1rem; border-radius:8px; font-weight:600; text-decoration:none; }
+.btn-light { background:#FFFFFF; color:#092F53; }
+.btn-ghost { border:1px solid rgba(255,255,255,.6); color:#FFFFFF; }
+nav.top { position: sticky; top:0; z-index:10; background: var(--surface); border-bottom:1px solid var(--line); }
+nav.top ul { list-style:none; margin:0; padding:0 16px; display:flex; gap:1.25rem; overflow-x:auto; max-width:1100px; margin:0 auto; white-space:nowrap; }
+nav.top a { display:block; padding:.85rem 0; color: var(--text-2); text-decoration:none; font-size:.95rem; }
+nav.top a:hover { color: var(--accent); }
+section { padding: 2.5rem 0 1rem; }
+h2 { color: var(--text); font-size:1.5rem; margin:0 0 .35rem; }
+.lead { color: var(--text-2); margin:0 0 1.25rem; max-width: 48rem; }
+.card { background: var(--surface); border:1px solid var(--line); border-radius:12px; padding:1.25rem; }
+.grid { display:grid; gap:1rem; }
+.kpis { grid-template-columns: repeat(auto-fit, minmax(180px,1fr)); margin-top:1.5rem; }
+.kpi .n { font-size:2.1rem; font-weight:700; color: var(--text); line-height:1.1; font-variant-numeric: tabular-nums; }
+.kpi .l { color: var(--text-2); font-size:.92rem; }
+.areas { display:flex; flex-wrap:wrap; gap:.5rem; margin-top:1rem; }
+.chip { background: var(--surface-2); color: var(--text); border-radius:999px; padding:.3rem .8rem; font-size:.9rem; }
+.filters { display:grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap:.75rem; margin-bottom:1rem; }
+.filters label { display:block; font-size:.8rem; color: var(--text-2); margin-bottom:.2rem; }
+.filters input, .filters select { width:100%; padding:.6rem .7rem; border:1px solid var(--line); border-radius:8px; font-size:1rem; background: var(--surface); color: var(--text); }
+.count { color: var(--text-2); font-size:.9rem; margin:.25rem 0 .75rem; }
+.trials { display:grid; gap:.75rem; }
+.trial { background: var(--surface); border:1px solid var(--line); border-radius:10px; padding:1rem 1.1rem; }
+.trial .head { display:flex; justify-content:space-between; gap:.75rem; flex-wrap:wrap; align-items:baseline; }
+.trial h3 { margin:0; font-size:1.05rem; }
+.trial .meta { display:flex; gap:.4rem; flex-wrap:wrap; margin:.4rem 0 .5rem; }
+.tag { font-size:.8rem; padding:.15rem .55rem; border-radius:999px; background: var(--surface-2); color: var(--text); }
+.st-abierto { background: var(--badge-open-bg); color: var(--badge-open-tx); }
+.st-proxima_apertura { background: var(--badge-soon-bg); color: var(--badge-soon-tx); }
+.st-pausado { background: var(--badge-pause-bg); color: var(--badge-pause-tx); }
+.trial p { margin:.2rem 0; font-size:.95rem; }
+.trial .k { color: var(--text-2); }
+.empty { padding:1.5rem; text-align:center; color: var(--text-2); background: var(--surface); border:1px dashed var(--line); border-radius:10px; }
+.steps { counter-reset: s; display:grid; gap:1rem; grid-template-columns: repeat(auto-fit, minmax(230px,1fr)); }
+.step { position:relative; padding-top:2.6rem; }
+.step::before { counter-increment:s; content: counter(s); position:absolute; top:1rem; left:1.25rem; width:1.8rem; height:1.8rem; border-radius:50%; background: var(--brand); color:#fff; display:grid; place-items:center; font-weight:700; font-size:.9rem; }
+.step h3 { margin:0 0 .3rem; font-size:1rem; }
+.step p { margin:0; color: var(--text-2); font-size:.95rem; }
+.contacts { grid-template-columns: repeat(auto-fit, minmax(260px,1fr)); margin-top:1rem; }
+.contact h3 { margin:0; font-size:1.05rem; }
+.contact p { margin:.15rem 0; color: var(--text-2); }
+.charts { grid-template-columns: repeat(auto-fit, minmax(min(100%,440px),1fr)); }
+.chart h3 { margin:0 0 .2rem; font-size:1rem; }
+.chart .sub { margin:0 0 .75rem; color: var(--text-2); font-size:.85rem; }
+.legend { display:flex; flex-wrap:wrap; gap:.4rem .9rem; font-size:.82rem; color: var(--text-2); margin-bottom:.5rem; }
+.legend span::before { content:""; display:inline-block; width:.7rem; height:.7rem; border-radius:3px; margin-right:.35rem; vertical-align:-1px; background: var(--c); }
+.bars { display:grid; gap:.45rem; }
+.barrow { display:grid; grid-template-columns: 7.5rem 1fr 2.6rem; align-items:center; gap:.5rem; font-size:.88rem; }
+.barrow .lab { color: var(--text); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.barrow .val { text-align:right; font-variant-numeric: tabular-nums; color: var(--text); }
+.track { display:flex; gap:2px; height:22px; }
+.seg { height:100%; border-radius:0; position:relative; cursor:default; }
+.seg:first-child { border-top-left-radius:4px; border-bottom-left-radius:4px; }
+.seg:last-child { border-top-right-radius:4px; border-bottom-right-radius:4px; }
+#tip { position:fixed; pointer-events:none; background: var(--text); color: var(--bg); padding:.35rem .55rem; border-radius:6px; font-size:.8rem; opacity:0; transition:opacity .1s; z-index:50; }
+details.tbl { margin-top:.75rem; font-size:.85rem; }
+details.tbl summary { cursor:pointer; color: var(--accent); }
+table { width:100%; border-collapse:collapse; margin-top:.5rem; font-variant-numeric: tabular-nums; }
+th, td { padding:.35rem .4rem; text-align:right; border-bottom:1px solid var(--line); }
+th:first-child, td:first-child { text-align:left; }
+.tblwrap { overflow-x:auto; }
+.team { grid-template-columns: repeat(auto-fit, minmax(230px,1fr)); }
+.team h3 { margin:0 0 .4rem; font-size:.95rem; color: var(--text-2); font-weight:600; text-transform:uppercase; letter-spacing:.03em; }
+.team ul { margin:0; padding-left:1.1rem; }
+.news { list-style:none; padding:0; margin:0; display:grid; gap:.5rem; grid-template-columns: repeat(auto-fit, minmax(260px,1fr)); }
+.news li { background: var(--surface); border:1px solid var(--line); border-radius:10px; padding:.8rem 1rem; }
+.news .d { color: var(--text-2); font-size:.85rem; }
+.faq details { background: var(--surface); border:1px solid var(--line); border-radius:10px; padding:.8rem 1rem; margin-bottom:.6rem; }
+.faq summary { cursor:pointer; font-weight:600; }
+.faq p { margin:.5rem 0 0; color: var(--text-2); }
+footer { margin-top:3rem; padding:2rem 16px; text-align:center; font-size:.85rem; color: var(--text-2); border-top:1px solid var(--line); }
+@media (max-width: 760px) {
+  .filters { grid-template-columns: 1fr 1fr; }
+  .filters .q { grid-column: 1 / -1; }
+  .barrow { grid-template-columns: 6rem 1fr 2.4rem; }
+}
 </style>
 </head>
 <body>
 
-    <header>
-        <h1>Unidad de Ensayos Clínicos de Oncología</h1>
-        <p>Hospital Universitario Marqués de Valdecilla (HUMV)</p>
-    </header>
-
-    <div class="container">
-        <!-- SECCIÓN DE MÉTRICAS Y GRÁFICOS -->
-        <div class="card">
-            <h2>Métricas de Actividad y Reclutamiento</h2>
-            <p>Aquí incrustaremos tus gráficos interactivos creados en Flourish / Datawrapper.</p>
-            <div id="flourish-container" style="text-align: center; padding: 2rem; background: #e9ecef; border-radius: 6px; color: #6c757d;">
-                <em>[ Espacio reservado para el gráfico de Flourish ]</em>
-            </div>
-        </div>
-        
-<section class="card">   <!-- usa la misma clase que tengan tus otras tarjetas -->
-  <h2>Nuestro equipo</h2>
-  <img src="organigrama.png"
-       alt="Organigrama de la Unidad de Ensayos Clínicos de Oncología"
-       style="max-width:100%; height:auto; border-radius:8px;">
-</section>
-        
-        <!-- BUSCADOR DE ENSAYOS -->
-        <div class="card">
-            <h2>Buscador de Ensayos Clínicos Activos</h2>
-            <div class="search-box">
-                <input type="text" id="searchInput" onkeyup="filterTable()" placeholder="Buscar por área tumoral, fármaco, fase, IP...">
-            </div>
-            
-            <table id="trialsTable">
-                <thead>
-                    <tr>
-                        <th>Área Tumoral</th>
-                        <th>Ensayo / Fármaco</th>
-                        <th>Fase</th>
-                        <th>Estado</th>
-                        <th>IP / Contacto</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td>Pulmón (NSCLC)</td>
-                        <td>GCT1184-09 (Rilvegostomig)</td>
-                        <td>Fase III</td>
-                        <td><span class="badge">Abierto</span></td>
-                        <td>Unidad de Ensayos</td>
-                    </tr>
-                    <tr>
-                        <td>Mama</td>
-                        <td>Trial-Amgen-02</td>
-                        <td>Fase II</td>
-                        <td><span class="badge">Abierto</span></td>
-                        <td>Unidad de Ensayos</td>
-                    </tr>
-                </tbody>
-            </table>
-        </div>
+<header class="hero">
+  <div class="wrap">
+    <h1>Unidad de Ensayos Clínicos de Oncología Médica</h1>
+    <p>Hospital Universitario Marqués de Valdecilla (HUMV), Santander. Ensayos clínicos en cáncer de fase I a III para pacientes de Cantabria y de otros hospitales.</p>
+    <div class="cta">
+      <a class="btn btn-light" href="#ensayos">Ver ensayos abiertos</a>
+      <a class="btn btn-ghost" href="#derivar">Derivar un paciente</a>
     </div>
+  </div>
+</header>
 
-    <footer>
-        <p>© Unidad de Ensayos Clínicos de Oncología - HUMV | Información de uso exclusivamente académico y asistencial</p>
-    </footer>
+<nav class="top" aria-label="Secciones">
+  <ul>
+    <li><a href="#ensayos">Ensayos abiertos</a></li>
+    <li><a href="#proximas">Próximas aperturas</a></li>
+    <li><a href="#derivar">Cómo derivar</a></li>
+    <li><a href="#actividad">Actividad</a></li>
+    <li><a href="#equipo">Equipo</a></li>
+    <li><a href="#newsletters">Newsletters</a></li>
+    <li><a href="#pacientes">Para pacientes</a></li>
+  </ul>
+</nav>
 
-    <script>
-        function filterTable() {
-            var input, filter, table, tr, td, i, j, txtValue, match;
-            input = document.getElementById("searchInput");
-            filter = input.value.toUpperCase();
-            table = document.getElementById("trialsTable");
-            tr = table.getElementsByTagName("tr");
+<main class="wrap">
+  <div class="grid kpis" id="kpis" aria-label="Cifras clave">
+    <div class="card kpi"><div class="n" data-k="pacientes_total">428</div><div class="l">pacientes incluidos en ensayos (2023–2026)</div></div>
+    <div class="card kpi"><div class="n" data-k="ensayos_activos">168</div><div class="l">ensayos activos en la unidad</div></div>
+    <div class="card kpi"><div class="n" data-k="ensayos_pendientes">34</div><div class="l">ensayos pendientes de abrir</div></div>
+    <div class="card kpi"><div class="n" id="nAbiertos">78</div><div class="l">ensayos con reclutamiento abierto, de fase I a fase III</div></div>
+  </div>
+  <div class="areas" aria-label="Áreas">
+    <span class="chip">Digestivo</span><span class="chip">Genitourinario</span><span class="chip">Pulmón</span><span class="chip">Mama</span><span class="chip">Ginecológico</span><span class="chip">Cabeza y cuello</span><span class="chip">Melanoma y piel</span><span class="chip">Cerebrales</span><span class="chip">Fase I / tumores sólidos</span>
+  </div>
 
-            for (i = 1; i < tr.length; i++) {
-                match = false;
-                td = tr[i].getElementsByTagName("td");
-                for (j = 0; j < td.length; j++) {
-                    if (td[j]) {
-                        txtValue = td[j].textContent || td[j].innerText;
-                        if (txtValue.toUpperCase().indexOf(filter) > -1) {
-                            match = true;
-                            break;
-                        }
-                    }
-                }
-                tr[i].style.display = match ? "" : "none";
-            }
-        }
-    </script>
-    <h2>Nuestro equipo</h2>
-<img src="img/organigranma.png"
-     alt="Unidad de Ensayos Clínicos de Oncología"
-     style="max-width:100%; height:auto; border-radius:12px;">
+  <!-- ENSAYOS ABIERTOS -->
+  <section id="ensayos">
+    <h2>Ensayos abiertos</h2>
+    <p class="lead">Ensayos y estudios con reclutamiento abierto según nuestras newsletters más recientes. Filtra por patología, fase o biomarcador, o busca por nombre, código, fármaco o población. Los criterios completos de inclusión están en el registro de cada ensayo.</p>
+    <div class="filters">
+      <div class="q"><label for="q">Buscar</label><input id="q" type="search" placeholder="Código, fármaco, población…"></div>
+      <div><label for="fArea">Patología</label><select id="fArea"><option value="">Todas</option></select></div>
+      <div><label for="fFase">Fase</label><select id="fFase"><option value="">Todas</option></select></div>
+      <div><label for="fBio">Biomarcador</label><select id="fBio"><option value="">Todos</option></select></div>
+    </div>
+    <div class="count" id="count" aria-live="polite"></div>
+    <div class="trials" id="trialList"></div>
+  </section>
+
+  <!-- PRÓXIMAS APERTURAS -->
+  <section id="proximas">
+    <h2>Próximas aperturas</h2>
+    <p class="lead">Ensayos que se abrirán próximamente en la unidad. Si tienes un paciente candidato, escríbenos y te avisamos cuando abra.</p>
+    <div class="trials" id="soonList"></div>
+  </section>
+
+  <!-- DERIVAR -->
+  <section id="derivar">
+    <h2>Cómo derivar un paciente</h2>
+    <p class="lead">Para iniciar la derivación de un paciente al HUMV para participar en un ensayo basta con enviar un correo a la unidad.</p>
+    <div class="steps">
+      <div class="card step"><h3>Identifica el ensayo</h3><p>Consulta el listado de ensayos abiertos o escríbenos con el diagnóstico, la línea de tratamiento y los biomarcadores conocidos.</p></div>
+      <div class="card step"><h3>Envía un correo</h3><p>Escribe a la coordinadora o a la oncóloga de contacto. No incluyas datos identificativos del paciente en el primer correo.</p></div>
+      <div class="card step"><h3>Valoración</h3><p>El equipo revisa la elegibilidad preliminar y te propone una cita de valoración en la consulta del HUMV.</p></div>
+      <div class="card step"><h3>Seguimiento conjunto</h3><p>Si el paciente entra en el ensayo, te mantenemos informado de su evolución.</p></div>
+    </div>
+    <div class="grid contacts">
+      <div class="card contact"><h3>Dra. Yolanda Blanco</h3><p>Coordinadora de la unidad</p><p><a href="mailto:yolanda.blanco@idival.org">yolanda.blanco@idival.org</a></p></div>
+      <div class="card contact"><h3>Dra. Itziar Gardeazabal</h3><p>Oncóloga médica</p><p><a href="mailto:Itziar.gardeazabal@scsalud.es">Itziar.gardeazabal@scsalud.es</a></p></div>
+    </div>
+  </section>
+
+  <!-- ACTIVIDAD -->
+  <section id="actividad">
+    <h2>Actividad de la unidad</h2>
+    <p class="lead">Pacientes incluidos en ensayos clínicos de 2023 a 2026, por año, área y fase. <span id="nota2026"></span></p>
+    <div class="grid charts">
+      <div class="card chart"><h3>Pacientes incluidos por año y área</h3><p class="sub">Número de pacientes</p><div class="legend" id="legArea"></div><div class="bars" id="chArea"></div>
+        <details class="tbl"><summary>Ver como tabla</summary><div class="tblwrap" id="tbArea"></div></details></div>
+      <div class="card chart"><h3>Pacientes incluidos por año y fase</h3><p class="sub">Número de pacientes</p><div class="legend" id="legFase"></div><div class="bars" id="chFase"></div>
+        <details class="tbl"><summary>Ver como tabla</summary><div class="tblwrap" id="tbFase"></div></details></div>
+      <div class="card chart"><h3>Total de pacientes por área (2023–2026)</h3><p class="sub">Número de pacientes</p><div class="bars" id="chTot"></div></div>
+      <div class="card chart"><h3>Ensayos activos por área</h3><p class="sub">Número de ensayos</p><div class="bars" id="chAct"></div></div>
+    </div>
+  </section>
+
+  <!-- EQUIPO -->
+  <section id="equipo">
+    <h2>Equipo</h2>
+    <p class="lead">La unidad reúne a oncólogos investigadores, coordinadores de ensayos, enfermería, farmacia, gestión de datos y gestión de proyectos.</p>
+    <div class="grid team">
+      <div class="card"><h3>Farmacología</h3><ul><li>Yolanda Blanco</li></ul></div>
+      <div class="card"><h3>Gestión de la unidad</h3><ul><li>María del Campo</li></ul></div>
+      <div class="card"><h3>Coordinadores de ensayos</h3><ul><li>Aurora Gutiérrez</li><li>Melissa Sarmiento</li><li>Iván Bedia</li><li>Mario Torre</li><li>Laura Revuelta</li><li>Laura Carmona</li></ul></div>
+      <div class="card"><h3>Coordinación de estudios</h3><ul><li>Andrea Pereira (observacionales)</li><li>Helena Zarrabeitia</li></ul></div>
+      <div class="card"><h3>Enfermería</h3><ul><li>María Lanza</li><li>David García</li></ul></div>
+      <div class="card"><h3>Técnico de muestras</h3><ul><li>Verónica Ares</li></ul></div>
+      <div class="card"><h3>Técnico de farmacia</h3><ul><li>Amaya Sierra</li><li>Mª Eugenia Zabala</li><li>Raisa Racovita</li></ul></div>
+      <div class="card"><h3>Equipo administrativo</h3><ul><li>Gustavo del Campo</li><li>Laura Andrea Palacio Otero</li></ul></div>
+      <div class="card"><h3>Gestión de datos</h3><ul><li>Almudena Zabala</li><li>Sonia López</li><li>Alicia Martín</li><li>Manuel Rubiales</li></ul></div>
+      <div class="card"><h3>Gestión de proyectos</h3><ul><li>Fernanda Genre</li><li>Elena de la Concepción</li><li>Andrés Ramos</li></ul></div>
+    </div>
+  </section>
+
+  <!-- NEWSLETTERS -->
+  <section id="newsletters">
+    <h2>Newsletters</h2>
+    <p class="lead">Cada mes enviamos a los servicios de oncología una newsletter por patología con los ensayos abiertos. Si quieres recibirla, escribe a <a href="mailto:yolanda.blanco@idival.org">yolanda.blanco@idival.org</a>.</p>
+    <ul class="news">
+      <li><strong>Genitourinario</strong><div class="d">Diciembre 2026</div></li>
+      <li><strong>Mama</strong><div class="d">Noviembre 2026</div></li>
+      <li><strong>Pulmón</strong><div class="d">Noviembre 2026</div></li>
+      <li><strong>Ovario</strong><div class="d">Noviembre 2026</div></li>
+      <li><strong>Digestivo</strong><div class="d">Noviembre 2026</div></li>
+      <li><strong>Cabeza y cuello, piel y cerebrales</strong><div class="d">Octubre 2026</div></li>
+      <li><strong>Newsletter general de la unidad</strong><div class="d">Junio 2026</div></li>
+    </ul>
+  </section>
+
+  <!-- PACIENTES -->
+  <section id="pacientes" class="faq">
+    <h2>Información para pacientes</h2>
+    <p class="lead">Si tienes cáncer y te interesa participar en un ensayo clínico, habla primero con tu oncólogo o oncóloga. Es quien mejor puede valorar si alguno de estos estudios encaja contigo y contactar con la unidad.</p>
+    <details><summary>¿Qué es un ensayo clínico?</summary><p>Es un estudio de investigación que evalúa si un tratamiento nuevo, o una nueva forma de usar uno existente, es seguro y eficaz. Todos los ensayos están aprobados por un Comité de Ética de la Investigación y por la Agencia Española de Medicamentos y Productos Sanitarios (AEMPS).</p></details>
+    <details><summary>¿Qué significan las fases?</summary><p>En la fase I se estudia la seguridad y la dosis de un fármaco nuevo. En la fase II se mide su actividad en un tipo de tumor concreto. En la fase III se compara con el tratamiento estándar en un número mayor de pacientes.</p></details>
+    <details><summary>¿Puedo participar?</summary><p>Cada ensayo tiene unos criterios de inclusión (tipo de tumor, tratamientos previos, biomarcadores, estado general). El equipo médico los revisa contigo antes de proponerte participar.</p></details>
+    <details><summary>¿Es voluntario? ¿Tiene coste?</summary><p>La participación es siempre voluntaria y puedes retirarte en cualquier momento sin que afecte a tu atención. Participar no tiene coste para el paciente.</p></details>
+    <details><summary>¿Dónde puedo consultar más información?</summary><p>En el <a href="https://reec.aemps.es" rel="noopener">Registro Español de Estudios Clínicos (REEC)</a> y en <a href="https://clinicaltrials.gov" rel="noopener">ClinicalTrials.gov</a> puedes buscar cualquier ensayo por su código.</p></details>
+  </section>
+</main>
+
+<div id="tip" role="tooltip"></div>
+
+<footer>
+  <p>Unidad de Ensayos Clínicos de Oncología Médica · Hospital Universitario Marqués de Valdecilla · Santander</p>
+  <p>Información orientada a profesionales sanitarios y pacientes. No sustituye la valoración médica. Las cifras de actividad son agregadas y no contienen datos personales. Última actualización: <span id="upd">diciembre 2026</span>.</p>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+  var AREAS = ["Digestivo","Genitourinario","Pulmón","Mama","Cabeza y cuello","Melanoma y piel","Ginecológico"];
+  var AREA_COL = ["--s1","--s2","--s3","--s4","--s5","--s6","--s7"];
+  var FASES = ["Fase I","Fase II","Fase III"];
+  var FASE_COL = ["--p1","--p2","--p3"];
+  var tip = document.getElementById("tip");
+  function el(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
+  function fmt(n) { return n.toLocaleString("es-ES"); }
+
+  function showTip(e, text) { tip.textContent = text; tip.style.opacity = 1; tip.style.left = (e.clientX + 12) + "px"; tip.style.top = (e.clientY - 30) + "px"; }
+  function hideTip() { tip.style.opacity = 0; }
+
+  function legend(id, names, cols) {
+    var l = document.getElementById(id);
+    names.forEach(function (n, i) { var s = el("span", null, n); s.style.setProperty("--c", "var(" + cols[i] + ")"); l.appendChild(s); });
+  }
+
+  // rows: [{label, parts:[{name,value,col}]}]
+  function bars(id, rows) {
+    var box = document.getElementById(id);
+    var max = Math.max.apply(null, rows.map(function (r) { return r.parts.reduce(function (a, p) { return a + p.value; }, 0); }));
+    rows.forEach(function (r) {
+      var total = r.parts.reduce(function (a, p) { return a + p.value; }, 0);
+      var row = el("div", "barrow");
+      row.appendChild(el("div", "lab", r.label));
+      var track = el("div", "track");
+      track.style.width = (total / max * 100) + "%";
+      r.parts.forEach(function (p) {
+        if (!p.value) return;
+        var s = el("div", "seg");
+        s.style.flex = p.value + " 1 0";
+        s.style.background = "var(" + p.col + ")";
+        var t = r.label + " · " + (p.name ? p.name + ": " : "") + fmt(p.value);
+        s.setAttribute("aria-label", t);
+        s.addEventListener("mousemove", function (e) { showTip(e, t); });
+        s.addEventListener("mouseleave", hideTip);
+        track.appendChild(s);
+      });
+      var wrap = el("div"); wrap.appendChild(track); row.appendChild(wrap);
+      row.appendChild(el("div", "val", fmt(total)));
+      box.appendChild(row);
+    });
+  }
+
+  function table(id, rowsObj, cols) {
+    var t = el("table"), h = el("tr");
+    h.appendChild(el("th", null, "Año"));
+    cols.forEach(function (c) { h.appendChild(el("th", null, c)); });
+    h.appendChild(el("th", null, "Total"));
+    var thead = el("thead"); thead.appendChild(h); t.appendChild(thead);
+    var tb = el("tbody");
+    Object.keys(rowsObj).forEach(function (y) {
+      var tr = el("tr"), sum = 0;
+      tr.appendChild(el("td", null, y));
+      cols.forEach(function (c) { var v = rowsObj[y][c] || 0; sum += v; tr.appendChild(el("td", null, fmt(v))); });
+      tr.appendChild(el("td", null, fmt(sum)));
+      tb.appendChild(tr);
+    });
+    t.appendChild(tb);
+    document.getElementById(id).appendChild(t);
+  }
+
+  function renderActividad(a) {
+    document.querySelectorAll("[data-k]").forEach(function (n) { var k = n.getAttribute("data-k"); if (a[k] != null) n.textContent = fmt(a[k]); });
+    if (a.nota_2026) document.getElementById("nota2026").textContent = a.nota_2026 + ".";
+    legend("legArea", AREAS, AREA_COL);
+    bars("chArea", Object.keys(a.pac_anio_area).map(function (y) {
+      return { label: y, parts: AREAS.map(function (ar, i) { return { name: ar, value: a.pac_anio_area[y][ar] || 0, col: AREA_COL[i] }; }) };
+    }));
+    table("tbArea", a.pac_anio_area, AREAS);
+    legend("legFase", FASES, FASE_COL);
+    bars("chFase", Object.keys(a.pac_anio_fase).map(function (y) {
+      return { label: y, parts: FASES.map(function (f, i) { return { name: f, value: a.pac_anio_fase[y][f] || 0, col: FASE_COL[i] }; }) };
+    }));
+    table("tbFase", a.pac_anio_fase, FASES);
+    bars("chTot", AREAS.map(function (ar, i) { return { label: ar, parts: [{ name: "", value: a.pac_area[ar] || 0, col: AREA_COL[i] }] }; })
+      .sort(function (x, y) { return y.parts[0].value - x.parts[0].value; }));
+    var act = a.activos_area || {};
+    bars("chAct", Object.keys(act).filter(function (k) { return k !== "Sin especificar"; }).map(function (k) {
+      var i = AREAS.indexOf(k);
+      return { label: k, parts: [{ name: "", value: act[k], col: i >= 0 ? AREA_COL[i] : "--text-2" }] };
+    }).sort(function (x, y) { return y.parts[0].value - x.parts[0].value; }));
+  }
+
+  // ---- Ensayos ----
+  var TRIALS = [];
+  var ST_LABEL = { abierto: "Abierto", proxima_apertura: "Próxima apertura", pausado: "Pausado temporalmente" };
+  function norm(s) { return (s || "").toString().normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase(); }
+  function bioList(t) { var b = t.biomarcador; if (!b) return []; return Array.isArray(b) ? b : String(b).split(/[;,]/).map(function (x) { return x.trim(); }).filter(Boolean); }
+
+  function trialCard(t) {
+    var c = el("article", "trial");
+    var head = el("div", "head");
+    var title = [t.nombre, t.codigo && t.codigo !== t.nombre ? t.codigo : null].filter(Boolean).join(" · ");
+    head.appendChild(el("h3", null, title));
+    if (t.estado) { head.appendChild(el("span", "tag st-" + t.estado, ST_LABEL[t.estado] || t.estado)); }
+    c.appendChild(head);
+    var meta = el("div", "meta");
+    if (t.tipo_estudio === "observacional") meta.appendChild(el("span", "tag", "Observacional"));
+    [t.area, t.subtipo !== t.area ? t.subtipo : null, t.contexto, t.cohorte, t.fase].forEach(function (x) { if (x) meta.appendChild(el("span", "tag", x)); });
+    bioList(t).forEach(function (b) { meta.appendChild(el("span", "tag", b)); });
+    c.appendChild(meta);
+    if (t.poblacion) { var p = el("p"); p.appendChild(el("span", "k", "Población: ")); p.appendChild(document.createTextNode(t.poblacion)); c.appendChild(p); }
+    if (t.intervencion) { var q = el("p"); q.appendChild(el("span", "k", "Tratamiento: ")); q.appendChild(document.createTextNode(t.intervencion)); c.appendChild(q); }
+    if (t.enlace && /^https?:\/\//.test(t.enlace)) { var r = el("p"), a = el("a", null, "Ver registro del ensayo"); a.href = t.enlace; a.rel = "noopener"; a.target = "_blank"; r.appendChild(a); c.appendChild(r); }
+    return c;
+  }
+
+  function fillSelect(id, values) {
+    var s = document.getElementById(id);
+    values.forEach(function (v) { var o = el("option", null, v); o.value = v; s.appendChild(o); });
+  }
+  function uniq(arr) { return Array.from(new Set(arr.filter(Boolean))).sort(function (a, b) { return a.localeCompare(b, "es"); }); }
+
+  function renderTrials() {
+    var q = norm(document.getElementById("q").value);
+    var fa = document.getElementById("fArea").value, ff = document.getElementById("fFase").value, fb = document.getElementById("fBio").value;
+    var list = document.getElementById("trialList"); list.innerHTML = "";
+    var open = TRIALS.filter(function (t) { return t.estado !== "proxima_apertura"; });
+    var shown = open.filter(function (t) {
+      if (fa && t.area !== fa) return false;
+      if (ff && t.fase !== ff) return false;
+      if (fb && bioList(t).indexOf(fb) < 0) return false;
+      if (q) { var hay = norm([t.codigo, t.nombre, t.area, t.subtipo, t.contexto, t.fase, t.poblacion, t.intervencion, bioList(t).join(" ")].join(" ")); if (hay.indexOf(q) < 0) return false; }
+      return true;
+    });
+    document.getElementById("nAbiertos").textContent = TRIALS.filter(function (t) { return t.estado === "abierto"; }).length;
+    document.getElementById("count").textContent = open.length ? shown.length + " de " + open.length + " ensayos" : "";
+    if (!open.length) { list.appendChild(el("div", "empty", "El listado de ensayos se está actualizando. Mientras tanto, escríbenos y te indicamos los ensayos disponibles.")); return; }
+    if (!shown.length) { list.appendChild(el("div", "empty", "Ningún ensayo coincide con estos filtros.")); return; }
+    shown.forEach(function (t) { list.appendChild(trialCard(t)); });
+  }
+
+  function initTrials(data) {
+    TRIALS = Array.isArray(data) ? data : (data && data.ensayos) || [];
+    fillSelect("fArea", uniq(TRIALS.map(function (t) { return t.area; })));
+    fillSelect("fFase", uniq(TRIALS.map(function (t) { return t.fase; })));
+    fillSelect("fBio", uniq([].concat.apply([], TRIALS.map(bioList))));
+    ["q", "fArea", "fFase", "fBio"].forEach(function (id) { document.getElementById(id).addEventListener("input", renderTrials); });
+    renderTrials();
+    var soon = TRIALS.filter(function (t) { return t.estado === "proxima_apertura"; });
+    var sl = document.getElementById("soonList");
+    if (!soon.length) sl.appendChild(el("div", "empty", "No hay próximas aperturas anunciadas en este momento."));
+    soon.forEach(function (t) { sl.appendChild(trialCard(t)); });
+  }
+
+  fetch("data/actividad.json").then(function (r) { return r.json(); }).then(renderActividad).catch(function () {});
+  fetch("data/ensayos.json").then(function (r) { return r.json(); }).then(initTrials).catch(function () { initTrials([]); });
+})();
+</script>
 </body>
 </html>
