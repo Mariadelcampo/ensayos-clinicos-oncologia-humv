@@ -465,8 +465,8 @@ footer { margin-top:3rem; padding:2rem 16px; text-align:center; font-size:.85rem
 <script>
 (function () {
   "use strict";
-  var AREAS = ["Digestivo","Genitourinario","Pulmón","Mama","Cabeza y cuello","Melanoma y piel","Ginecológico"];
-  var AREA_COL = ["--s1","--s2","--s3","--s4","--s5","--s6","--s7"];
+  var AREAS = ["Digestivo","Genitourinario","Pulmón","Mama","Cabeza y cuello","Melanoma y piel","Ginecológico","Cerebrales"];
+  var AREA_COL = ["--s1","--s2","--s3","--s4","--s5","--s6","--s7","--s9"];
   var FASES = ["Fase I","Fase II","Fase III"];
   var FASE_COL = ["--p1","--p2","--p3"];
   var tip = document.getElementById("tip");
@@ -556,7 +556,7 @@ footer { margin-top:3rem; padding:2rem 16px; text-align:center; font-size:.85rem
 
   var MESES = ["Ene","Feb","Mar","Abr","May","Jun","Jul","Ago","Sep","Oct","Nov","Dic"];
   var MESES_L = ["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
-  var TRIAL_AREAS = AREAS.concat(["Tiroides y neuroendocrinos", "Cerebrales", "Fase I / tumores sólidos", "Otros", "Sin especificar"]);
+  var TRIAL_AREAS = AREAS.concat(["Tiroides y neuroendocrinos", "Fase I / tumores sólidos", "Otros", "Sin especificar"]);
   var ACT = null, SEL = { anio: [], area: [], fase: [] }, ENS_ALL = false, DON_Y = null;
 
   function toggle(dim, v) {
