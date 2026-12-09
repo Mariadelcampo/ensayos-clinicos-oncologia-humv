@@ -79,6 +79,15 @@ h2 { color: var(--text); font-size:1.65rem; font-weight:400; margin:0 0 .5rem; }
 .about p:not(.lead) { color: var(--text-2); max-width: 48rem; margin: 0 0 1rem; line-height: 1.7; }
 .teamphoto { margin: .5rem 0 1.75rem; max-width: 40rem; }
 .teamphoto img { display:block; width:100%; height:auto; aspect-ratio: 16 / 8; object-fit: cover; object-position: center 62%; border-radius: 10px; }
+.unitop { display:grid; grid-template-columns: minmax(0,40rem) minmax(13rem,17rem); gap: 1.5rem 3.5rem; align-items:start; margin-bottom: 1.75rem; }
+.unitop .teamphoto { margin: .5rem 0 1.75rem; }
+.jefes { display:flex; flex-direction:column; gap: 0; border-top: 1px solid #588194; margin-top:.5rem; }
+.jefe { text-align:center; padding: 1.1rem .5rem 1rem; border-bottom: 1px solid var(--line, #B7CCDB); }
+.jefes .jefe:last-child { border-bottom-color: #588194; }
+.jefe img { width: 8.5rem; height: 8.5rem; border-radius:50%; object-fit:cover; display:block; margin: 0 auto .8rem; }
+.jefe .jn { margin:0; text-transform:uppercase; letter-spacing:.08em; font-size:.88rem; color: var(--text, #3E3C41); max-width:none; }
+.jefe .jr { margin:.3rem 0 0; font-size:.95rem; color: var(--text-2); max-width:none; line-height:1.4; }
+@media (max-width: 760px) { .unitop { grid-template-columns: 1fr; } .jefes { flex-direction:row; flex-wrap:wrap; } .jefe { flex:1 1 12rem; } }
 .about .lead { font-size: 1.25rem; line-height: 1.45; }
 .lead { color: var(--lead); font-weight:400; font-size:1.08rem; line-height:1.5; margin:0 0 1.25rem; max-width: 48rem; }
 .card { background: var(--surface); border:1px solid var(--line); border-radius:12px; padding:1.25rem; }
@@ -349,12 +358,12 @@ footer { margin-top:3rem; padding:2rem 16px; text-align:center; font-size:.85rem
 <main class="wrap">
   <section class="view about" id="unidad">
     <h2>Equipo de la Unidad de Ensayos de Oncología</h2>
-    <figure class="teamphoto"><img src="img/equipo-unidad.jpg" alt="Equipo de la Unidad de Ensayos Clínicos de Oncología Médica en el Hospital Universitario Marqués de Valdecilla" loading="lazy"></figure>
+    <div class="unitop"><div class="unimain"><figure class="teamphoto"><img src="img/equipo-unidad.jpg" alt="Equipo de la Unidad de Ensayos Clínicos de Oncología Médica en el Hospital Universitario Marqués de Valdecilla" loading="lazy"></figure>
     <p class="lead">La Unidad de Ensayos Clínicos de Oncología Médica del Hospital Universitario Marqués de Valdecilla, en colaboración con el Instituto de Investigación Sanitaria Valdecilla (IDIVAL), lleva a cabo los ensayos clínicos del Servicio de Oncología Médica en Santander.</p>
     <p>Nuestro equipo reúne a oncólogos investigadores, coordinadores de ensayos, enfermería de investigación, técnicos de farmacia y de muestras, gestión de datos, gestión de proyectos y personal administrativo, y desarrolla ensayos de fase I a III y estudios observacionales en prácticamente todos los tumores sólidos.</p>
     <p>Muchos de estos estudios forman parte de proyectos multicéntricos de grupos cooperativos nacionales e internacionales, decisivos para el desarrollo y la aprobación de nuevos fármacos. Una parte cada vez mayor se dirige a alteraciones moleculares concretas, como mutaciones, translocaciones o fusiones, en una apuesta firme por la medicina de precisión. Los ensayos de inmunoterapia se extienden ya a casi todos los tipos de tumor. Además de participar en ensayos de la industria y de grupos cooperativos, la unidad diseña y lidera sus propios estudios.</p>
     <p>Esta actividad ha convertido al Servicio de Oncología Médica de Valdecilla en un referente en el norte de España, al que llegan pacientes de otras comunidades para acceder a nuestros ensayos. Queremos seguir ampliando esa oferta y reforzar la colaboración con otros centros.</p>
-    <p>Hoy la unidad tiene 168 ensayos activos, 77 de ellos con el reclutamiento abierto. En 2025 se pusieron en marcha 37 nuevos ensayos y en lo que va de 2026, 44. Desde 2023, 428 pacientes han participado en ensayos clínicos de la unidad.</p>
+    <p>Hoy la unidad tiene 161 ensayos activos, 77 de ellos con el reclutamiento abierto. En 2025 se pusieron en marcha 37 nuevos ensayos y en lo que va de 2026, 44. Desde 2023, 428 pacientes han participado en ensayos clínicos de la unidad.</p></div><aside class="jefes"><div class="jefe"><img src="img/equipo/jefe-rivera.jpg" alt="Dr. Fernando Rivera Herrero" loading="lazy"><p class="jn">Dr. Fernando Rivera Herrero</p><p class="jr">Jefe de Servicio de Oncología Médica</p></div><div class="jefe"><img src="img/equipo/jefe-duran.jpg" alt="Dr. Ignacio José Durán Martínez" loading="lazy"><p class="jn">Dr. Ignacio José Durán Martínez</p><p class="jr">Jefe de Sección</p></div></aside></div>
   </section>
 
   <!-- ENSAYOS ABIERTOS -->
