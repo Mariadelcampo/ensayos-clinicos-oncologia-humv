@@ -401,7 +401,7 @@ footer { margin-top:3rem; padding:2rem 16px; text-align:center; font-size:.85rem
       <div class="card chart"><h3>Pacientes incluidos por ensayo</h3><p class="sub" id="subEns">Los 12 ensayos con más pacientes</p>
         <div class="cbody"><div class="cmain"><div class="tops" id="topEns"></div><div class="bars" id="chEns"></div><button type="button" class="linkbtn" id="btnEns">Ver todos</button></div><aside class="fpanel" id="fpEns"></aside></div></div>
       
-      <div class="card chart"><h3>Ensayos activos por área</h3><p class="sub">Ensayos iniciados y no cerrados, y cuántos tienen ya pacientes incluidos desde 2023</p>
+      <div class="card chart"><h3>Ensayos activos por área</h3><p class="sub">Ensayos iniciados y no cerrados. Los pacientes se cuentan desde 2023</p>
         <div class="cbody"><div class="cmain"><div class="legend" id="legAct"></div><div class="bars" id="chAct"></div></div><aside class="fpanel" id="fpAct"></aside></div></div>
       <div class="card chart"><h3>Ensayos nuevos y cerrados por año</h3><p class="sub">Número de ensayos que se iniciaron (visita de inicio) y que se cerraron cada año</p>
         <div class="cbody"><div class="cmain"><div class="legend" id="legIC"></div><div class="svgbox" id="chIC"></div></div><aside class="fpanel" id="fpIC"></aside></div></div>
@@ -947,14 +947,17 @@ footer { margin-top:3rem; padding:2rem 16px; text-align:center; font-size:.85rem
     // 7. Activos por área (con / sin pacientes)
     fpanel("fpAct", "act", [["fase", "Fase", FASES]]);
     var EA = EA0.filter(function (r) { return fok(FS.act, "fase", r.fase); });
-    var actC = by(EA.filter(function (r) { return r.con_pac; }), "area"), actS = by(EA.filter(function (r) { return !r.con_pac; }), "area");
+    // Pacientes solo desde 2023 (María, 9-dic): los iniciados antes sin pacientes desde 2023 no se pueden juzgar
+    var viejo = function (r) { return !r.con_pac && r.anio_inicio && +r.anio_inicio < 2023; };
+    var actC = by(EA.filter(function (r) { return r.con_pac; }), "area"), actS = by(EA.filter(function (r) { return !r.con_pac && !viejo(r); }), "area"), actV = by(EA.filter(viejo), "area");
     var actT = by(EA, "area");
     var actRows = TRIAL_AREAS.filter(function (x) { return actT[x]; }).sort(function (x, y) { return actT[y] - actT[x]; });
-    legend("legAct", ["Con pacientes incluidos", "Aún sin pacientes"], ["--p3", "--p1"]);
+    legend("legAct", ["Con pacientes incluidos desde 2023", "Iniciados desde 2023, aún sin pacientes", "Iniciados antes de 2023 (sin datos de pacientes)"], ["--p3", "--p1", "--line"]);
     bars("chAct", actRows.map(function (x) {
       return { label: x, parts: [
-        { name: "con pacientes", value: actC[x] || 0, col: "--p3", tip: x + ": " + fmt(actC[x] || 0) + " activos con pacientes incluidos" },
-        { name: "sin pacientes", value: actS[x] || 0, col: "--p1", tip: x + ": " + fmt(actS[x] || 0) + " activos aún sin pacientes" }] };
+        { name: "con pacientes", value: actC[x] || 0, col: "--p3", tip: x + ": " + fmt(actC[x] || 0) + " activos con pacientes incluidos desde 2023" },
+        { name: "sin pacientes", value: actS[x] || 0, col: "--p1", tip: x + ": " + fmt(actS[x] || 0) + " activos iniciados desde 2023 aún sin pacientes" },
+        { name: "antes de 2023", value: actV[x] || 0, col: "--line", tip: x + ": " + fmt(actV[x] || 0) + " activos iniciados antes de 2023 (no hay datos de sus pacientes)" }] };
     }));
 
     // 8. Nuevos y cerrados por año (líneas)
