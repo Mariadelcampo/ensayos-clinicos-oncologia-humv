@@ -54,12 +54,12 @@ html { scroll-behavior: smooth; scroll-padding-top: 64px; }
 body { margin:0; font-family: "Lato", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--text); background: var(--bg); line-height: 1.55; }
 a { color: var(--accent); }
 header.hero { position:relative; overflow:hidden; background: var(--brand); color: var(--brand-ink); padding: 4rem 0 3.5rem; border-top: 8px solid var(--band); }
-header.hero::before { content:""; position:absolute; inset:0 0 0 auto; width:min(62%, 760px); background: url("img/hero-molecula.jpg") center 40% / cover no-repeat; }
-header.hero::after { content:""; position:absolute; inset:0; background: linear-gradient(90deg, var(--brand) 38%, var(--brand-fade) 62%, transparent 85%); }
+header.hero::before { content:""; position:absolute; inset:0; background: url("img/hero-molecula-ancha.jpg") center 45% / cover no-repeat; }
+header.hero::after { content:""; position:absolute; inset:0; background: linear-gradient(90deg, var(--brand-fade) 0%, var(--brand-fade) 30%, transparent 70%); }
 header.hero .wrap { position:relative; z-index:1; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) header.hero::before { opacity:.35; } }
 :root[data-theme="dark"] header.hero::before { opacity:.35; }
-@media (max-width: 760px) { header.hero::before { width:100%; opacity:.45; } header.hero::after { background: linear-gradient(90deg, var(--brand) 30%, var(--brand-fade) 100%); } }
+@media (max-width: 760px) { header.hero::after { background: var(--brand-fade); } }
 .hero .eyebrow { font-size:.8rem; letter-spacing:.12em; text-transform:uppercase; color: var(--text-2); margin:0 0 .9rem; opacity:1; }
 .wrap { max-width: 1100px; margin: 0 auto; padding: 0 16px; }
 .hero h1 { margin: 0 0 .9rem; font-size: clamp(1.8rem, 4.5vw, 2.8rem); line-height: 1.15; font-weight: 400; letter-spacing: 0; }
