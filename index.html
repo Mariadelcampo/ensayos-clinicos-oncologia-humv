@@ -949,15 +949,17 @@ footer { margin-top:3rem; padding:2rem 16px; text-align:center; font-size:.85rem
     var EA = EA0.filter(function (r) { return fok(FS.act, "fase", r.fase); });
     // Pacientes solo desde 2023 (María, 9-dic): los iniciados antes sin pacientes desde 2023 no se pueden juzgar
     var viejo = function (r) { return !r.con_pac && r.anio_inicio && +r.anio_inicio < 2023; };
-    var actC = by(EA.filter(function (r) { return r.con_pac; }), "area"), actS = by(EA.filter(function (r) { return !r.con_pac && !viejo(r); }), "area"), actV = by(EA.filter(viejo), "area");
+    var ctg = function (r) { return !r.con_pac && !r.anio_inicio; }; // activos según ClinicalTrials.gov, sin visita de inicio
+    var actC = by(EA.filter(function (r) { return r.con_pac; }), "area"), actS = by(EA.filter(function (r) { return !r.con_pac && !viejo(r) && !ctg(r); }), "area"), actG = by(EA.filter(ctg), "area"), actV = by(EA.filter(viejo), "area");
     var actT = by(EA, "area");
     var actRows = TRIAL_AREAS.filter(function (x) { return actT[x]; }).sort(function (x, y) { return actT[y] - actT[x]; });
-    legend("legAct", ["Con pacientes incluidos desde 2023", "Iniciados desde 2023, aún sin pacientes", "Iniciados antes de 2023 (sin datos de pacientes)"], ["--p3", "--p1", "--line"]);
+    legend("legAct", ["Con pacientes incluidos desde 2023", "Iniciados desde 2023, aún sin pacientes", "Iniciados antes de 2023 (sin datos de pacientes)", "Activos según ClinicalTrials.gov (sin visita de inicio)"], ["--p3", "--p1", "--line", "--s8"]);
     bars("chAct", actRows.map(function (x) {
       return { label: x, parts: [
         { name: "con pacientes", value: actC[x] || 0, col: "--p3", tip: x + ": " + fmt(actC[x] || 0) + " activos con pacientes incluidos desde 2023" },
         { name: "sin pacientes", value: actS[x] || 0, col: "--p1", tip: x + ": " + fmt(actS[x] || 0) + " activos iniciados desde 2023 aún sin pacientes" },
-        { name: "antes de 2023", value: actV[x] || 0, col: "--line", tip: x + ": " + fmt(actV[x] || 0) + " activos iniciados antes de 2023 (no hay datos de sus pacientes)" }] };
+        { name: "antes de 2023", value: actV[x] || 0, col: "--line", tip: x + ": " + fmt(actV[x] || 0) + " activos iniciados antes de 2023 (no hay datos de sus pacientes)" },
+        { name: "según CT.gov", value: actG[x] || 0, col: "--s8", tip: x + ": " + fmt(actG[x] || 0) + " activos según ClinicalTrials.gov, sin visita de inicio en el Excel" }] };
     }));
 
     // 8. Nuevos y cerrados por año (líneas)
