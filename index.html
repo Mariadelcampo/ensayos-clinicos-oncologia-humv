@@ -1164,6 +1164,23 @@ footer { margin-top:3rem; padding:2rem 16px; text-align:center; font-size:.85rem
     });
   }
 
+  // Sinónimos del buscador: "riñón" encuentra "renal", etc.
+  var SINON = [
+    ["rinon", "renal", "renales"], ["pulmon", "pulmonar", "cpnm", "cpcp", "microcitico", "nsclc", "sclc"], ["mama", "mamario"],
+    ["colon", "recto", "rectal", "colorrectal", "ccr"], ["estomago", "gastrico", "gastroesofagic", "esofag", "gastric"],
+    ["higado", "hepatic", "hepatocarcinoma", "hepatocelular", "chc", "hcc"], ["pancreas", "pancreatic"], ["vias biliares", "biliar", "colangio", "vesicula"],
+    ["vejiga", "vegija", "urotelial", "vesical"], ["prostata", "prostatic"], ["testiculo", "germinal"],
+    ["ovario", "ovarico"], ["utero", "endometrio", "cervix", "cuello uterino", "ginecolog"],
+    ["piel", "melanoma", "cutane"], ["cabeza", "orl", "laringe", "faringe", "oral", "cavidad oral", "nasofaringe"],
+    ["cerebro", "cerebral", "glioma", "glioblastoma", "encefal"], ["tiroides", "tiroide"], ["neuroendocrin", "net", "tne"],
+    ["sarcoma", "partes blandas"], ["inmunoterapia", "anti-pd-1", "pd-l1", "checkpoint"]
+  ];
+  function qTerms(q) {
+    var out = [q];
+    SINON.forEach(function (g) { if (q.length >= 3 && g.some(function (t) { return t === q || (q.length >= 4 && (t.indexOf(q) === 0 || q.indexOf(t) === 0 && t.length >= 4)); })) out = out.concat(g); });
+    return out;
+  }
+  function qMatch(q, hay) { return qTerms(q).some(function (t) { return hay.indexOf(t) >= 0; }); }
   // ---- Ensayos ----
   var TRIALS = [];
   var SHOW_ALL = false;
@@ -1212,7 +1229,7 @@ footer { margin-top:3rem; padding:2rem 16px; text-align:center; font-size:.85rem
       if (fa && t.area !== fa) return false;
       if (ff && t.fase !== ff) return false;
       if (fb && bioList(t).indexOf(fb) < 0) return false;
-      if (q) { var hay = norm([t.codigo, t.nombre, t.area, t.subtipo, t.contexto, t.fase, t.poblacion, t.intervencion, t.eu_ct, bioList(t).join(" ")].join(" ")); if (hay.indexOf(q) < 0) return false; }
+      if (q) { var hay = norm([t.codigo, t.nombre, t.area, t.subtipo, t.contexto, t.fase, t.poblacion, t.intervencion, t.eu_ct, bioList(t).join(" ")].join(" ")); if (!qMatch(q, hay)) return false; }
       return true;
     });
     var active = !!(q || fa || ff || fb || SHOW_ALL);
@@ -1263,7 +1280,7 @@ footer { margin-top:3rem; padding:2rem 16px; text-align:center; font-size:.85rem
       if (fa && t.area !== fa) return false;
       if (ff && t.fase !== ff) return false;
       if (fb && bioList(t).indexOf(fb) < 0) return false;
-      if (q) { var hay = norm([t.area, t.subtipo, t.contexto, t.fase, t.poblacion, bioList(t).join(" ")].join(" ")); if (hay.indexOf(q) < 0) return false; }
+      if (q) { var hay = norm([t.area, t.subtipo, t.contexto, t.fase, t.poblacion, bioList(t).join(" ")].join(" ")); if (!qMatch(q, hay)) return false; }
       return true;
     });
     if (q || fa || ff || fb) {
