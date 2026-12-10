@@ -1173,14 +1173,28 @@ footer { margin-top:3rem; padding:2rem 16px; text-align:center; font-size:.85rem
     ["ovario", "ovarico"], ["utero", "endometrio", "cervix", "cuello uterino", "ginecolog"],
     ["piel", "melanoma", "cutane"], ["cabeza", "orl", "laringe", "faringe", "oral", "cavidad oral", "nasofaringe"],
     ["cerebro", "cerebral", "glioma", "glioblastoma", "encefal"], ["tiroides", "tiroide"], ["neuroendocrin", "net", "tne"],
-    ["sarcoma", "partes blandas"], ["inmunoterapia", "anti-pd-1", "pd-l1", "checkpoint"]
+    ["sarcoma", "partes blandas"], ["inmunoterapia", "anti-pd-1", "pd-l1", "checkpoint", "pembrolizumab", "nivolumab", "atezolizumab", "durvalumab", "ipilimumab"],
+    ["intestino", "colon", "colorrectal"], ["boca", "lengua", "cavidad oral", "orofaringe"], ["garganta", "faringe", "laringe"], ["pleura", "mesotelioma"],
+    ["trompa", "peritone", "ovario"], ["suprarrenal", "adrenal"],
+    ["metastasic", "metastasis", "avanzad", "estadio iv", "diseminad"], ["adyuvan", "tras cirugia", "postoperatori", "resecad"],
+    ["neoadyuvan", "antes de la cirugia", "preoperatori", "perioperatori"], ["primera linea", "1a linea", "sin tratamiento previo", "no tratado previamente"],
+    ["segunda linea", "2a linea", "previamente tratado", "tratado previamente", "progresion"],
+    ["her2", "erbb2"], ["triple negativo", "tnbc"], ["hormonal", "luminal", "re+", "receptor de estrogeno", "rh+"],
+    ["msi", "dmmr", "inestabilidad de microsatelites"], ["psma", "lutecio", "177lu"], ["castracion", "crpc", "resistente a la castracion"], ["hormonosensible", "mhspc", "hspc"],
+    ["egfr"], ["alk"], ["kras"], ["braf"], ["brca", "hrd", "recombinacion homologa"], ["pd-l1", "cps", "tps"], ["cldn18", "claudina"], ["fgfr"], ["ntrk"], ["ret"], ["met", "cmet"]
   ];
+  // "fase 1/2/3" = "fase I/II/III", sin que "fase I" encuentre "fase II"
+  function faseMatch(q, hay) {
+    var m = q.match(/^fase\s*(1|2|3|4|i{1,3}|iv)$/); if (!m) return null;
+    var r = { "1": "i", "2": "ii", "3": "iii", "4": "iv" }[m[1]] || m[1];
+    return new RegExp("fase\\s*(" + r + "|" + ({ i: 1, ii: 2, iii: 3, iv: 4 })[r] + ")(?![iv0-9])").test(hay);
+  }
   function qTerms(q) {
     var out = [q];
     SINON.forEach(function (g) { if (q.length >= 3 && g.some(function (t) { return t === q || (q.length >= 4 && (t.indexOf(q) === 0 || q.indexOf(t) === 0 && t.length >= 4)); })) out = out.concat(g); });
     return out;
   }
-  function qMatch(q, hay) { return qTerms(q).some(function (t) { return hay.indexOf(t) >= 0; }); }
+  function qMatch(q, hay) { var f = faseMatch(q, hay); if (f !== null) return f; return qTerms(q).some(function (t) { return hay.indexOf(t) >= 0; }); }
   // ---- Ensayos ----
   var TRIALS = [];
   var SHOW_ALL = false;
