@@ -92,7 +92,7 @@ h2 { color: var(--text); font-size:1.65rem; font-weight:400; margin:0 0 .5rem; }
 #actividad::after { display:none; }
 #actividad .act-kpis { grid-template-columns: repeat(4, minmax(0,1fr)); gap:.8rem; margin-bottom:.9rem; }
 #actividad .act-kpis .kpi { padding:.7rem 1rem; }
-#actividad .charts.one { display:grid; grid-template-columns: 1.45fr 1fr .8fr; gap:.9rem; }
+#actividad .charts.one { display:grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap:.9rem; }
 #actividad .mapa .mapbox { flex:1; min-height:0; display:flex; align-items:center; justify-content:center; }
 #actividad .mapa img { max-width:100%; max-height:100%; object-fit:contain; mix-blend-mode:multiply; }
 @media (max-width: 1100px) { #actividad .charts.one { grid-template-columns: 1fr 1fr; } }
@@ -110,7 +110,7 @@ h2 { color: var(--text); font-size:1.65rem; font-weight:400; margin:0 0 .5rem; }
 #actividad.view { width: min(1400px, 96vw); margin-left: calc(50% - min(700px, 48vw)); }
 #actividad > h2 { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); }
 #actividad { padding-top:1rem; }
-#actividad .charts .chart { height: 330px; overflow:hidden; display:flex; flex-direction:column; }
+#actividad .charts .chart { height: 318px; overflow:hidden; display:flex; flex-direction:column; }
 #actividad .chart .sub { display:none; }
 #actividad .chart h3 { font-size:.92rem; }
 #actividad .cbody, #actividad .cmain { flex:1; min-height:0; display:flex; flex-direction:column; align-items:stretch; }
@@ -123,15 +123,16 @@ h2 { color: var(--text); font-size:1.65rem; font-weight:400; margin:0 0 .5rem; }
 @media (max-width: 900px) { #actividad .dash { grid-template-columns: 1fr; } #actividad .segbar { position:static; border-right:none; } }
 #actividad .cbody { grid-template-columns: 1fr !important; }
 #actividad .chart { padding:.8rem 1rem; }
-#actividad .red { margin-top:.9rem; padding:.9rem 1rem; }
+#actividad .red { padding:.8rem 1rem; }
+#actividad #chRed { flex:1; min-height:0; }
 #actividad .red .sub2 { font-size:.8rem; color:var(--text-2); margin:.2rem 0 .4rem; max-width:70ch; }
 #actividad .red .nota { font-size:.72rem; color:var(--text-2); margin:.3rem 0 0; }
 #actividad #chRed svg { max-height:none; width:100%; height:auto; }
-#chRed svg text { font-family:inherit; pointer-events:none; fill:var(--text); font-size:11px; paint-order:stroke; stroke:var(--surface); stroke-width:3px; }
-#chRed svg text.ar { font-size:12.5px; font-weight:700; }
+#chRed svg text { font-family:inherit; pointer-events:none; fill:var(--text); font-size:10px; paint-order:stroke; stroke:var(--surface); stroke-width:3px; }
+#chRed svg text.ar { font-size:11px; font-weight:700; }
 #legRed span.hueco::before { background:var(--surface); box-shadow: inset 0 0 0 2px var(--text-2); border-radius:50%; }
-#legRed { font-size:.95rem !important; gap:1.4rem; margin:.4rem 0 .2rem; }
-#legRed span::before { border-radius:50%; width:1.05rem; height:1.05rem; vertical-align:-3px; margin-right:.45rem; }
+#legRed { font-size:.85rem !important; gap:1.2rem; margin:.15rem 0 0; }
+#legRed span::before { border-radius:50%; width:.9rem; height:.9rem; vertical-align:-2px; margin-right:.4rem; }
 #chRed .ed { fill:none; stroke-linecap:round; transition:opacity .2s; }
 #chRed .nd { transition:opacity .2s; cursor:default; }
 #chRed.hov .ed:not(.on), #chRed.hov .nd:not(.on) { opacity:.12; }
@@ -519,9 +520,9 @@ footer { margin-top:3rem; padding:2rem 16px; text-align:center; font-size:.85rem
         <details class="tbl"><summary>Ver mínimo y máximo por año</summary><div class="tblwrap" id="tbTpp"></div></details></div><aside class="fpanel" id="fpTpp"></aside></div></div>
       <div class="card chart mapa"><h3>Procedencia de los pacientes</h3>
         <div class="mapbox"><img src="img/mapa-procedencia.png" alt="Mapa de España: el HUMV en Cantabria recibe pacientes de Asturias, Castilla y León, País Vasco, Navarra y La Rioja"></div></div>
-    </div>
-    <div class="card chart red"><h3>Red de promotores</h3>
+      <div class="card chart red"><h3>Red de promotores</h3>
       <div class="legend" id="legRed"></div><div class="svgbox" id="chRed"></div></div>
+    </div>
     </div></div>
   </section>
 
@@ -1356,8 +1357,8 @@ footer { margin-top:3rem; padding:2rem 16px; text-align:center; font-size:.85rem
     var L = RED.L.filter(function (l) {
       return fok(G, "area", l.area) && (!G.ens.length || (G.ens.indexOf("Activos") >= 0 && l.estado === "activo") || (G.ens.indexOf("Con reclutamiento abierto") >= 0 && l.abierto === 1));
     });
-    var W = Math.max(520, box.clientWidth || 900), H = Math.round(Math.min(560, Math.max(380, W * 0.5))), m = 46;
-    var X = function (x) { return m + x * (W - 2 * m); }, Yp = function (y) { return 22 + y * (H - 44); };
+    var W = Math.max(520, box.clientWidth || 900), H = box.clientHeight > 140 ? box.clientHeight - 4 : Math.round(Math.min(380, Math.max(300, W * 0.33))), m = 46;
+    var X = function (x) { return m + x * (W - 2 * m); }, Yp = function (y) { return 12 + y * (H - 30); };
     var pp = {}, pa = {}, ea = {}, tot = 0;
     RED.prom.forEach(function (p) { pp[p[0]] = { x: X(p[2]), y: Yp(p[3]), tipo: p[1], n: 0, por: {} }; });
     RED.areas.forEach(function (a) { pa[a[0]] = { x: X(a[1]), y: Yp(a[2]), n: 0 }; });
@@ -1382,7 +1383,7 @@ footer { margin-top:3rem; padding:2rem 16px; text-align:center; font-size:.85rem
     var maxP = Math.max.apply(null, Object.keys(pp).map(function (k) { return pp[k].n; }).concat([1]));
     Object.keys(pp).forEach(function (k) {
       var p = pp[k]; if (!p.n) return;
-      var r = 3 + 15 * Math.sqrt(p.n / maxP);
+      var r = 2.5 + 10 * Math.sqrt(p.n / maxP);
       var c = mk("circle", { "class": "nd", cx: p.x, cy: p.y, r: r, fill: p.tipo === "academico" ? "var(--surface)" : "var(--text-2)", stroke: p.tipo === "academico" ? "var(--text-2)" : "var(--surface)", "stroke-width": p.tipo === "academico" ? 1.8 : 1.2, "data-k": "P:" + k }, gN);
       var txt = k + " (" + (p.tipo === "academico" ? "grupo cooperativo / académico" : "industria") + "): " + p.n + (p.n === 1 ? " ensayo" : " ensayos") + " · " + Object.keys(p.por).sort(function (x, y) { return p.por[y] - p.por[x]; }).map(function (a) { return a + " " + p.por[a]; }).join(", ");
       FX["P:" + k] = function () { hl(["P:" + k].concat(Object.keys(p.por).map(function (a) { return "A:" + a; }))); };
@@ -1390,19 +1391,19 @@ footer { margin-top:3rem; padding:2rem 16px; text-align:center; font-size:.85rem
       c.addEventListener("mousemove", function (ev) { hl(null); FX["P:" + k](); showTip(ev, txt); });
       c.addEventListener("mouseleave", leave);
       c.addEventListener("click", function (ev) { pick("P:" + k, ev); });
-      if (p.n >= 4) { var t = mk("text", { x: p.x, y: p.y - r - 4, "text-anchor": "middle", "font-size": 11, fill: "var(--text)", "class": "nd", "data-k": "P:" + k }, gT); t.textContent = k; }
+      if (W > 900 && p.n >= 8) { var t = mk("text", { x: p.x, y: p.y - r - 4, "text-anchor": "middle", "font-size": 11, fill: "var(--text)", "class": "nd", "data-k": "P:" + k }, gT); t.textContent = k; }
     });
     Object.keys(pa).forEach(function (k) {
       var a = pa[k]; if (!a.n) return;
       var col = "var(" + RED_COL[RED_AREAS.indexOf(k)] + ")", r = 7 + 9 * Math.sqrt(a.n / Math.max(1, tot / 3));
-      var c = mk("circle", { "class": "nd", cx: a.x, cy: a.y, r: Math.min(22, r), fill: col, stroke: "var(--surface)", "stroke-width": 2, "data-k": "A:" + k }, gN);
+      var c = mk("circle", { "class": "nd", cx: a.x, cy: a.y, r: Math.min(14, r), fill: col, stroke: "var(--surface)", "stroke-width": 2, "data-k": "A:" + k }, gN);
       var nP = Object.keys(pp).filter(function (p) { return pp[p].por[k]; });
       FX["A:" + k] = function () { hl(["A:" + k].concat(nP.map(function (p) { return "P:" + p; }))); svg.querySelectorAll('.ed').forEach(function (e) { if (e.getAttribute("data-k2") === "A:" + k) e.classList.add("on"); else e.classList.remove("on"); }); };
       c.style.cursor = "pointer";
       c.addEventListener("mousemove", function (ev) { hl(null); FX["A:" + k](); showTip(ev, k + ": " + a.n + " ensayos de " + nP.length + " promotores"); });
       c.addEventListener("mouseleave", leave);
       c.addEventListener("click", function (ev) { pick("A:" + k, ev); });
-      var t = mk("text", { x: a.x, y: a.y + Math.min(22, r) + 14, "text-anchor": "middle", "class": "nd ar", "data-k": "A:" + k }, gT); t.textContent = k;
+      var t = mk("text", { x: a.x, y: a.y + Math.min(14, r) + 14, "text-anchor": "middle", "class": "nd ar", "data-k": "A:" + k }, gT); t.textContent = k;
     });
     box.innerHTML = ""; box.appendChild(svg);
     if (RED_FIXK && FX[RED_FIXK]) FX[RED_FIXK](); else RED_FIXK = null;
