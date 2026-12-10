@@ -125,9 +125,9 @@ h2 { color: var(--text); font-size:1.65rem; font-weight:400; margin:0 0 .5rem; }
 #actividad #chRed svg { max-height:none; width:100%; height:auto; }
 #chRed svg text { font-family:inherit; pointer-events:none; fill:var(--text); font-size:11px; paint-order:stroke; stroke:var(--surface); stroke-width:3px; }
 #chRed svg text.ar { font-size:12.5px; font-weight:700; }
-#legRed span.hueco::before { background:var(--surface); box-shadow: inset 0 0 0 1.4px var(--text-2); }
-#legRed span::before { border-radius:2px; }
-#chRed .ed { stroke:none; transition:opacity .2s; }
+#legRed span.hueco::before { background:var(--surface); box-shadow: inset 0 0 0 1.8px var(--text-2); border-radius:50%; }
+#legRed span::before { border-radius:50%; }
+#chRed .ed { fill:none; stroke-linecap:round; transition:opacity .2s; }
 #chRed .nd { transition:opacity .2s; cursor:default; }
 #chRed.hov .ed:not(.on), #chRed.hov .nd:not(.on) { opacity:.12; }
 
@@ -505,8 +505,8 @@ footer { margin-top:3rem; padding:2rem 16px; text-align:center; font-size:.85rem
         <div class="cbody"><div class="cmain"><div class="svgbox" id="chTpp"></div>
         <details class="tbl"><summary>Ver mínimo y máximo por año</summary><div class="tblwrap" id="tbTpp"></div></details></div><aside class="fpanel" id="fpTpp"></aside></div></div>
     </div>
-    <div class="card chart red"><h3>Promotores y áreas</h3><p class="sub2">A la izquierda, los 40 promotores con más ensayos; a la derecha, las áreas. El grosor de cada banda es el número de ensayos. Pasa el ratón por encima para ver el detalle.</p>
-      <div class="legend" id="legRed"></div><div class="svgbox" id="chRed"></div><p class="nota" id="notaRed"></p></div>
+    <div class="card chart red"><h3>Red de promotores</h3>
+      <div class="legend" id="legRed"></div><div class="svgbox" id="chRed"></div></div>
     </div></div>
   </section>
 
@@ -1269,58 +1269,52 @@ footer { margin-top:3rem; padding:2rem 16px; text-align:center; font-size:.85rem
   var RED_COL = AREA_COL.concat(["--s8", "--s10"]);
   function drawRed() {
     if (!RED || !document.getElementById("chRed")) return;
-    var G = FS.glob, box = document.getElementById("chRed"), TOP = 40;
+    var G = FS.glob, box = document.getElementById("chRed");
     var L = RED.L.filter(function (l) {
       return fok(G, "area", l.area) && (!G.ens.length || (G.ens.indexOf("Activos") >= 0 && l.estado === "activo") || (G.ens.indexOf("Con reclutamiento abierto") >= 0 && l.abierto === 1));
     });
-    var pn = {}, tipo = {}; RED.prom.forEach(function (p) { tipo[p[0]] = p[1]; });
-    L.forEach(function (l) { pn[l.prom] = (pn[l.prom] || 0) + l.n; });
-    var ord = Object.keys(pn).sort(function (a, b) { return pn[b] - pn[a] || a.localeCompare(b); });
-    var top = ord.slice(0, TOP), OTROS = "Otros " + (ord.length - top.length) + " promotores";
-    var key = function (p) { return top.indexOf(p) >= 0 ? p : OTROS; };
-    var left = top.slice(); if (ord.length > TOP) left.push(OTROS);
-    var fl = {}, an = {}, ln = {}, tot = 0;
-    L.forEach(function (l) { var k = key(l.prom) + "|" + l.area; fl[k] = (fl[k] || 0) + l.n; an[l.area] = (an[l.area] || 0) + l.n; ln[key(l.prom)] = (ln[key(l.prom)] || 0) + l.n; tot += l.n; });
-    var right = RED_AREAS.filter(function (a) { return an[a]; });
-    var W = Math.max(560, box.clientWidth || 1000), gapL = 3, gapR = 10;
-    var k = 1.5, ROW = 15, padT = 6;
-    var H = padT * 2 + left.reduce(function (s, p) { return s + Math.max(ROW, ln[p] * k); }, 0) + gapL * (left.length - 1);
-    var xL = Math.min(250, W * 0.26), xR = W - Math.min(230, W * 0.24), nw = 12;
+    var W = Math.max(520, box.clientWidth || 900), H = Math.round(Math.min(560, Math.max(380, W * 0.5))), m = 46;
+    var X = function (x) { return m + x * (W - 2 * m); }, Yp = function (y) { return 22 + y * (H - 44); };
+    var pp = {}, pa = {}, ea = {}, tot = 0;
+    RED.prom.forEach(function (p) { pp[p[0]] = { x: X(p[2]), y: Yp(p[3]), tipo: p[1], n: 0, por: {} }; });
+    RED.areas.forEach(function (a) { pa[a[0]] = { x: X(a[1]), y: Yp(a[2]), n: 0 }; });
+    L.forEach(function (l) { var k = l.prom + "|" + l.area; ea[k] = (ea[k] || 0) + l.n; pp[l.prom].n += l.n; pp[l.prom].por[l.area] = (pp[l.prom].por[l.area] || 0) + l.n; pa[l.area].n += l.n; tot += l.n; });
     var ns = "http://www.w3.org/2000/svg", svg = document.createElementNS(ns, "svg");
     svg.setAttribute("viewBox", "0 0 " + W + " " + H); svg.setAttribute("width", W); svg.setAttribute("height", H);
-    svg.setAttribute("role", "img"); svg.setAttribute("aria-label", "Ensayos por promotor y área: " + fmt(tot) + " ensayos");
-    var mk = function (t, at, par) { var e = document.createElementNS(ns, t); for (var q in at) e.setAttribute(q, at[q]); (par || svg).appendChild(e); return e; };
-    var gE = mk("g", {}), gN = mk("g", {});
-    var yl = {}, y = padT; left.forEach(function (p) { var sl = Math.max(ROW, ln[p] * k); yl[p] = { y: y + (sl - ln[p] * k) / 2, h: Math.max(2, ln[p] * k), off: 0 }; y += sl + gapL; });
-    var hR = right.reduce(function (s, a) { return s + an[a] * k; }, 0) + gapR * (right.length - 1), yr = {}; y = (H - hR) / 2;
-    right.forEach(function (a) { yr[a] = { y: y, h: an[a] * k, off: 0 }; y += yr[a].h + gapR; });
-    var hl = function (on, f) { box.classList.toggle("hov", !!on); svg.querySelectorAll(".ed,.nd").forEach(function (n) { n.classList.toggle("on", !!on && f(n)); }); };
-    left.forEach(function (p) { right.forEach(function (a) {
-      var n = fl[p + "|" + a]; if (!n) return;
-      var h = n * k, y0 = yl[p].y + yl[p].off, y1 = yr[a].y + yr[a].off; yl[p].off += h; yr[a].off += h;
-      var x0 = xL + nw, x1 = xR, mx = (x0 + x1) / 2;
-      var e = mk("path", { "class": "ed", d: "M" + x0 + "," + y0 + "C" + mx + "," + y0 + " " + mx + "," + y1 + " " + x1 + "," + y1 + "V" + (y1 + h) + "C" + mx + "," + (y1 + h) + " " + mx + "," + (y0 + h) + " " + x0 + "," + (y0 + h) + "Z", fill: "var(" + RED_COL[RED_AREAS.indexOf(a)] + ")", opacity: 0.55, "data-p": p, "data-a": a }, gE);
-      e.addEventListener("mousemove", function (ev) { hl(true, function (x) { return x.getAttribute("data-p") === p && (x.getAttribute("data-a") === a || !x.getAttribute("data-a")) || x.getAttribute("data-a") === a && !x.getAttribute("data-p"); }); showTip(ev, p + " · " + a + ": " + n + (n === 1 ? " ensayo" : " ensayos")); });
-      e.addEventListener("mouseleave", function () { hl(false); hideTip(); });
-    }); });
-    left.forEach(function (p) {
-      var b = yl[p], ac = tipo[p] === "academico";
-      var r = mk("rect", { "class": "nd", x: xL, y: b.y, width: nw, height: b.h, rx: 2, fill: p === OTROS ? "var(--line)" : ac ? "var(--surface)" : "var(--text-2)", stroke: ac ? "var(--text-2)" : "none", "stroke-width": 1.4, "data-p": p }, gN);
-      var t = mk("text", { "class": "nd", x: xL - 8, y: b.y + b.h / 2 + 4, "text-anchor": "end", "data-p": p }, gN); t.textContent = p + "  " + ln[p];
-      var txt = p + (p === OTROS ? "" : " (" + (ac ? "grupo cooperativo / académico" : "industria") + ")") + ": " + ln[p] + " ensayos · " + right.filter(function (a) { return fl[p + "|" + a]; }).sort(function (x, z) { return fl[p + "|" + z] - fl[p + "|" + x]; }).map(function (a) { return a + " " + fl[p + "|" + a]; }).join(", ");
-      [r, t].forEach(function (n) { n.addEventListener("mousemove", function (ev) { hl(true, function (x) { return x.getAttribute("data-p") === p || (x.getAttribute("data-a") && !x.getAttribute("data-p") && fl[p + "|" + x.getAttribute("data-a")]); }); showTip(ev, txt); }); n.addEventListener("mouseleave", function () { hl(false); hideTip(); }); });
+    svg.setAttribute("role", "img"); svg.setAttribute("aria-label", "Red de promotores y áreas: " + fmt(tot) + " ensayos");
+    var mk = function (t, at, par) { var e = document.createElementNS(ns, t); for (var k in at) e.setAttribute(k, at[k]); (par || svg).appendChild(e); return e; };
+    var gE = mk("g", {}), gN = mk("g", {}), gT = mk("g", {});
+    var hl = function (keys) { if (!keys) { box.classList.remove("hov"); svg.querySelectorAll(".on").forEach(function (n) { n.classList.remove("on"); }); return; } box.classList.add("hov"); keys.forEach(function (k) { svg.querySelectorAll('[data-k="' + k.replace(/"/g, "") + '"]').forEach(function (n) { n.classList.add("on"); }); }); };
+    Object.keys(ea).forEach(function (k) {
+      var pr = k.split("|")[0], ar = k.split("|")[1], a = pp[pr], b = pa[ar], n = ea[k];
+      var mx = (a.x + b.x) / 2 + (b.y - a.y) * 0.12, my = (a.y + b.y) / 2 - (b.x - a.x) * 0.12;
+      var e = mk("path", { "class": "ed", d: "M" + a.x + "," + a.y + "Q" + mx + "," + my + " " + b.x + "," + b.y, stroke: "var(" + RED_COL[RED_AREAS.indexOf(ar)] + ")", "stroke-width": Math.min(9, 0.8 + Math.sqrt(n) * 1.3), opacity: 0.55, "data-k": "P:" + pr }, gE);
+      e.setAttribute("data-k2", "A:" + ar);
+      e.addEventListener("mousemove", function (ev) { hl(["P:" + pr, "A:" + ar]); showTip(ev, pr + " · " + ar + ": " + n + (n === 1 ? " ensayo" : " ensayos")); });
+      e.addEventListener("mouseleave", function () { hl(null); hideTip(); });
     });
-    right.forEach(function (a) {
-      var b = yr[a], col = "var(" + RED_COL[RED_AREAS.indexOf(a)] + ")";
-      var r = mk("rect", { "class": "nd", x: xR, y: b.y, width: nw, height: Math.max(2, b.h), rx: 2, fill: col, "data-a": a }, gN);
-      var t = mk("text", { "class": "nd ar", x: xR + nw + 8, y: b.y + b.h / 2 + 4, "data-a": a }, gN); t.textContent = a + "  " + an[a];
-      var nP = left.filter(function (p) { return fl[p + "|" + a]; }).length;
-      [r, t].forEach(function (n) { n.addEventListener("mousemove", function (ev) { hl(true, function (x) { return x.getAttribute("data-a") === a || (x.getAttribute("data-p") && !x.getAttribute("data-a") && fl[x.getAttribute("data-p") + "|" + a]); }); showTip(ev, a + ": " + an[a] + " ensayos"); }); n.addEventListener("mouseleave", function () { hl(false); hideTip(); }); });
+    var maxP = Math.max.apply(null, Object.keys(pp).map(function (k) { return pp[k].n; }).concat([1]));
+    Object.keys(pp).forEach(function (k) {
+      var p = pp[k]; if (!p.n) return;
+      var r = 3 + 15 * Math.sqrt(p.n / maxP);
+      var c = mk("circle", { "class": "nd", cx: p.x, cy: p.y, r: r, fill: p.tipo === "academico" ? "var(--surface)" : "var(--text-2)", stroke: p.tipo === "academico" ? "var(--text-2)" : "var(--surface)", "stroke-width": p.tipo === "academico" ? 1.8 : 1.2, "data-k": "P:" + k }, gN);
+      var txt = k + " (" + (p.tipo === "academico" ? "grupo cooperativo / académico" : "industria") + "): " + p.n + (p.n === 1 ? " ensayo" : " ensayos") + " · " + Object.keys(p.por).sort(function (x, y) { return p.por[y] - p.por[x]; }).map(function (a) { return a + " " + p.por[a]; }).join(", ");
+      c.addEventListener("mousemove", function (ev) { hl(["P:" + k].concat(Object.keys(p.por).map(function (a) { return "A:" + a; }))); showTip(ev, txt); });
+      c.addEventListener("mouseleave", function () { hl(null); hideTip(); });
+      if (p.n >= 4) { var t = mk("text", { x: p.x, y: p.y - r - 4, "text-anchor": "middle", "font-size": 11, fill: "var(--text)", "class": "nd", "data-k": "P:" + k }, gT); t.textContent = k; }
+    });
+    Object.keys(pa).forEach(function (k) {
+      var a = pa[k]; if (!a.n) return;
+      var col = "var(" + RED_COL[RED_AREAS.indexOf(k)] + ")", r = 7 + 9 * Math.sqrt(a.n / Math.max(1, tot / 3));
+      var c = mk("circle", { "class": "nd", cx: a.x, cy: a.y, r: Math.min(22, r), fill: col, stroke: "var(--surface)", "stroke-width": 2, "data-k": "A:" + k }, gN);
+      var nP = Object.keys(pp).filter(function (p) { return pp[p].por[k]; });
+      c.addEventListener("mousemove", function (ev) { hl(["A:" + k].concat(nP.map(function (p) { return "P:" + p; }))); svg.querySelectorAll('.ed').forEach(function (e) { if (e.getAttribute("data-k2") === "A:" + k) e.classList.add("on"); else e.classList.remove("on"); }); showTip(ev, k + ": " + a.n + " ensayos de " + nP.length + " promotores"); });
+      c.addEventListener("mouseleave", function () { hl(null); hideTip(); });
+      var t = mk("text", { x: a.x, y: a.y + Math.min(22, r) + 14, "text-anchor": "middle", "class": "nd ar", "data-k": "A:" + k }, gT); t.textContent = k;
     });
     box.innerHTML = ""; box.appendChild(svg);
     legend("legRed", ["Industria farmacéutica", "Grupo cooperativo o académico"], ["--text-2", "--line"]);
     document.getElementById("legRed").lastChild.classList.add("hueco");
-    document.getElementById("notaRed").textContent = fmt(tot) + " ensayos de " + ord.length + " promotores. " + RED.nota;
   }
   function initRed(d) {
     RED = d; RED.L = d.links.map(function (r) { var o = {}; d.link_cols.forEach(function (c, i) { o[c] = r[i]; }); return o; });
