@@ -1167,6 +1167,7 @@ footer { margin-top:3rem; padding:2rem 16px; text-align:center; font-size:.85rem
     var sum = el("div", "top");
     var head = el("div", "head");
     var title = [t.nombre, t.codigo && t.codigo !== t.nombre ? t.codigo : null].filter(Boolean).join(" · ");
+    if (!title) title = (t.tipo_estudio === "observacional" ? "Estudio observacional" : "Ensayo clínico") + (t.fase ? " de " + t.fase.replace(/^Fase/, "fase") : "");
     head.appendChild(el("h3", null, title));
     if (t.estado) { head.appendChild(el("span", "tag st-" + t.estado, ST_LABEL[t.estado] || t.estado)); }
     sum.appendChild(head);
