@@ -93,15 +93,16 @@ h2 { color: var(--text); font-size:1.65rem; font-weight:400; margin:0 0 .5rem; }
 #actividad .act-kpis { grid-template-columns: repeat(4, minmax(0,1fr)); gap:.8rem; margin-bottom:.9rem; }
 #actividad .act-kpis .kpi { padding:.7rem 1rem; }
 #actividad .charts.one { display:grid; grid-template-columns: repeat(8, minmax(0,1fr)); gap:.9rem; }
-#actividad .charts .chart:nth-child(1) { grid-column: span 5; } #actividad .charts .chart:nth-child(6) { grid-column: span 3; }
+#actividad .charts .chart:nth-child(1) { grid-column: span 5; } #actividad .charts .chart:nth-child(2) { grid-column: 1 / -1; order: 99; } #actividad .charts .chart:nth-child(2) .fpanel { display:none; } #actividad .charts .chart:nth-child(6) { grid-column: span 3; }
 #actividad .charts .chart.mapa { grid-column: span 3; } #actividad .charts .chart.red { grid-column: span 5; }
 #actividad .mapa .mapbox { flex:1; min-height:0; display:flex; align-items:center; justify-content:center; }
 #actividad .mapa img { max-width:100%; max-height:100%; object-fit:contain; mix-blend-mode:multiply; }
 @media (max-width: 1100px) { #actividad .charts.one { grid-template-columns: 1fr; } #actividad .charts .chart { grid-column: auto !important; } }
-#actividad .charts .chart:nth-child(2), #actividad .charts .chart:nth-child(3), #actividad .charts .chart:nth-child(4), #actividad .charts .chart:nth-child(5), #actividad .charts .chart:nth-child(7) { display:none; }
+#actividad .charts .chart:nth-child(3), #actividad .charts .chart:nth-child(4), #actividad .charts .chart:nth-child(5), #actividad .charts .chart:nth-child(7) { display:none; }
 #actividad .cbody .fpanel { display:none !important; }
 #actividad h2 { margin-bottom:.8rem; }
-#actividad .dash { display:grid; grid-template-columns: 12.5rem minmax(0,1fr); gap:1.2rem; align-items:start; }
+#actividad .dash { display:grid; grid-template-columns: 11.5rem minmax(0,1fr) 10.5rem; gap:1.2rem; align-items:start; }
+#actividad .segbar.segder { border-right:none; border-left:1px solid var(--line); padding:0 0 0 1rem; }
 #actividad .segbar { display:grid; gap:.9rem; border:none; border-right:1px solid var(--line); padding:0 1rem 0 0; margin:0; position:sticky; top:1rem; }
 #actividad .segbar .opts { display:grid; gap:3px; }
 #actividad .segbar .opts button { padding:.22rem .5rem; font-size:.78rem; }
@@ -122,7 +123,7 @@ h2 { color: var(--text); font-size:1.65rem; font-weight:400; margin:0 0 .5rem; }
 #actividad .bars { flex:1; min-height:0; overflow:auto; font-size:.78rem; }
 #actividad .legend { display:flex; flex-wrap:wrap; gap:.1rem .7rem; }
 #actividad .chart .legend { font-size:.75rem; margin-bottom:.2rem; }
-@media (max-width: 900px) { #actividad .dash { grid-template-columns: 1fr; } #actividad .segbar { position:static; border-right:none; } }
+@media (max-width: 900px) { #actividad .dash { grid-template-columns: 1fr; } #actividad .segbar { position:static; border-right:none; } #actividad .segbar.segder { border-left:none; padding:0; order:-1; } }
 #actividad .cbody { grid-template-columns: 1fr !important; }
 #actividad .chart { padding:.8rem 1rem; }
 #actividad .red { padding:.8rem 1rem; }
@@ -534,7 +535,7 @@ footer { margin-top:3rem; padding:2rem 16px; text-align:center; font-size:.85rem
       <div class="card chart red"><h3>Red de promotores</h3>
       <div class="legend" id="legRed"></div><div class="svgbox" id="chRed"></div></div>
     </div>
-    </div></div>
+    </div><aside class="fpanel segbar segder" id="segAct2"></aside></div>
   </section>
 
   <!-- EQUIPO -->
@@ -995,7 +996,9 @@ footer { margin-top:3rem; padding:2rem 16px; text-align:center; font-size:.85rem
     var okE = function (r) { return !G.ens.length || (G.ens.indexOf("Activos") >= 0 && r.estado === "activo") || (G.ens.indexOf("Con reclutamiento abierto") >= 0 && r.abierto === 1); };
     var a = Object.create(ACT); a.P = ACT.P.filter(okE); a.E = ACT.E.filter(okE);
     var Y = a.years[a.years.length - 1];
-    fpanel("segAct", "glob", [["ens", "Ensayos", ["Activos", "Con reclutamiento abierto"]], ["anio", "Año", a.years], ["area", "Área", AREAS, AREA_COL], ["fase", "Fase", FASES]]);
+    fpanel("segAct", "glob", [["ens", "Ensayos", ["Activos", "Con reclutamiento abierto"]], ["anio", "Año", a.years]]);
+    G.fase = []; FS.fase.area = G.area.slice();
+    fpanel("segAct2", "glob", [["area", "Área", AREAS, AREA_COL]]);
     FS.area.anio = G.anio.slice(); FS.area.area = G.area.slice(); FS.area.fase = G.fase.slice();
     FS.mes.anio = G.anio.slice(); FS.mes.area = G.area.slice(); FS.mes.fase = G.fase.slice();
     FS.act.fase = G.fase.slice(); FS.ic.area = G.area.slice(); FS.ic.fase = G.fase.slice();
@@ -1054,7 +1057,7 @@ footer { margin-top:3rem; padding:2rem 16px; text-align:center; font-size:.85rem
     document.getElementById("subFase").textContent = "Porcentaje de pacientes de cada año" + (F3.area.length ? " · " + selTxt(F3.area) : "");
     legend("legFase", FASES, FASE_COL);
     var dbox = document.getElementById("chFase"); dbox.innerHTML = "";
-    a.years.forEach(function (y) {
+    a.years.filter(function (y) { return fok(G, "anio", y); }).forEach(function (y) {
       var cell = el("div", "dcell"); cell.appendChild(el("div", "dy", y + (y === Y ? " (hasta hoy)" : "")));
       var w = el("div", "donutwrap"); cell.appendChild(w); dbox.appendChild(cell);
       var byF = by(a.P.filter(function (r) { return r.anio === y && fok(F3, "area", r.area); }), "fase");
