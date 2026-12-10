@@ -1266,7 +1266,7 @@ footer { margin-top:3rem; padding:2rem 16px; text-align:center; font-size:.85rem
 
 
   // ---- Red de promotores (posiciones precalculadas en data/promotores.json) ----
-  var RED = null;
+  var RED = null, RED_FIXK = null;
   var RED_AREAS = AREAS.concat(["Tiroides y neuroendocrinos", "Fase I / tumores sólidos"]);
   var RED_COL = AREA_COL.concat(["--s8", "--s10"]);
   function drawRed() {
@@ -1286,6 +1286,9 @@ footer { margin-top:3rem; padding:2rem 16px; text-align:center; font-size:.85rem
     svg.setAttribute("role", "img"); svg.setAttribute("aria-label", "Red de promotores y áreas: " + fmt(tot) + " ensayos");
     var mk = function (t, at, par) { var e = document.createElementNS(ns, t); for (var k in at) e.setAttribute(k, at[k]); (par || svg).appendChild(e); return e; };
     var gE = mk("g", {}), gN = mk("g", {}), gT = mk("g", {});
+    var FX = {}, leave = function () { hl(null); hideTip(); if (RED_FIXK && FX[RED_FIXK]) FX[RED_FIXK](); };
+    var pick = function (key, ev) { ev.stopPropagation(); RED_FIXK = RED_FIXK === key ? null : key; hl(null); if (RED_FIXK) FX[RED_FIXK](); };
+    svg.addEventListener("click", function () { RED_FIXK = null; hl(null); });
     var hl = function (keys) { if (!keys) { box.classList.remove("hov"); svg.querySelectorAll(".on").forEach(function (n) { n.classList.remove("on"); }); return; } box.classList.add("hov"); keys.forEach(function (k) { svg.querySelectorAll('[data-k="' + k.replace(/"/g, "") + '"]').forEach(function (n) { n.classList.add("on"); }); }); };
     Object.keys(ea).forEach(function (k) {
       var pr = k.split("|")[0], ar = k.split("|")[1], a = pp[pr], b = pa[ar], n = ea[k];
@@ -1293,7 +1296,7 @@ footer { margin-top:3rem; padding:2rem 16px; text-align:center; font-size:.85rem
       var e = mk("path", { "class": "ed", d: "M" + a.x + "," + a.y + "Q" + mx + "," + my + " " + b.x + "," + b.y, stroke: "var(" + RED_COL[RED_AREAS.indexOf(ar)] + ")", "stroke-width": Math.min(9, 0.8 + Math.sqrt(n) * 1.3), opacity: 0.55, "data-k": "P:" + pr }, gE);
       e.setAttribute("data-k2", "A:" + ar);
       e.addEventListener("mousemove", function (ev) { hl(["P:" + pr, "A:" + ar]); showTip(ev, pr + " · " + ar + ": " + n + (n === 1 ? " ensayo" : " ensayos")); });
-      e.addEventListener("mouseleave", function () { hl(null); hideTip(); });
+      e.addEventListener("mouseleave", leave);
     });
     var maxP = Math.max.apply(null, Object.keys(pp).map(function (k) { return pp[k].n; }).concat([1]));
     Object.keys(pp).forEach(function (k) {
@@ -1301,8 +1304,11 @@ footer { margin-top:3rem; padding:2rem 16px; text-align:center; font-size:.85rem
       var r = 3 + 15 * Math.sqrt(p.n / maxP);
       var c = mk("circle", { "class": "nd", cx: p.x, cy: p.y, r: r, fill: p.tipo === "academico" ? "var(--surface)" : "var(--text-2)", stroke: p.tipo === "academico" ? "var(--text-2)" : "var(--surface)", "stroke-width": p.tipo === "academico" ? 1.8 : 1.2, "data-k": "P:" + k }, gN);
       var txt = k + " (" + (p.tipo === "academico" ? "grupo cooperativo / académico" : "industria") + "): " + p.n + (p.n === 1 ? " ensayo" : " ensayos") + " · " + Object.keys(p.por).sort(function (x, y) { return p.por[y] - p.por[x]; }).map(function (a) { return a + " " + p.por[a]; }).join(", ");
-      c.addEventListener("mousemove", function (ev) { hl(["P:" + k].concat(Object.keys(p.por).map(function (a) { return "A:" + a; }))); showTip(ev, txt); });
-      c.addEventListener("mouseleave", function () { hl(null); hideTip(); });
+      FX["P:" + k] = function () { hl(["P:" + k].concat(Object.keys(p.por).map(function (a) { return "A:" + a; }))); };
+      c.style.cursor = "pointer";
+      c.addEventListener("mousemove", function (ev) { hl(null); FX["P:" + k](); showTip(ev, txt); });
+      c.addEventListener("mouseleave", leave);
+      c.addEventListener("click", function (ev) { pick("P:" + k, ev); });
       if (p.n >= 4) { var t = mk("text", { x: p.x, y: p.y - r - 4, "text-anchor": "middle", "font-size": 11, fill: "var(--text)", "class": "nd", "data-k": "P:" + k }, gT); t.textContent = k; }
     });
     Object.keys(pa).forEach(function (k) {
@@ -1310,11 +1316,15 @@ footer { margin-top:3rem; padding:2rem 16px; text-align:center; font-size:.85rem
       var col = "var(" + RED_COL[RED_AREAS.indexOf(k)] + ")", r = 7 + 9 * Math.sqrt(a.n / Math.max(1, tot / 3));
       var c = mk("circle", { "class": "nd", cx: a.x, cy: a.y, r: Math.min(22, r), fill: col, stroke: "var(--surface)", "stroke-width": 2, "data-k": "A:" + k }, gN);
       var nP = Object.keys(pp).filter(function (p) { return pp[p].por[k]; });
-      c.addEventListener("mousemove", function (ev) { hl(["A:" + k].concat(nP.map(function (p) { return "P:" + p; }))); svg.querySelectorAll('.ed').forEach(function (e) { if (e.getAttribute("data-k2") === "A:" + k) e.classList.add("on"); else e.classList.remove("on"); }); showTip(ev, k + ": " + a.n + " ensayos de " + nP.length + " promotores"); });
-      c.addEventListener("mouseleave", function () { hl(null); hideTip(); });
+      FX["A:" + k] = function () { hl(["A:" + k].concat(nP.map(function (p) { return "P:" + p; }))); svg.querySelectorAll('.ed').forEach(function (e) { if (e.getAttribute("data-k2") === "A:" + k) e.classList.add("on"); else e.classList.remove("on"); }); };
+      c.style.cursor = "pointer";
+      c.addEventListener("mousemove", function (ev) { hl(null); FX["A:" + k](); showTip(ev, k + ": " + a.n + " ensayos de " + nP.length + " promotores"); });
+      c.addEventListener("mouseleave", leave);
+      c.addEventListener("click", function (ev) { pick("A:" + k, ev); });
       var t = mk("text", { x: a.x, y: a.y + Math.min(22, r) + 14, "text-anchor": "middle", "class": "nd ar", "data-k": "A:" + k }, gT); t.textContent = k;
     });
     box.innerHTML = ""; box.appendChild(svg);
+    if (RED_FIXK && FX[RED_FIXK]) FX[RED_FIXK](); else RED_FIXK = null;
     legend("legRed", ["Industria farmacéutica", "Grupo cooperativo o académico"], ["--text-2", "--line"]);
     document.getElementById("legRed").lastChild.classList.add("hueco");
   }
