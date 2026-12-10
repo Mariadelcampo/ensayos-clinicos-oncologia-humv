@@ -996,8 +996,8 @@ footer { margin-top:3rem; padding:2rem 16px; text-align:center; font-size:.85rem
     var okE = function (r) { return !G.ens.length || (G.ens.indexOf("Activos") >= 0 && r.estado === "activo") || (G.ens.indexOf("Con reclutamiento abierto") >= 0 && r.abierto === 1); };
     var a = Object.create(ACT); a.P = ACT.P.filter(okE); a.E = ACT.E.filter(okE);
     var Y = a.years[a.years.length - 1];
-    fpanel("segAct", "glob", [["ens", "Ensayos", ["Activos", "Con reclutamiento abierto"]], ["anio", "Año", a.years]]);
-    G.fase = []; FS.fase.area = G.area.slice();
+    fpanel("segAct", "glob", [["anio", "Año", a.years]]);
+    G.fase = []; G.ens = []; FS.fase.area = G.area.slice();
     fpanel("segAct2", "glob", [["area", "Área", AREAS, AREA_COL]]);
     FS.area.anio = G.anio.slice(); FS.area.area = G.area.slice(); FS.area.fase = G.fase.slice();
     FS.mes.anio = G.anio.slice(); FS.mes.area = G.area.slice(); FS.mes.fase = G.fase.slice();
