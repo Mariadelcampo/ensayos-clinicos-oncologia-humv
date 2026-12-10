@@ -88,8 +88,53 @@ h2 { color: var(--text); font-size:1.65rem; font-weight:400; margin:0 0 .5rem; }
 .jefe .jn { margin:0; text-transform:uppercase; letter-spacing:.08em; font-size:.88rem; color: var(--text, #3E3C41); max-width:none; }
 .jefe .jr { margin:.3rem 0 0; font-size:.95rem; color: var(--text-2); max-width:none; line-height:1.4; }
 @media (max-width: 760px) { .unitop { grid-template-columns: 1fr; } .jefes { flex-direction:row; flex-wrap:wrap; } .jefe { flex:1 1 12rem; } }
-#actividad > :not(h2):not(.act-vacia) { display:none !important; }
+#actividad .act-vacia, #actividad .kini { display:none !important; }
 #actividad::after { display:none; }
+#actividad .act-kpis { grid-template-columns: repeat(4, minmax(0,1fr)); gap:.8rem; margin-bottom:.9rem; }
+#actividad .act-kpis .kpi { padding:.7rem 1rem; }
+#actividad .charts.one { display:grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap:.9rem; }
+#actividad .charts .chart:nth-child(2), #actividad .charts .chart:nth-child(4), #actividad .charts .chart:nth-child(7) { display:none; }
+#actividad .cbody .fpanel { display:none !important; }
+#actividad h2 { margin-bottom:.8rem; }
+#actividad .dash { display:grid; grid-template-columns: 12.5rem minmax(0,1fr); gap:1.2rem; align-items:start; }
+#actividad .segbar { display:grid; gap:.9rem; border:none; border-right:1px solid var(--line); padding:0 1rem 0 0; margin:0; position:sticky; top:1rem; }
+#actividad .segbar .opts { display:grid; gap:3px; }
+#actividad .segbar .opts button { padding:.22rem .5rem; font-size:.78rem; }
+#actividad h2 { margin-top:0; }
+#actividad .act-kpis .kpi .n { font-size:1.9rem; line-height:1.1; }
+#actividad .act-kpis .kpi .l { font-size:.78rem; line-height:1.25; }
+#actividad .act-kpis .kpi { padding:.5rem .9rem; }
+#actividad.view { width: min(1400px, 96vw); margin-left: calc(50% - min(700px, 48vw)); }
+#actividad > h2 { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); }
+#actividad { padding-top:1rem; }
+#actividad .charts .chart { height: 300px; overflow:hidden; display:flex; flex-direction:column; }
+#actividad .chart .sub { display:none; }
+#actividad .chart h3 { font-size:.92rem; }
+#actividad .cbody, #actividad .cmain { flex:1; min-height:0; display:flex; flex-direction:column; }
+#actividad .svgbox { flex:1; min-height:0; display:flex; justify-content:center; }
+#actividad .svgbox { overflow:hidden; } #actividad .svgbox svg { display:block; }
+#actividad .bars { flex:1; min-height:0; overflow:auto; font-size:.78rem; }
+#actividad .legend { display:flex; flex-wrap:wrap; gap:.1rem .7rem; }
+#actividad .chart .legend { font-size:.75rem; margin-bottom:.2rem; }
+@media (max-width: 900px) { #actividad .dash { grid-template-columns: 1fr; } #actividad .segbar { position:static; border-right:none; } }
+#actividad .cbody { grid-template-columns: 1fr !important; }
+#actividad .chart { padding:.8rem 1rem; }
+#actividad .red { margin-top:.9rem; padding:.9rem 1rem; }
+#actividad .red .sub2 { font-size:.8rem; color:var(--text-2); margin:.2rem 0 .4rem; max-width:70ch; }
+#actividad .red .nota { font-size:.72rem; color:var(--text-2); margin:.3rem 0 0; }
+#actividad #chRed svg { max-height:none; width:100%; height:auto; }
+#chRed svg text { font-family:inherit; pointer-events:none; fill:var(--text); font-size:11px; paint-order:stroke; stroke:var(--surface); stroke-width:3px; }
+#chRed svg text.ar { font-size:12.5px; font-weight:700; }
+#legRed span.hueco::before { background:var(--surface); box-shadow: inset 0 0 0 1.8px var(--text-2); border-radius:50%; }
+#legRed span::before { border-radius:50%; }
+#chRed .ed { fill:none; stroke-linecap:round; transition:opacity .2s; }
+#chRed .nd { transition:opacity .2s; cursor:default; }
+#chRed.hov .ed:not(.on), #chRed.hov .nd:not(.on) { opacity:.12; }
+
+#actividad .chart h3 { margin:0; }
+#actividad .chart .sub { margin:.1rem 0 .4rem; font-size:.8rem; }
+#actividad .svgbox svg, #actividad .bars { max-height: 210px; }
+@media (max-width: 900px) { #actividad .act-kpis, #actividad .charts.one { grid-template-columns: 1fr 1fr; } }
 .about .lead { font-size: 1.25rem; line-height: 1.45; }
 .lead { color: var(--lead); font-weight:400; font-size:1.08rem; line-height:1.5; margin:0 0 1.25rem; max-width: 48rem; }
 .card { background: var(--surface); border:1px solid var(--line); border-radius:12px; padding:1.25rem; }
@@ -434,9 +479,13 @@ footer { margin-top:3rem; padding:2rem 16px; text-align:center; font-size:.85rem
   <section class="view" id="actividad">
     <h2>Actividad de la Unidad de Ensayos de Oncología Médica del HUMV</h2>
     <p class="lead act-vacia">Próximamente.</p>
+    <div class="dash"><aside class="fpanel segbar" id="segAct"></aside><div class="dmain">
     <div class="grid kpis act-kpis">
+      <div class="card kpi"><div class="n roll" id="kAct">–</div><div class="l">ensayos activos</div></div>
+      <div class="card kpi"><div class="n roll" id="kAb">–</div><div class="l">ensayos con reclutamiento abierto</div></div>
+      <div class="card kpi"><div class="n roll" id="kNew">–</div><div class="l" id="kNewL">ensayos nuevos</div></div>
       <div class="card kpi"><div class="n roll" id="kPac">–</div><div class="l" id="kPacL">pacientes incluidos</div></div>
-      <div class="card kpi"><div class="n roll" id="kIni">–</div><div class="l" id="kIniL">días de mediana hasta el primer paciente</div></div>
+      <div class="card kpi kini"><div class="n roll" id="kIni">–</div><div class="l" id="kIniL">días de mediana hasta el primer paciente</div></div>
     </div>
     <div class="grid charts one">
       <div class="card chart"><h3>Pacientes incluidos por área</h3><p class="sub" id="subArea">Número de pacientes de cada año</p>
@@ -456,6 +505,9 @@ footer { margin-top:3rem; padding:2rem 16px; text-align:center; font-size:.85rem
         <div class="cbody"><div class="cmain"><div class="svgbox" id="chTpp"></div>
         <details class="tbl"><summary>Ver mínimo y máximo por año</summary><div class="tblwrap" id="tbTpp"></div></details></div><aside class="fpanel" id="fpTpp"></aside></div></div>
     </div>
+    <div class="card chart red"><h3>Red de promotores</h3><p class="sub2">Cada círculo gris es un promotor (más grande, más ensayos) y cada círculo de color, un área. Las líneas unen a cada promotor con las áreas en las que tiene ensayos; cuanto más gruesa, más ensayos. Pasa el ratón por encima para ver el detalle.</p>
+      <div class="legend" id="legRed"></div><div class="svgbox" id="chRed"></div><p class="nota" id="notaRed"></p></div>
+    </div></div>
   </section>
 
   <!-- EQUIPO -->
@@ -624,6 +676,7 @@ footer { margin-top:3rem; padding:2rem 16px; text-align:center; font-size:.85rem
   var SVGNS = "http://www.w3.org/2000/svg";
   function sv(tag, attrs, parent) { var n = document.createElementNS(SVGNS, tag); for (var k in attrs) n.setAttribute(k, attrs[k]); if (parent) parent.appendChild(n); return n; }
   function stext(parent, x, y, txt, cls, anchor) { var t = sv("text", { x: x, y: y, "text-anchor": anchor || "start" }, parent); if (cls) t.setAttribute("class", cls); t.textContent = txt; return t; }
+  function boxH(id, d) { var b = document.getElementById(id), h = b.clientHeight; return h > 140 ? h - 4 : d; }
   function boxW(id) { var b = document.getElementById(id); return Math.max(260, b.clientWidth || 520); }
   function niceMax(v, n) { if (v <= 0) return n || 4; var step = Math.pow(10, Math.floor(Math.log10(v / (n || 4)))); var m = [1, 2, 2.5, 5, 10].map(function (k) { return k * step; }).filter(function (s) { return s * (n || 4) >= v; })[0]; return m * (n || 4); }
   function median(arr) { if (!arr.length) return null; var s = arr.slice().sort(function (a, b) { return a - b; }), m = Math.floor(s.length / 2); return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; }
@@ -670,7 +723,7 @@ footer { margin-top:3rem; padding:2rem 16px; text-align:center; font-size:.85rem
   // Columnas agrupadas (como el dashboard): groups:[{label,key,dim,onclick}], series:[{name,key,col,line,dim}]
   function groupedCols(id, groups, series, val, tipf) {
     var box = document.getElementById(id); box.innerHTML = "";
-    var W = boxW(id), H = 290, L = 34, R = 8, T = 18, B = 44, iw = W - L - R, ih = H - T - B;
+    var W = boxW(id), H = boxH(id, 290), L = 34, R = 8, T = 18, B = 44, iw = W - L - R, ih = H - T - B;
     var svg = sv("svg", { width: W, height: H, viewBox: "0 0 " + W + " " + H, role: "img" }, box);
     var mx = 1; groups.forEach(function (g) { series.forEach(function (s) { mx = Math.max(mx, val(g, s)); }); });
     var max = niceMax(mx), y = function (v) { return T + ih - ih * v / max; };
@@ -736,7 +789,7 @@ footer { margin-top:3rem; padding:2rem 16px; text-align:center; font-size:.85rem
   // Línea: xs:[label], series:[{name,col,vals}]
   function lineChart(id, xs, series) {
     var box = document.getElementById(id); box.innerHTML = "";
-    var W = boxW(id), H = 230, L = 34, R = 86, T = 14, B = 26, iw = W - L - R, ih = H - T - B;
+    var W = boxW(id), H = boxH(id, 230), L = 34, R = 86, T = 14, B = 26, iw = W - L - R, ih = H - T - B;
     var svg = sv("svg", { width: W, height: H, viewBox: "0 0 " + W + " " + H, role: "img" }, box);
     var max = niceMax(Math.max.apply(null, [1].concat.apply([1], series.map(function (s) { return s.vals; }))));
     var x = function (i) { return L + (xs.length > 1 ? iw * i / (xs.length - 1) : iw / 2); }, y = function (v) { return T + ih - ih * v / max; };
@@ -853,7 +906,7 @@ footer { margin-top:3rem; padding:2rem 16px; text-align:center; font-size:.85rem
   // ---- filtros por gráfico (segmentadores a la derecha) ----
   var FS = {
     area: { anio: [], fase: [], area: [] }, mes: { anio: [], area: [] }, fase: { area: [] },
-    ens: { anio: [], area: [] }, act: { fase: [] }, ic: { area: [] }, tpp: { area: [], fase: [] }
+    ens: { anio: [], area: [] }, act: { fase: [] }, ic: { area: [], fase: [] }, glob: { ens: [], anio: [], area: [], fase: [] }, tpp: { area: [], fase: [] }
   };
   function fok(st, dim, v) { var s = st[dim]; return !s || !s.length || s.indexOf(v) >= 0; }
   // groups: [[dim, title, values, colors?]]
@@ -898,7 +951,14 @@ footer { margin-top:3rem; padding:2rem 16px; text-align:center; font-size:.85rem
   }
 
   function drawActividad() {
-    var a = ACT, Y = a.years[a.years.length - 1];
+    var G = FS.glob;
+    var okE = function (r) { return !G.ens.length || (G.ens.indexOf("Activos") >= 0 && r.estado === "activo") || (G.ens.indexOf("Con reclutamiento abierto") >= 0 && r.abierto === 1); };
+    var a = Object.create(ACT); a.P = ACT.P.filter(okE); a.E = ACT.E.filter(okE);
+    var Y = a.years[a.years.length - 1];
+    fpanel("segAct", "glob", [["ens", "Ensayos", ["Activos", "Con reclutamiento abierto"]], ["anio", "Año", a.years], ["area", "Área", AREAS, AREA_COL], ["fase", "Fase", FASES]]);
+    FS.area.anio = G.anio.slice(); FS.area.area = G.area.slice(); FS.area.fase = G.fase.slice();
+    FS.mes.anio = G.anio.slice(); FS.mes.area = G.area.slice(); FS.mes.fase = G.fase.slice();
+    FS.act.fase = G.fase.slice(); FS.ic.area = G.area.slice(); FS.ic.fase = G.fase.slice();
     var areaColsOf = function (list) { return list.map(function (x) { return AREA_COL[AREAS.indexOf(x)]; }); };
 
     // KPIs: año en curso, o los años marcados en el filtro del primer gráfico
@@ -910,7 +970,8 @@ footer { margin-top:3rem; padding:2rem 16px; text-align:center; font-size:.85rem
     var EA0 = a.E.filter(function (r) { return r.estado === "activo"; });
     var newY = sum(a.E.filter(function (r) { return inKY(r.anio_inicio) && okAF(r); }));
     var tY = (a.T || []).filter(function (r) { return inKY(r.anio_inicio) && okAF(r); }).map(function (r) { return r.dias; });
-    var K = [["kPac", sum(Pk)], ["kIni", Math.round(median(tY) || 0)]];
+    var K = [["kAct", sum(EA0.filter(function (r) { return fok(G, "area", r.area) && fok(G, "fase", r.fase); }))], ["kAb", (TRIALS || []).filter(function (t) { return t.estado === "abierto" && fok(G, "area", t.area); }).length], ["kNew", newY], ["kPac", sum(Pk)], ["kIni", Math.round(median(tY) || 0)]];
+    document.getElementById("kNewL").textContent = "ensayos nuevos en " + yTxt;
     document.getElementById("kPacL").textContent = "pacientes incluidos en " + yTxt;
         var afTxt = FS.area.area.concat(FS.area.fase);
     if (afTxt.length) { document.getElementById("kPacL").textContent += " (" + afTxt.join(", ") + ")"; }
@@ -940,7 +1001,7 @@ footer { margin-top:3rem; padding:2rem 16px; text-align:center; font-size:.85rem
     fpanel("fpMes", "mes", [["anio", "Año", a.years], ["area", "Área", AREAS, AREA_COL]]);
     var yrs = a.years.filter(function (y) { return fok(F2, "anio", y); }), ars = AREAS.filter(function (x) { return fok(F2, "area", x); });
     var byM = {};
-    a.P.forEach(function (r) { if (fok(F2, "anio", r.anio) && fok(F2, "area", r.area)) { var k = r.anio + "|" + r.mes + "|" + r.area; byM[k] = (byM[k] || 0) + r.n; } });
+    a.P.forEach(function (r) { if (fok(F2, "anio", r.anio) && fok(F2, "area", r.area) && fok(F2, "fase", r.fase)) { var k = r.anio + "|" + r.mes + "|" + r.area; byM[k] = (byM[k] || 0) + r.n; } });
     var xs = [];
     yrs.forEach(function (y) { MESES.forEach(function (m, i) { xs.push({ y: y, m: i + 1, label: yrs.length === 1 ? m : (i === 0 ? y : ""), tick: yrs.length > 1 && i === 0, tip: MESES_L[i] + " de " + y }); }); });
     legend("legMes", ars, areaColsOf(ars));
@@ -987,7 +1048,7 @@ footer { margin-top:3rem; padding:2rem 16px; text-align:center; font-size:.85rem
 
     // 7. Activos por área (con / sin pacientes)
     fpanel("fpAct", "act", [["fase", "Fase", FASES]]);
-    var EA = EA0.filter(function (r) { return fok(FS.act, "fase", r.fase); });
+    var EA = EA0.filter(function (r) { return fok(FS.act, "fase", r.fase) && fok(FS.glob, "area", r.area); });
     // Pacientes solo desde 2023 (María, 9-dic): los iniciados antes sin pacientes desde 2023 no se pueden juzgar
     var viejo = function (r) { return !r.con_pac && r.anio_inicio && +r.anio_inicio < 2023; };
     var ctg = function (r) { return !r.con_pac && !r.anio_inicio; }; // activos según ClinicalTrials.gov, sin visita de inicio
@@ -1005,7 +1066,7 @@ footer { margin-top:3rem; padding:2rem 16px; text-align:center; font-size:.85rem
 
     // 8. Nuevos y cerrados por año (líneas)
     fpanel("fpIC", "ic", [["area", "Área", AREAS, AREA_COL]]);
-    var E8 = a.E.filter(function (r) { return fok(FS.ic, "area", r.area); });
+    var E8 = a.E.filter(function (r) { return fok(FS.ic, "area", r.area) && fok(FS.ic, "fase", r.fase); });
     var iniY = by(E8.filter(function (r) { return r.anio_inicio; }).map(function (r) { return { k: r.anio_inicio, n: r.n }; }), "k");
     var cieY = by(E8.filter(function (r) { return r.anio_cierre; }).map(function (r) { return { k: r.anio_cierre, n: r.n }; }), "k");
     legend("legIC", ["Nuevos (visita de inicio)", "Cerrados"], ["--s1", "--s2"]);
@@ -1026,6 +1087,7 @@ footer { margin-top:3rem; padding:2rem 16px; text-align:center; font-size:.85rem
       var d = TP.filter(function (r) { return r.anio_inicio === y; }).map(function (r) { return r.dias; });
       return [y, d.length, d.length ? Math.round(median(d)) : "–", d.length ? Math.min.apply(null, d) : "–", d.length ? Math.max.apply(null, d) : "–"];
     }));
+    drawRed();
   }
 
   function renderActividad(a) {
@@ -1036,7 +1098,7 @@ footer { margin-top:3rem; padding:2rem 16px; text-align:center; font-size:.85rem
     a.E = rowsOf(a.ens_cols, a.ens);
     a.T = a.tpp ? rowsOf(a.tpp_cols, a.tpp) : [];
     a.years = Object.keys(by(a.P, "anio")).sort();
-    a.iniYears = Object.keys(by(a.E.filter(function (r) { return r.anio_inicio; }).map(function (r) { return { k: r.anio_inicio, n: 1 }; }), "k")).filter(function (y) { return y >= "2019"; }).sort();
+    a.iniYears = Object.keys(by(a.E.filter(function (r) { return r.anio_inicio; }).map(function (r) { return { k: r.anio_inicio, n: 1 }; }), "k")).filter(function (y) { return y >= "2019" && y <= String(new Date().getFullYear()); }).sort();
     ACT = a;
     document.getElementById("btnEns").addEventListener("click", function () { ENS_ALL = !ENS_ALL; drawActividad(); });
     drawActividad();
@@ -1200,6 +1262,66 @@ footer { margin-top:3rem; padding:2rem 16px; text-align:center; font-size:.85rem
   route();
   window.addEventListener("load", function () { setTimeout(function () { window.scrollTo(0, 0); sizeTeam(); }, 0); });
 
+
+  // ---- Red de promotores (posiciones precalculadas en data/promotores.json) ----
+  var RED = null;
+  var RED_AREAS = AREAS.concat(["Tiroides y neuroendocrinos", "Fase I / tumores sólidos"]);
+  var RED_COL = AREA_COL.concat(["--s8", "--s10"]);
+  function drawRed() {
+    if (!RED || !document.getElementById("chRed")) return;
+    var G = FS.glob, box = document.getElementById("chRed");
+    var L = RED.L.filter(function (l) {
+      return fok(G, "area", l.area) && (!G.ens.length || (G.ens.indexOf("Activos") >= 0 && l.estado === "activo") || (G.ens.indexOf("Con reclutamiento abierto") >= 0 && l.abierto === 1));
+    });
+    var W = Math.max(520, box.clientWidth || 900), H = Math.round(Math.min(560, Math.max(380, W * 0.5))), m = 46;
+    var X = function (x) { return m + x * (W - 2 * m); }, Yp = function (y) { return 22 + y * (H - 44); };
+    var pp = {}, pa = {}, ea = {}, tot = 0;
+    RED.prom.forEach(function (p) { pp[p[0]] = { x: X(p[2]), y: Yp(p[3]), tipo: p[1], n: 0, por: {} }; });
+    RED.areas.forEach(function (a) { pa[a[0]] = { x: X(a[1]), y: Yp(a[2]), n: 0 }; });
+    L.forEach(function (l) { var k = l.prom + "|" + l.area; ea[k] = (ea[k] || 0) + l.n; pp[l.prom].n += l.n; pp[l.prom].por[l.area] = (pp[l.prom].por[l.area] || 0) + l.n; pa[l.area].n += l.n; tot += l.n; });
+    var ns = "http://www.w3.org/2000/svg", svg = document.createElementNS(ns, "svg");
+    svg.setAttribute("viewBox", "0 0 " + W + " " + H); svg.setAttribute("width", W); svg.setAttribute("height", H);
+    svg.setAttribute("role", "img"); svg.setAttribute("aria-label", "Red de promotores y áreas: " + fmt(tot) + " ensayos");
+    var mk = function (t, at, par) { var e = document.createElementNS(ns, t); for (var k in at) e.setAttribute(k, at[k]); (par || svg).appendChild(e); return e; };
+    var gE = mk("g", {}), gN = mk("g", {}), gT = mk("g", {});
+    var hl = function (keys) { if (!keys) { box.classList.remove("hov"); svg.querySelectorAll(".on").forEach(function (n) { n.classList.remove("on"); }); return; } box.classList.add("hov"); keys.forEach(function (k) { svg.querySelectorAll('[data-k="' + k.replace(/"/g, "") + '"]').forEach(function (n) { n.classList.add("on"); }); }); };
+    Object.keys(ea).forEach(function (k) {
+      var pr = k.split("|")[0], ar = k.split("|")[1], a = pp[pr], b = pa[ar], n = ea[k];
+      var mx = (a.x + b.x) / 2 + (b.y - a.y) * 0.12, my = (a.y + b.y) / 2 - (b.x - a.x) * 0.12;
+      var e = mk("path", { "class": "ed", d: "M" + a.x + "," + a.y + "Q" + mx + "," + my + " " + b.x + "," + b.y, stroke: "var(" + RED_COL[RED_AREAS.indexOf(ar)] + ")", "stroke-width": Math.min(9, 0.8 + Math.sqrt(n) * 1.3), opacity: 0.55, "data-k": "P:" + pr }, gE);
+      e.setAttribute("data-k2", "A:" + ar);
+      e.addEventListener("mousemove", function (ev) { hl(["P:" + pr, "A:" + ar]); showTip(ev, pr + " · " + ar + ": " + n + (n === 1 ? " ensayo" : " ensayos")); });
+      e.addEventListener("mouseleave", function () { hl(null); hideTip(); });
+    });
+    var maxP = Math.max.apply(null, Object.keys(pp).map(function (k) { return pp[k].n; }).concat([1]));
+    Object.keys(pp).forEach(function (k) {
+      var p = pp[k]; if (!p.n) return;
+      var r = 3 + 15 * Math.sqrt(p.n / maxP);
+      var c = mk("circle", { "class": "nd", cx: p.x, cy: p.y, r: r, fill: p.tipo === "academico" ? "var(--surface)" : "var(--text-2)", stroke: p.tipo === "academico" ? "var(--text-2)" : "var(--surface)", "stroke-width": p.tipo === "academico" ? 1.8 : 1.2, "data-k": "P:" + k }, gN);
+      var txt = k + " (" + (p.tipo === "academico" ? "grupo cooperativo / académico" : "industria") + "): " + p.n + (p.n === 1 ? " ensayo" : " ensayos") + " · " + Object.keys(p.por).sort(function (x, y) { return p.por[y] - p.por[x]; }).map(function (a) { return a + " " + p.por[a]; }).join(", ");
+      c.addEventListener("mousemove", function (ev) { hl(["P:" + k].concat(Object.keys(p.por).map(function (a) { return "A:" + a; }))); showTip(ev, txt); });
+      c.addEventListener("mouseleave", function () { hl(null); hideTip(); });
+      if (p.n >= 4) { var t = mk("text", { x: p.x, y: p.y - r - 4, "text-anchor": "middle", "font-size": 11, fill: "var(--text)", "class": "nd", "data-k": "P:" + k }, gT); t.textContent = k; }
+    });
+    Object.keys(pa).forEach(function (k) {
+      var a = pa[k]; if (!a.n) return;
+      var col = "var(" + RED_COL[RED_AREAS.indexOf(k)] + ")", r = 7 + 9 * Math.sqrt(a.n / Math.max(1, tot / 3));
+      var c = mk("circle", { "class": "nd", cx: a.x, cy: a.y, r: Math.min(22, r), fill: col, stroke: "var(--surface)", "stroke-width": 2, "data-k": "A:" + k }, gN);
+      var nP = Object.keys(pp).filter(function (p) { return pp[p].por[k]; });
+      c.addEventListener("mousemove", function (ev) { hl(["A:" + k].concat(nP.map(function (p) { return "P:" + p; }))); svg.querySelectorAll('.ed').forEach(function (e) { if (e.getAttribute("data-k2") === "A:" + k) e.classList.add("on"); else e.classList.remove("on"); }); showTip(ev, k + ": " + a.n + " ensayos de " + nP.length + " promotores"); });
+      c.addEventListener("mouseleave", function () { hl(null); hideTip(); });
+      var t = mk("text", { x: a.x, y: a.y + Math.min(22, r) + 14, "text-anchor": "middle", "class": "nd ar", "data-k": "A:" + k }, gT); t.textContent = k;
+    });
+    box.innerHTML = ""; box.appendChild(svg);
+    legend("legRed", ["Industria farmacéutica", "Grupo cooperativo o académico"], ["--text-2", "--line"]);
+    document.getElementById("legRed").lastChild.classList.add("hueco");
+    document.getElementById("notaRed").textContent = fmt(tot) + " ensayos de " + Object.keys(pp).filter(function (k) { return pp[k].n; }).length + " promotores. " + RED.nota;
+  }
+  function initRed(d) {
+    RED = d; RED.L = d.links.map(function (r) { var o = {}; d.link_cols.forEach(function (c, i) { o[c] = r[i]; }); return o; });
+    drawRed();
+  }
+  fetch("data/promotores.json").then(function (r) { return r.json(); }).then(initRed).catch(function () {});
   fetch("data/actividad.json").then(function (r) { return r.json(); }).then(renderActividad).catch(function () {});
   fetch("data/ensayos.json").then(function (r) { return r.json(); }).then(initTrials).catch(function () { initTrials([]); });
 })();
