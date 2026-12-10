@@ -358,11 +358,12 @@ th:first-child, td:first-child { text-align:left; }
 .inv { display:flex; align-items:center; gap:.8rem; background: var(--surface, #fff); border:2px solid var(--ac, var(--line, #E1E7EE)); border-radius:10px; padding:.55rem .8rem; }
 @media (min-width: 640px) { .inv.destacado { grid-column: span 2; } }
 .inv.destacado { gap:1rem; }
-.eqgrid { display:grid; grid-template-columns: minmax(0,1fr) 300px; gap:1.4rem; align-items:start; }
+.eqgrid { display:grid; grid-template-columns: minmax(0,1fr) 260px; gap:1.4rem; align-items:start; }
 .eqside { position:sticky; top:1rem; }
 .eqside .invs { grid-template-columns: 1fr; grid-auto-rows:auto; }
-.eqside .inv.destacado { grid-column:auto; flex-direction:column; text-align:center; padding:1rem .8rem; }
-.eqside .inv.destacado .ini { width:6rem; height:6rem; }
+.eqside .inv.destacado { grid-column:auto; flex-direction:column; text-align:center; padding:.8rem .7rem; gap:.7rem; }
+.eqside .inv.destacado span { font-size:.98rem; }
+.eqside .inv.destacado .ini { width:5rem; height:5rem; }
 .eqtabs { display:flex; gap:.3rem; border-bottom:2px solid var(--line, #E1E7EE); margin-bottom:1rem; flex-wrap:wrap; }
 .eqtabs button { font:inherit; font-weight:700; font-size:1rem; padding:.6rem 1.1rem; border:1px solid var(--line, #E1E7EE); border-bottom:none; border-radius:8px 8px 0 0; background: var(--bg-2, #F1F1F3); color: var(--text-2); cursor:pointer; margin-bottom:-2px; }
 .eqtabs button[aria-selected="true"] { background: var(--surface, #fff); color: var(--text, #22303C); border-color: var(--line, #E1E7EE); border-bottom:2px solid var(--surface, #fff); }
