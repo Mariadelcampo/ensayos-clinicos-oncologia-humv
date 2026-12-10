@@ -190,7 +190,7 @@ header.hero.compact h1 span::before { content: " · "; }
 .proc li::before { content: counter(p); position:absolute; left:0; top:.1rem; width:2rem; height:2rem; border-radius:50%; border:1px solid var(--brand-line); color: var(--accent); display:grid; place-items:center; font-size:.95rem; }
 .proc h3 { margin:0 0 .25rem; font-size:1.02rem; font-weight:700; color: var(--text); }
 .proc p { margin:0; color: var(--text-2); line-height:1.7; }
-.derivar .contacts { max-width:48rem; }
+.derivar .contacts { max-width:none; grid-template-columns: repeat(auto-fit, minmax(220px,1fr)); }
 .thanks { color: var(--text-2); font-style: italic; margin-top:1.25rem; }
 @media (max-width: 760px) { .acc-body { padding-left: 0; } }
 .trial .k { color: var(--text-2); }
@@ -480,6 +480,7 @@ footer { margin-top:3rem; padding:2rem 16px; text-align:center; font-size:.85rem
     <div class="grid contacts">
       <div class="card contact"><h3>Dra. Yolanda Blanco</h3><p>Coordinadora de la unidad</p><p><a href="mailto:yolanda.blanco@idival.org?subject=Derivaci%C3%B3n%20de%20paciente%20a%20ensayo%20cl%C3%ADnico">yolanda.blanco@idival.org</a></p></div>
       <div class="card contact"><h3>Dra. Itziar Gardeazábal</h3><p>Oncóloga médica</p><p><a href="mailto:itziar.gardeazabal@scsalud.es?subject=Derivaci%C3%B3n%20de%20paciente%20a%20ensayo%20cl%C3%ADnico">itziar.gardeazabal@scsalud.es</a></p></div>
+      <div class="card contact"><h3>Unidad de Ensayos de Oncología</h3><p>Correo general</p><p><a href="mailto:ensayosonc@hotmail.com?subject=Derivaci%C3%B3n%20de%20paciente%20a%20ensayo%20cl%C3%ADnico">ensayosonc@hotmail.com</a></p></div>
     </div>
     <p class="thanks">Gracias por contar con nosotros.</p>
   </section>
