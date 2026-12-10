@@ -325,7 +325,7 @@ header.hero.compact h1 span::before { content: " · "; }
 .roll .strip span { height:1.15em; display:block; text-align:center; font-variant-numeric: tabular-nums; }
 .roll .sep { display:block; }
 @media (prefers-reduced-motion: reduce) { .roll .strip { transition:none; } }
-.organs { display:flex; flex-wrap:wrap; gap:.6rem; padding:.25rem 0 .75rem; margin:0 0 1rem; }
+.organs { display:grid; grid-template-columns: repeat(auto-fill, minmax(200px,1fr)); gap:.6rem; padding:.25rem 0 .75rem; margin:0 0 1rem; }
 .organ { flex:1 1 190px; display:flex; align-items:center; gap:.7rem; font: inherit; text-align:left; cursor:pointer; border:1px solid var(--line); border-top:4px solid var(--c); background: var(--surface); color: var(--text); border-radius:10px; padding:.65rem .9rem .65rem .7rem; min-width:170px; transition: border-color .15s, background .15s; }
 .organ .oimg { flex:0 0 auto; width:58px; height:58px; border-radius:50%; display:grid; place-items:center; color: var(--c); background: color-mix(in oklab, var(--c) 16%, var(--surface)); }
 .organ:hover { background: var(--surface-2); }
@@ -333,6 +333,8 @@ header.hero.compact h1 span::before { content: " · "; }
 .organ .ot { display:grid; line-height:1.2; }
 .organ .on { font-size:1.6rem; font-weight:300; font-variant-numeric: tabular-nums; }
 .organ .oa { font-size:.85rem; }
+.organ { min-height:6.5rem; }
+.organ.cero { opacity:.55; }
 .organ .os { font-size:.72rem; color: var(--text-2); white-space:nowrap; }
 .pairrow { display:grid; grid-template-columns: 1fr 1fr; gap:1rem; }
 .pairrow .cbody { grid-template-columns: minmax(0,1fr) 150px; gap:1rem; }
@@ -1191,8 +1193,8 @@ footer { margin-top:3rem; padding:2rem 16px; text-align:center; font-size:.85rem
     var byAr = {};
     TRIALS.forEach(function (t) { if (!t.area) return; var o = byAr[t.area] = byAr[t.area] || { ab: 0, px: 0 }; if (t.estado === "proxima_apertura") o.px++; else if (t.estado === "abierto" || t.estado === "pausado") o.ab++; });
     var cur = document.getElementById(selId).value, kN = soonMode ? "px" : "ab";
-    Object.keys(byAr).filter(function (ar) { return !soonMode || byAr[ar].px; }).sort(function (x, y) { return byAr[y][kN] - byAr[x][kN] || x.localeCompare(y, "es"); }).forEach(function (ar) {
-      var o = byAr[ar], b = el("button", "organ"); b.type = "button";
+    Object.keys(byAr).sort(function (x, y) { return byAr[y].ab - byAr[x].ab || x.localeCompare(y, "es"); }).forEach(function (ar) {
+      var o = byAr[ar], b = el("button", "organ" + (o[kN] ? "" : " cero")); b.type = "button";
       var ai = AREAS.indexOf(ar);
       b.style.setProperty("--c", "var(" + (ai >= 0 ? AREA_COL[ai] : (ORG_COL[ar] || "--text-2")) + ")");
       b.setAttribute("aria-pressed", cur === ar ? "true" : "false");
