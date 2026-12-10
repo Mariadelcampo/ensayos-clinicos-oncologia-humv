@@ -92,7 +92,10 @@ h2 { color: var(--text); font-size:1.65rem; font-weight:400; margin:0 0 .5rem; }
 #actividad::after { display:none; }
 #actividad .act-kpis { grid-template-columns: repeat(4, minmax(0,1fr)); gap:.8rem; margin-bottom:.9rem; }
 #actividad .act-kpis .kpi { padding:.7rem 1rem; }
-#actividad .charts.one { display:grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap:.9rem; }
+#actividad .charts.one { display:grid; grid-template-columns: 1.45fr 1fr .8fr; gap:.9rem; }
+#actividad .mapa .mapbox { flex:1; min-height:0; display:flex; align-items:center; justify-content:center; }
+#actividad .mapa img { max-width:100%; max-height:100%; object-fit:contain; mix-blend-mode:multiply; }
+@media (max-width: 1100px) { #actividad .charts.one { grid-template-columns: 1fr 1fr; } }
 #actividad .charts .chart:nth-child(2), #actividad .charts .chart:nth-child(3), #actividad .charts .chart:nth-child(4), #actividad .charts .chart:nth-child(5), #actividad .charts .chart:nth-child(7) { display:none; }
 #actividad .cbody .fpanel { display:none !important; }
 #actividad h2 { margin-bottom:.8rem; }
@@ -514,6 +517,8 @@ footer { margin-top:3rem; padding:2rem 16px; text-align:center; font-size:.85rem
       <div class="card chart"><h3>Tiempo hasta el primer paciente</h3><p class="sub" id="subTpp">Días desde la visita de inicio hasta el primer paciente incluido. Cada punto es un ensayo; la raya marca la mediana del año.</p>
         <div class="cbody"><div class="cmain"><div class="svgbox" id="chTpp"></div>
         <details class="tbl"><summary>Ver mínimo y máximo por año</summary><div class="tblwrap" id="tbTpp"></div></details></div><aside class="fpanel" id="fpTpp"></aside></div></div>
+      <div class="card chart mapa"><h3>Procedencia de los pacientes</h3>
+        <div class="mapbox"><img src="img/mapa-procedencia.png" alt="Mapa de España: el HUMV en Cantabria recibe pacientes de Asturias, Castilla y León, País Vasco, Navarra y La Rioja"></div></div>
     </div>
     <div class="card chart red"><h3>Red de promotores</h3>
       <div class="legend" id="legRed"></div><div class="svgbox" id="chRed"></div></div>
@@ -1002,7 +1007,7 @@ footer { margin-top:3rem; padding:2rem 16px; text-align:center; font-size:.85rem
     legend("legArea", ySer.map(function (s) { return s.name; }), ySer.map(function (s) { return s.col; }));
     var aTot = {}; AREAS.forEach(function (ar) { aTot[ar] = ySer.reduce(function (t, s) { return t + (byYA[s.key + "|" + ar] || 0); }, 0); });
     document.getElementById("subArea").textContent = "Número de pacientes de cada año" + (F1.fase.length ? ", " + selTxt(F1.fase) : "");
-    groupedCols("chArea", AREAS.filter(function (x) { return fok(F1, "area", x); }).sort(function (x, y) { return aTot[y] - aTot[x]; }).map(function (ar) { return { label: ar, key: ar }; }),
+    groupedCols("chArea", AREAS.filter(function (x) { return fok(F1, "area", x); }).sort(function (x, y) { return aTot[y] - aTot[x]; }).map(function (ar) { return { label: ar === "Genitourinario" ? "Genito- urinario" : ar === "Ginecológico" ? "Gineco- lógico" : ar, key: ar }; }),
       ySer, function (g, sr) { return byYA[sr.key + "|" + g.key] || 0; },
       function (g, sr, v) { return g.key + " · " + sr.key + ": " + fmt(v) + " pacientes"; });
 
