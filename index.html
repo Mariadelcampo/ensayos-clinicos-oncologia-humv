@@ -535,7 +535,7 @@ footer { margin-top:3rem; padding:2rem 16px; text-align:center; font-size:.85rem
     <div class="grid charts one">
       <div class="card chart"><h3 id="hArea">Pacientes incluidos por área</h3><p class="sub" id="subArea">Número de pacientes de cada año</p>
         <div class="cbody"><div class="cmain"><div class="legend" id="legArea"></div><div class="svgbox" id="chArea"></div></div><aside class="fpanel" id="fpArea"></aside></div></div>
-      <div class="card chart"><h3>Ensayos por fase</h3><p class="sub" id="subFase">Porcentaje de pacientes de cada año</p>
+      <div class="card chart"><h3>Ensayos abiertos por fase</h3><p class="sub" id="subFase">Porcentaje de pacientes de cada año</p>
         <div class="cbody"><div class="cmain"><div class="legend" id="legFase"></div><div class="donuts" id="chFase"></div></div><aside class="fpanel" id="fpFase"></aside></div></div>
       <div class="card chart"><h3>Pacientes incluidos por mes</h3><p class="sub" id="subMes">Número de pacientes incluidos cada mes, por área</p>
         <div class="cbody"><div class="cmain"><div class="legend" id="legMes"></div><div class="svgbox" id="chMes"></div></div><aside class="fpanel" id="fpMes"></aside></div></div>
@@ -1078,13 +1078,13 @@ footer { margin-top:3rem; padding:2rem 16px; text-align:center; font-size:.85rem
     // 3. Por fase: un donut por año
     var F3 = FS.fase;
     fpanel("fpFase", "fase", [["area", "Área", AREAS, AREA_COL]]);
-    document.getElementById("subFase").textContent = "Ensayos activos en cada año, por fase" + (F3.area.length ? " · " + selTxt(F3.area) : "");
+    document.getElementById("subFase").textContent = "Ensayos que se abrieron cada año, por fase" + (F3.area.length ? " · " + selTxt(F3.area) : "");
     legend("legFase", FASES, FASE_COL);
     var dbox = document.getElementById("chFase"); dbox.innerHTML = "";
     a.years.filter(function (y) { return fok(G, "anio", y); }).forEach(function (y) {
       var cell = el("div", "dcell"); cell.appendChild(el("div", "dy", y + (y === Y ? " (hasta hoy)" : "")));
       var w = el("div", "donutwrap"); cell.appendChild(w); dbox.appendChild(cell);
-      var byF = by(a.E.filter(function (r) { return r.anio_inicio && r.anio_inicio <= y && (!r.anio_cierre || r.anio_cierre >= y) && fok(F3, "area", r.area); }), "fase");
+      var byF = by(a.E.filter(function (r) { return r.anio_inicio === y && fok(F3, "area", r.area); }), "fase");
       donut(w, FASES.map(function (fz, i) { return { name: fz, value: byF[fz] || 0, col: FASE_COL[i], onclick: function () {} }; }), 130, "ensayos");
     });
 
