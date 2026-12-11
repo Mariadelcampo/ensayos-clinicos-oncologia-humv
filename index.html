@@ -535,7 +535,7 @@ footer { margin-top:3rem; padding:2rem 16px; text-align:center; font-size:.85rem
     <div class="grid charts one">
       <div class="card chart"><h3 id="hArea">Pacientes incluidos por área</h3><p class="sub" id="subArea">Número de pacientes de cada año</p>
         <div class="cbody"><div class="cmain"><div class="legend" id="legArea"></div><div class="svgbox" id="chArea"></div></div><aside class="fpanel" id="fpArea"></aside></div></div>
-      <div class="card chart"><h3>Pacientes incluidos por fase</h3><p class="sub" id="subFase">Porcentaje de pacientes de cada año</p>
+      <div class="card chart"><h3>Ensayos por fase</h3><p class="sub" id="subFase">Porcentaje de pacientes de cada año</p>
         <div class="cbody"><div class="cmain"><div class="legend" id="legFase"></div><div class="donuts" id="chFase"></div></div><aside class="fpanel" id="fpFase"></aside></div></div>
       <div class="card chart"><h3>Pacientes incluidos por mes</h3><p class="sub" id="subMes">Número de pacientes incluidos cada mes, por área</p>
         <div class="cbody"><div class="cmain"><div class="legend" id="legMes"></div><div class="svgbox" id="chMes"></div></div><aside class="fpanel" id="fpMes"></aside></div></div>
@@ -935,7 +935,8 @@ footer { margin-top:3rem; padding:2rem 16px; text-align:center; font-size:.85rem
   }
 
   // Donut: parts:[{name,value,col,dim,onclick}]
-  function donut(id, parts, S) {
+  function donut(id, parts, S, unit) {
+    unit = unit || "pacientes";
     var box = typeof id === "string" ? document.getElementById(id) : id; box.innerHTML = "";
     var tot = parts.reduce(function (a, p) { return a + p.value; }, 0);
     if (!tot) { box.appendChild(el("div", "empty", "Sin datos para este filtro.")); return; }
@@ -950,12 +951,12 @@ footer { margin-top:3rem; padding:2rem 16px; text-align:center; font-size:.85rem
       var path = sv("path", { d: "M" + pt(R, a0) + " A" + R + " " + R + " 0 " + big + " 1 " + pt(R, a1) + " L" + pt(r, a1) + " A" + r + " " + r + " 0 " + big + " 0 " + pt(r, a0) + " Z" }, svg);
       path.style.fill = "var(" + p.col + ")";
       if (p.dim) path.setAttribute("class", "dim");
-      tipOn(path, p.name + ": " + pct(p.value, tot) + " % (" + fmt(p.value) + " pacientes)");
+      tipOn(path, p.name + ": " + pct(p.value, tot) + " % (" + fmt(p.value) + " " + unit + ")");
       path.addEventListener("click", function () { hideTip(); p.onclick(); });
       a0 = a1;
     });
     var t1 = stext(svg, c, c + 4, fmt(parts.filter(function (p) { return !p.dim; }).reduce(function (a, p) { return a + p.value; }, 0)), null, "middle"); t1.style.fontSize = (S < 150 ? 20 : 26) + "px"; t1.style.fontWeight = "300";
-    var t2 = stext(svg, c, c + 22, "pacientes", null, "middle"); t2.style.fontSize = "11px"; t2.style.fill = "var(--text-2)";
+    var t2 = stext(svg, c, c + 22, unit, null, "middle"); t2.style.fontSize = "11px"; t2.style.fill = "var(--text-2)";
     var ul = el("ul", "dlist");
     parts.forEach(function (p) {
       var li = el("li", p.dim ? "dim" : null), i = el("i"); i.style.setProperty("--c", "var(" + p.col + ")");
@@ -1077,14 +1078,14 @@ footer { margin-top:3rem; padding:2rem 16px; text-align:center; font-size:.85rem
     // 3. Por fase: un donut por año
     var F3 = FS.fase;
     fpanel("fpFase", "fase", [["area", "Área", AREAS, AREA_COL]]);
-    document.getElementById("subFase").textContent = "Porcentaje de pacientes de cada año" + (F3.area.length ? " · " + selTxt(F3.area) : "");
+    document.getElementById("subFase").textContent = "Ensayos activos en cada año, por fase" + (F3.area.length ? " · " + selTxt(F3.area) : "");
     legend("legFase", FASES, FASE_COL);
     var dbox = document.getElementById("chFase"); dbox.innerHTML = "";
     a.years.filter(function (y) { return fok(G, "anio", y); }).forEach(function (y) {
       var cell = el("div", "dcell"); cell.appendChild(el("div", "dy", y + (y === Y ? " (hasta hoy)" : "")));
       var w = el("div", "donutwrap"); cell.appendChild(w); dbox.appendChild(cell);
-      var byF = by(a.P.filter(function (r) { return r.anio === y && fok(F3, "area", r.area); }), "fase");
-      donut(w, FASES.map(function (fz, i) { return { name: fz, value: byF[fz] || 0, col: FASE_COL[i], onclick: function () {} }; }), 130);
+      var byF = by(a.E.filter(function (r) { return r.anio_inicio && r.anio_inicio <= y && (!r.anio_cierre || r.anio_cierre >= y) && fok(F3, "area", r.area); }), "fase");
+      donut(w, FASES.map(function (fz, i) { return { name: fz, value: byF[fz] || 0, col: FASE_COL[i], onclick: function () {} }; }), 130, "ensayos");
     });
 
     // 4. Ranking por ensayo
