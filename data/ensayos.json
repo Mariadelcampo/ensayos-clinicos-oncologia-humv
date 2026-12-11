@@ -1459,10 +1459,10 @@
   "id": "proxima-32",
   "area": "Digestivo",
   "subtipo": "Gástrico",
-  "contexto": "Avanzado",
+  "contexto": "1ª línea irresecable localmente avanzado o metastásico, HER2-, PD-L1-, CLDN18.2+",
   "fase": "Fase II",
-  "biomarcador": "HER2-",
-  "poblacion": "Cáncer gástrico o de la unión gastroesofágica avanzado HER2 negativo",
+  "biomarcador": "HER2-, PD-L1-, CLDN18.2+",
+  "poblacion": "Adenocarcinoma gástrico o de la unión gastroesofágica irresecable localmente avanzado o metastásico, HER2 negativo, PD-L1 negativo y claudina 18.2 positivo",
   "estado": "proxima_apertura",
   "tipo_estudio": "ensayo"
  },
