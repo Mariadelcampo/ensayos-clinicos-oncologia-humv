@@ -10,7 +10,8 @@
   "intervencion": "Terapia endocrina + trastuzumab + pertuzumab ± inhibidor de PI3K",
   "estado": "abierto",
   "enlace": "https://clinicaltrials.gov/study/NCT05306041",
-  "tipo_estudio": "ensayo"
+  "tipo_estudio": "ensayo",
+  "inicio": "2023-01"
  },
  {
   "eu_ct": "2025-520582-51-00",
@@ -25,7 +26,8 @@
   "intervencion": "Datopotamab deruxtecán (Dato-DXd) ± durvalumab vs quimioterapia de elección con pembrolizumab",
   "estado": "abierto",
   "enlace": "https://clinicaltrials.gov/study/NCT07060807",
-  "tipo_estudio": "ensayo"
+  "tipo_estudio": "ensayo",
+  "inicio": "2025-07"
  },
  {
   "eu_ct": "2026-525328-10-00",
@@ -69,7 +71,8 @@
   "intervencion": "Trastuzumab deruxtecán (T-DXd)",
   "estado": "abierto",
   "enlace": "https://clinicaltrials.gov/study/NCT07371585",
-  "tipo_estudio": "ensayo"
+  "tipo_estudio": "ensayo",
+  "inicio": "2026-02"
  },
  {
   "eu_ct": "2025-524613-89-00",
@@ -99,7 +102,8 @@
   "intervencion": "Sacituzumab govitecán + pembrolizumab adyuvantes vs tratamiento elegido",
   "estado": "abierto",
   "enlace": "https://clinicaltrials.gov/study/NCT05633654",
-  "tipo_estudio": "ensayo"
+  "tipo_estudio": "ensayo",
+  "inicio": "2022-12"
  },
  {
   "id": "nooleta",
@@ -112,7 +116,8 @@
   "intervencion": "Ribociclib + terapia endocrina sin quimioterapia vs tratamiento estándar con quimioterapia + terapia endocrina",
   "estado": "abierto",
   "enlace": "https://clinicaltrials.gov/study/NCT07237256",
-  "tipo_estudio": "ensayo"
+  "tipo_estudio": "ensayo",
+  "inicio": "2025-12"
  },
  {
   "eu_ct": "2023-503675-24-00",
@@ -127,7 +132,8 @@
   "intervencion": "Datopotamab deruxtecán (Dato-DXd) ± durvalumab vs quimioterapia de elección con pembrolizumab",
   "estado": "abierto",
   "enlace": "https://clinicaltrials.gov/study/NCT06103864",
-  "tipo_estudio": "ensayo"
+  "tipo_estudio": "ensayo",
+  "inicio": "2023-11"
  },
  {
   "eu_ct": "2023-509806-31-00",
@@ -141,7 +147,8 @@
   "intervencion": "Neoadyuvancia: QT + cemiplimab vs QT + cemiplimab + REGN7075. Adyuvancia: cemiplimab",
   "estado": "pausado",
   "enlace": "https://clinicaltrials.gov/study/NCT06465329",
-  "tipo_estudio": "ensayo"
+  "tipo_estudio": "ensayo",
+  "inicio": "2024-11"
  },
  {
   "eu_ct": "2022-501863-41-00",
@@ -156,7 +163,8 @@
   "intervencion": "Pembrolizumab + doblete de platino (4 ciclos) → pembrolizumab + pemetrexed vs sotorasib + doblete de platino (4 ciclos) → sotorasib + pemetrexed",
   "estado": "abierto",
   "enlace": "https://clinicaltrials.gov/study/NCT05920356",
-  "tipo_estudio": "ensayo"
+  "tipo_estudio": "ensayo",
+  "inicio": "2023-11"
  },
  {
   "id": "m24-536",
@@ -169,7 +177,8 @@
   "intervencion": "Telisotuzumab adizutecán + pembrolizumab",
   "estado": "abierto",
   "enlace": "https://clinicaltrials.gov/study/NCT06772623",
-  "tipo_estudio": "ensayo"
+  "tipo_estudio": "ensayo",
+  "inicio": "2025-03"
  },
  {
   "eu_ct": "2024-518365-10-00",
@@ -184,7 +193,8 @@
   "intervencion": "Divarasib + pembrolizumab vs pembrolizumab + pemetrexed + carboplatino o cisplatino",
   "estado": "abierto",
   "enlace": "https://clinicaltrials.gov/study/NCT06793215",
-  "tipo_estudio": "ensayo"
+  "tipo_estudio": "ensayo",
+  "inicio": "2025-10"
  },
  {
   "eu_ct": "2024-516792-32-00",
@@ -199,7 +209,8 @@
   "intervencion": "Visugromab (CTL-002) + combinación con inhibidor de checkpoint vs placebo + combinación con inhibidor de checkpoint",
   "estado": "abierto",
   "enlace": "https://clinicaltrials.gov/study/NCT07098988",
-  "tipo_estudio": "ensayo"
+  "tipo_estudio": "ensayo",
+  "inicio": "2025-08"
  },
  {
   "eu_ct": "2024-518629-14-00",
@@ -214,7 +225,8 @@
   "intervencion": "Ivonescimab (20 mg/kg) vs pembrolizumab (200 mg) cada 3 semanas",
   "estado": "abierto",
   "enlace": "https://clinicaltrials.gov/study/NCT06767514",
-  "tipo_estudio": "ensayo"
+  "tipo_estudio": "ensayo",
+  "inicio": "2025-02"
  },
  {
   "eu_ct": "2024-515764-31-00",
@@ -244,7 +256,8 @@
   "intervencion": "Rilvegostomig con o sin ramucirumab",
   "estado": "abierto",
   "enlace": "https://clinicaltrials.gov/study/NCT07098338",
-  "tipo_estudio": "ensayo"
+  "tipo_estudio": "ensayo",
+  "inicio": "2025-08"
  },
  {
   "eu_ct": "2025-521627-78-00",
@@ -258,7 +271,8 @@
   "intervencion": "GSK5764227 8 mg/kg cada 3 semanas vs topotecán cada 3 semanas",
   "estado": "abierto",
   "enlace": "https://clinicaltrials.gov/study/NCT07099898",
-  "tipo_estudio": "ensayo"
+  "tipo_estudio": "ensayo",
+  "inicio": "2025-08"
  },
  {
   "eu_ct": "2025-521606-18-00",
@@ -274,7 +288,8 @@
   "intervencion": "Mirvetuximab soravtansina + carboplatino + bevacizumab",
   "estado": "abierto",
   "enlace": "https://clinicaltrials.gov/study/NCT07059845",
-  "tipo_estudio": "ensayo"
+  "tipo_estudio": "ensayo",
+  "inicio": "2025-11"
  },
  {
   "eu_ct": "2025-525030-57-00",
@@ -288,7 +303,8 @@
   "intervencion": "Datopotamab deruxtecán + rilvegostomig",
   "estado": "abierto",
   "enlace": "https://clinicaltrials.gov/study/NCT07720284",
-  "tipo_estudio": "ensayo"
+  "tipo_estudio": "ensayo",
+  "inicio": "2026-07"
  },
  {
   "id": "harmoni-gu1",
@@ -317,7 +333,8 @@
   "intervencion": "PF-08634404 + enfortumab vedotina (EV)",
   "estado": "abierto",
   "enlace": "https://clinicaltrials.gov/study/NCT07421700",
-  "tipo_estudio": "ensayo"
+  "tipo_estudio": "ensayo",
+  "inicio": "2026-03"
  },
  {
   "eu_ct": "2025-522855-25-00",
@@ -332,7 +349,8 @@
   "intervencion": "Vepugratinib + EV + pembrolizumab vs EV + pembrolizumab (aleatorización 1:1)",
   "estado": "abierto",
   "enlace": "https://clinicaltrials.gov/study/NCT07218380",
-  "tipo_estudio": "ensayo"
+  "tipo_estudio": "ensayo",
+  "inicio": "2025-12"
  },
  {
   "eu_ct": "2025-523523-21-00",
@@ -348,7 +366,8 @@
   "intervencion": "PF-08634404 en monoterapia",
   "estado": "abierto",
   "enlace": "https://clinicaltrials.gov/study/NCT07421700",
-  "tipo_estudio": "ensayo"
+  "tipo_estudio": "ensayo",
+  "inicio": "2026-03"
  },
  {
   "eu_ct": "2024-520014-22-00",
@@ -363,7 +382,8 @@
   "intervencion": "Sacituzumab tirumotecán vs quimioterapia no basada en platino",
   "estado": "abierto",
   "enlace": "https://clinicaltrials.gov/study/NCT07419295",
-  "tipo_estudio": "ensayo"
+  "tipo_estudio": "ensayo",
+  "inicio": "2026-04"
  },
  {
   "eu_ct": "2022-502755-59-00",
@@ -380,7 +400,8 @@
   "intervencion": "LOXO-435 en monoterapia",
   "estado": "abierto",
   "enlace": "https://clinicaltrials.gov/study/NCT05614739",
-  "tipo_estudio": "ensayo"
+  "tipo_estudio": "ensayo",
+  "inicio": "2023-01"
  },
  {
   "eu_ct": "2022-502755-59-00",
@@ -397,7 +418,8 @@
   "intervencion": "LOXO-435 + pembrolizumab + enfortumab vedotina",
   "estado": "abierto",
   "enlace": "https://clinicaltrials.gov/study/NCT05614739",
-  "tipo_estudio": "ensayo"
+  "tipo_estudio": "ensayo",
+  "inicio": "2023-01"
  },
  {
   "eu_ct": "2024-517136-21-00",
@@ -412,7 +434,8 @@
   "intervencion": "Zanzalintinib + belzutifán vs cabozantinib",
   "estado": "abierto",
   "enlace": "https://clinicaltrials.gov/study/NCT07227402",
-  "tipo_estudio": "ensayo"
+  "tipo_estudio": "ensayo",
+  "inicio": "2025-11"
  },
  {
   "eu_ct": "2024-515023-11-00",
@@ -426,7 +449,8 @@
   "intervencion": "Casdatifán + cabozantinib vs placebo + cabozantinib",
   "estado": "abierto",
   "enlace": "https://clinicaltrials.gov/study/NCT07011719",
-  "tipo_estudio": "ensayo"
+  "tipo_estudio": "ensayo",
+  "inicio": "2025-09"
  },
  {
   "eu_ct": "2025-524408-30-00",
@@ -440,7 +464,8 @@
   "intervencion": "Docetaxel + apalutamida vs apalutamida",
   "estado": "abierto",
   "enlace": "https://clinicaltrials.gov/study/NCT07333066",
-  "tipo_estudio": "ensayo"
+  "tipo_estudio": "ensayo",
+  "inicio": "2026-06"
  },
  {
   "id": "team-pc",
@@ -452,7 +477,8 @@
   "intervencion": "Enzalutamida vs talazoparib + enzalutamida",
   "estado": "abierto",
   "enlace": "https://clinicaltrials.gov/study/NCT06582628",
-  "tipo_estudio": "ensayo"
+  "tipo_estudio": "ensayo",
+  "inicio": "2024-07"
  },
  {
   "eu_ct": "2024-517423-40-00",
@@ -466,7 +492,8 @@
   "intervencion": "Ifinatamab deruxtecán vs docetaxel",
   "estado": "abierto",
   "enlace": "https://clinicaltrials.gov/study/NCT06925737",
-  "tipo_estudio": "ensayo"
+  "tipo_estudio": "ensayo",
+  "inicio": "2025-05"
  },
  {
   "eu_ct": "2023-506817-23-00",
@@ -541,7 +568,8 @@
   "intervencion": "Dostarlimab",
   "estado": "abierto",
   "enlace": "https://clinicaltrials.gov/study/NCT06256588",
-  "tipo_estudio": "ensayo"
+  "tipo_estudio": "ensayo",
+  "inicio": "2024-03"
  },
  {
   "eu_ct": "2021-002163-22",
@@ -555,7 +583,8 @@
   "intervencion": "NBTXR3 activado por radioterapia, en monoterapia o en combinación con cetuximab",
   "estado": "abierto",
   "enlace": "https://clinicaltrials.gov/study/NCT04892173",
-  "tipo_estudio": "ensayo"
+  "tipo_estudio": "ensayo",
+  "inicio": "2021-12"
  },
  {
   "eu_ct": "2024-514953-31-00",
@@ -570,7 +599,8 @@
   "intervencion": "Cetuximab ± paclitaxel semanal",
   "estado": "abierto",
   "enlace": "https://clinicaltrials.gov/study/NCT06856213",
-  "tipo_estudio": "ensayo"
+  "tipo_estudio": "ensayo",
+  "inicio": "2025-06"
  },
  {
   "id": "r3767-onc-2431",
@@ -597,7 +627,8 @@
   "intervencion": "Ficerafusp alfa (BCA101) o placebo en combinación con pembrolizumab",
   "estado": "abierto",
   "enlace": "https://clinicaltrials.gov/study/NCT06788990",
-  "tipo_estudio": "ensayo"
+  "tipo_estudio": "ensayo",
+  "inicio": "2025-01"
  },
  {
   "eu_ct": "2025-521919-39-00",
@@ -641,7 +672,8 @@
   "intervencion": "EIK1001 + pembrolizumab vs pembrolizumab",
   "estado": "abierto",
   "enlace": "https://clinicaltrials.gov/study/NCT06697301",
-  "tipo_estudio": "ensayo"
+  "tipo_estudio": "ensayo",
+  "inicio": "2025-05"
  },
  {
   "eu_ct": "2022-503140-41-00",
@@ -655,7 +687,8 @@
   "intervencion": "LN-144 + pembrolizumab vs pembrolizumab en monoterapia",
   "estado": "abierto",
   "enlace": "https://clinicaltrials.gov/study/NCT05727904",
-  "tipo_estudio": "ensayo"
+  "tipo_estudio": "ensayo",
+  "inicio": "2023-03"
  },
  {
   "eu_ct": "2024-513375-40-00",
@@ -670,7 +703,8 @@
   "intervencion": "Encorafenib + binimetinib seguido de cemiplimab + fianlimab",
   "estado": "abierto",
   "enlace": "https://clinicaltrials.gov/study/NCT06887088",
-  "tipo_estudio": "ensayo"
+  "tipo_estudio": "ensayo",
+  "inicio": "2025-05"
  },
  {
   "eu_ct": "2025-521843-19-00",
@@ -701,7 +735,8 @@
   "intervencion": "Ifinatamab deruxtecán (I-DXd)",
   "estado": "abierto",
   "enlace": "https://clinicaltrials.gov/study/NCT06644781",
-  "tipo_estudio": "ensayo"
+  "tipo_estudio": "ensayo",
+  "inicio": "2025-03"
  },
  {
   "eu_ct": "2024-516909-23-00",
@@ -716,7 +751,8 @@
   "intervencion": "Subestudio 1b: sonesitatug vedotina + rilvegostomig + capecitabina",
   "estado": "abierto",
   "enlace": "https://clinicaltrials.gov/study/NCT07069712",
-  "tipo_estudio": "ensayo"
+  "tipo_estudio": "ensayo",
+  "inicio": "2025-07"
  },
  {
   "eu_ct": "2022-002840-29",
@@ -732,7 +768,8 @@
   "intervencion": "AZD0901 + capecitabina",
   "estado": "abierto",
   "enlace": "https://clinicaltrials.gov/study/NCT05702229",
-  "tipo_estudio": "ensayo"
+  "tipo_estudio": "ensayo",
+  "inicio": "2023-01"
  },
  {
   "eu_ct": "2024-519787-40-00",
@@ -747,7 +784,8 @@
   "intervencion": "Cohorte 1: sonesitatug vedotina + rilvegostomig/nivolumab + capecitabina o nivolumab + QT. Cohorte 2: sonesitatug vedotina + capecitabina o zolbetuximab + QT",
   "estado": "abierto",
   "enlace": "https://clinicaltrials.gov/study/NCT07431281",
-  "tipo_estudio": "ensayo"
+  "tipo_estudio": "ensayo",
+  "inicio": "2026-02"
  },
  {
   "eu_ct": "2025-524048-36-00",
@@ -777,7 +815,8 @@
   "intervencion": "Rilvegostomig + fluoropirimidina + trastuzumab deruxtecán vs trastuzumab + QT + pembrolizumab",
   "estado": "abierto",
   "enlace": "https://clinicaltrials.gov/study/NCT06764875",
-  "tipo_estudio": "ensayo"
+  "tipo_estudio": "ensayo",
+  "inicio": "2025-03"
  },
  {
   "id": "fruquitas",
@@ -801,7 +840,8 @@
   "intervencion": "Adyuvancia según perfil genético (guiada por biopsia líquida)",
   "estado": "abierto",
   "enlace": "https://clinicaltrials.gov/study/NCT06490536",
-  "tipo_estudio": "ensayo"
+  "tipo_estudio": "ensayo",
+  "inicio": "2024-10"
  },
  {
   "eu_ct": "2025-521587-35-00",
@@ -816,7 +856,8 @@
   "intervencion": "Ivonescimab + FOLFOX vs bevacizumab + FOLFOX",
   "estado": "abierto",
   "enlace": "https://clinicaltrials.gov/study/NCT07228832",
-  "tipo_estudio": "ensayo"
+  "tipo_estudio": "ensayo",
+  "inicio": "2025-11"
  },
  {
   "eu_ct": "2022-502352-31-00",
@@ -831,7 +872,8 @@
   "intervencion": "Sotorasib + panitumumab + FOLFIRI vs FOLFIRI ± bevacizumab",
   "estado": "abierto",
   "enlace": "https://clinicaltrials.gov/study/NCT06252649",
-  "tipo_estudio": "ensayo"
+  "tipo_estudio": "ensayo",
+  "inicio": "2024-07"
  },
  {
   "eu_ct": "2024-517232-22-00",
@@ -846,7 +888,8 @@
   "intervencion": "MK-1084 + cetuximab + mFOLFOX6 vs mFOLFOX6 ± bevacizumab",
   "estado": "abierto",
   "enlace": "https://clinicaltrials.gov/study/NCT06997497",
-  "tipo_estudio": "ensayo"
+  "tipo_estudio": "ensayo",
+  "inicio": "2025-07"
  },
  {
   "eu_ct": "2024-512981-33-00",
@@ -862,7 +905,8 @@
   "intervencion": "Telisotuzumab adizutecán",
   "estado": "abierto",
   "enlace": "https://clinicaltrials.gov/study/NCT06820463",
-  "tipo_estudio": "ensayo"
+  "tipo_estudio": "ensayo",
+  "inicio": "2025-04"
  },
  {
   "id": "mountaineer-03",
@@ -876,7 +920,8 @@
   "intervencion": "Tucatinib + trastuzumab + mFOLFOX6 vs mFOLFOX6 ± cetuximab o bevacizumab",
   "estado": "pausado",
   "enlace": "https://clinicaltrials.gov/study/NCT05253651",
-  "tipo_estudio": "ensayo"
+  "tipo_estudio": "ensayo",
+  "inicio": "2022-10"
  },
  {
   "eu_ct": "2024-519322-20-00",
@@ -890,7 +935,8 @@
   "intervencion": "Cetuximab + FOLFOX/FOLFIRI vs bevacizumab + FOLFOX/FOLFIRI",
   "estado": "abierto",
   "enlace": "https://clinicaltrials.gov/study/NCT07389265",
-  "tipo_estudio": "ensayo"
+  "tipo_estudio": "ensayo",
+  "inicio": "2025-10"
  },
  {
   "eu_ct": "2023-503643-34-00",
@@ -919,7 +965,8 @@
   "intervencion": "Quimioterapia estándar + bevacizumab ± INCA33890",
   "estado": "abierto",
   "enlace": "https://clinicaltrials.gov/study/NCT07284849",
-  "tipo_estudio": "ensayo"
+  "tipo_estudio": "ensayo",
+  "inicio": "2026-03"
  },
  {
   "eu_ct": "2023-508057-19-00",
@@ -934,7 +981,8 @@
   "intervencion": "Trastuzumab deruxtecán (T-DXd) + rilvegostomig vs tratamiento estándar",
   "estado": "abierto",
   "enlace": "https://clinicaltrials.gov/study/NCT06467357",
-  "tipo_estudio": "ensayo"
+  "tipo_estudio": "ensayo",
+  "inicio": "2024-08"
  },
  {
   "eu_ct": "2025-523085-24-00",
@@ -948,7 +996,8 @@
   "intervencion": "Rilvegostomig o durvalumab en combinación con quimioterapia",
   "estado": "abierto",
   "enlace": "https://clinicaltrials.gov/study/NCT07221253",
-  "tipo_estudio": "ensayo"
+  "tipo_estudio": "ensayo",
+  "inicio": "2025-12"
  },
  {
   "eu_ct": "2024-516233-12-00",
@@ -979,7 +1028,8 @@
   "intervencion": "INCB161734 con o sin quimioterapia",
   "estado": "abierto",
   "enlace": "https://clinicaltrials.gov/study/NCT07522073",
-  "tipo_estudio": "ensayo"
+  "tipo_estudio": "ensayo",
+  "inicio": "2026-04"
  },
  {
   "eu_ct": "2025-523684-38-00",
@@ -1008,7 +1058,8 @@
   "intervencion": "TACE vs atezolizumab + bevacizumab",
   "estado": "abierto",
   "enlace": "https://clinicaltrials.gov/study/NCT04803994",
-  "tipo_estudio": "ensayo"
+  "tipo_estudio": "ensayo",
+  "inicio": "2021-07"
  },
  {
   "eu_ct": "2024-518210-81-00",
@@ -1022,7 +1073,8 @@
   "intervencion": "Rilvegostomig + bevacizumab ± tremelimumab",
   "estado": "abierto",
   "enlace": "https://clinicaltrials.gov/study/NCT06921785",
-  "tipo_estudio": "ensayo"
+  "tipo_estudio": "ensayo",
+  "inicio": "2025-05"
  },
  {
   "eu_ct": "2025-521459-22-00",
@@ -1051,7 +1103,8 @@
   "intervencion": "Sacituzumab govitecán (anti-TROP2)",
   "estado": "abierto",
   "enlace": "https://clinicaltrials.gov/study/NCT06235216",
-  "tipo_estudio": "ensayo"
+  "tipo_estudio": "ensayo",
+  "inicio": "2024-09"
  },
  {
   "eu_ct": "2025-523869-22-00",
@@ -1067,7 +1120,8 @@
   "intervencion": "Obrixtamig + carboplatino y etopósido vs carboplatino y etopósido",
   "estado": "abierto",
   "enlace": "https://clinicaltrials.gov/study/NCT07544654",
-  "tipo_estudio": "ensayo"
+  "tipo_estudio": "ensayo",
+  "inicio": "2026-07"
  },
  {
   "eu_ct": "2025-521043-20-00",
@@ -1081,7 +1135,8 @@
   "intervencion": "Zanzalintinib vs everólimus",
   "estado": "abierto",
   "enlace": "https://clinicaltrials.gov/study/NCT06943755",
-  "tipo_estudio": "ensayo"
+  "tipo_estudio": "ensayo",
+  "inicio": "2025-07"
  },
  {
   "eu_ct": "2024-511534-12-00",
@@ -1099,7 +1154,8 @@
   "intervencion": "ART0380 + irinotecán",
   "estado": "abierto",
   "enlace": "https://clinicaltrials.gov/study/NCT04657068",
-  "tipo_estudio": "ensayo"
+  "tipo_estudio": "ensayo",
+  "inicio": "2021-01"
  },
  {
   "eu_ct": "2024-511534-12-00",
@@ -1117,7 +1173,8 @@
   "intervencion": "ART0380 + irinotecán",
   "estado": "abierto",
   "enlace": "https://clinicaltrials.gov/study/NCT04657068",
-  "tipo_estudio": "ensayo"
+  "tipo_estudio": "ensayo",
+  "inicio": "2021-01"
  },
  {
   "id": "retud",
@@ -1140,7 +1197,8 @@
   "intervencion": "Registro prospectivo y consecutivo",
   "estado": "abierto",
   "enlace": "https://clinicaltrials.gov/study/NCT03855592",
-  "tipo_estudio": "observacional"
+  "tipo_estudio": "observacional",
+  "inicio": "2018-07"
  },
  {
   "id": "proxima-1",

@@ -1281,6 +1281,14 @@ footer { margin-top:3rem; padding:2rem 16px; text-align:center; font-size:.85rem
     var body = el("div", "body");
     if (t.poblacion) { var p = el("p"); p.appendChild(el("span", "k", "Población: ")); p.appendChild(document.createTextNode(t.poblacion)); body.appendChild(p); }
     if (t.intervencion) { var q = el("p"); q.appendChild(el("span", "k", "Tratamiento: ")); q.appendChild(document.createTextNode(t.intervencion)); body.appendChild(q); }
+    var MES = ["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
+    if (t.inicio || t.n) {
+      var d = el("p"); var parts = [];
+      if (t.inicio) { var ym = String(t.inicio).split("-"); parts.push(["Inicio del estudio: ", (ym[1] ? MES[+ym[1] - 1] + " " : "") + ym[0]]); }
+      if (t.n) parts.push(["Tamaño muestral: ", "n = " + Number(t.n).toLocaleString("es-ES") + " participantes"]);
+      parts.forEach(function (x, i) { if (i) d.appendChild(document.createTextNode(" · ")); d.appendChild(el("span", "k", x[0])); d.appendChild(document.createTextNode(x[1])); });
+      body.appendChild(d);
+    }
     var links = [[t.enlace, "ClinicalTrials.gov"], [t.enlace_eu, "Registro europeo" + (t.eu_ct ? " (" + t.eu_ct + ")" : "")]].filter(function (l) { return l[0] && /^https?:\/\//.test(l[0]); });
     if (links.length) { var r = el("p"); r.appendChild(el("span", "k", "Registro: ")); links.forEach(function (l, i) { if (i) r.appendChild(document.createTextNode(" · ")); var a = el("a", null, l[1]); a.href = l[0]; a.rel = "noopener"; a.target = "_blank"; r.appendChild(a); }); body.appendChild(r); }
     if (!body.childNodes.length) body.appendChild(el("p", "k", "Consulta los detalles con la unidad."));
