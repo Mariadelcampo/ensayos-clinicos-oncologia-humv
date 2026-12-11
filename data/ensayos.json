@@ -129,58 +129,6 @@
   "tipo_estudio": "ensayo"
  },
  {
-  "id": "proxima-1",
-  "area": "Mama",
-  "subtipo": "Mama",
-  "contexto": "Adyuvancia (enfermedad precoz)",
-  "biomarcador": "RE+, HER2-",
-  "poblacion": "Cáncer de mama precoz RE+/HER2- de alto riesgo genómico y/o clínico",
-  "estado": "proxima_apertura",
-  "tipo_estudio": "ensayo"
- },
- {
-  "id": "proxima-2",
-  "area": "Mama",
-  "subtipo": "Mama",
-  "contexto": "Enfermedad precoz",
-  "fase": "Fase IIIb",
-  "biomarcador": "RE+, HER2-",
-  "poblacion": "Cáncer de mama precoz con receptor de estrógeno positivo y HER2 negativo",
-  "estado": "proxima_apertura",
-  "tipo_estudio": "ensayo"
- },
- {
-  "id": "proxima-3",
-  "area": "Mama",
-  "subtipo": "Mama",
-  "contexto": "Metastásico RE+/HER2+",
-  "fase": "Fase Ib/II",
-  "biomarcador": "RE+, HER2+",
-  "poblacion": "Cáncer de mama metastásico RE+/HER2+",
-  "estado": "proxima_apertura",
-  "tipo_estudio": "ensayo"
- },
- {
-  "id": "proxima-4",
-  "area": "Mama",
-  "subtipo": "Mama",
-  "contexto": "Metastásico HER2+ con enfermedad controlada",
-  "biomarcador": "HER2+",
-  "poblacion": "Cáncer de mama metastásico HER2+ con enfermedad controlada de forma mantenida",
-  "estado": "proxima_apertura",
-  "tipo_estudio": "ensayo"
- },
- {
-  "id": "proxima-5",
-  "area": "Mama",
-  "subtipo": "Mama",
-  "contexto": "Adyuvancia triple negativo con respuesta completa patológica",
-  "biomarcador": "Triple negativo",
-  "poblacion": "Cáncer de mama triple negativo precoz con respuesta completa patológica tras quimioterapia neoadyuvante + pembrolizumab",
-  "estado": "proxima_apertura",
-  "tipo_estudio": "ensayo"
- },
- {
   "eu_ct": "2023-509806-31-00",
   "enlace_eu": "https://euclinicaltrials.eu/search-for-clinical-trials/?lang=es&EUCT=2023-509806-31-00",
   "id": "r2810-onc-2268",
@@ -308,17 +256,6 @@
   "intervencion": "GSK5764227 8 mg/kg cada 3 semanas vs topotecán cada 3 semanas",
   "estado": "abierto",
   "enlace": "https://clinicaltrials.gov/study/NCT07099898",
-  "tipo_estudio": "ensayo"
- },
- {
-  "id": "proxima-6",
-  "area": "Pulmón",
-  "subtipo": "No microcítico",
-  "contexto": "2ª línea o posterior (tras platino e inmunoterapia)",
-  "fase": "Fase III",
-  "biomarcador": "KRAS G12D",
-  "poblacion": "Cáncer de pulmón no microcítico localmente avanzado irresecable o metastásico con mutación KRAS G12D que ha progresado durante o tras quimioterapia con platino e inhibidores de checkpoint",
-  "estado": "proxima_apertura",
   "tipo_estudio": "ensayo"
  },
  {
@@ -460,26 +397,6 @@
   "tipo_estudio": "ensayo"
  },
  {
-  "id": "proxima-7",
-  "area": "Genitourinario",
-  "subtipo": "Urotelial",
-  "contexto": "1ª línea",
-  "fase": "Fase III",
-  "poblacion": "Adultos con cáncer urotelial localmente avanzado o metastásico sin tratamiento previo",
-  "estado": "proxima_apertura",
-  "tipo_estudio": "ensayo"
- },
- {
-  "id": "proxima-8",
-  "area": "Genitourinario",
-  "subtipo": "Urotelial",
-  "contexto": "Previamente tratado",
-  "fase": "Fase III",
-  "poblacion": "Carcinoma urotelial localmente avanzado o metastásico previamente tratado",
-  "estado": "proxima_apertura",
-  "tipo_estudio": "ensayo"
- },
- {
   "eu_ct": "2024-517136-21-00",
   "enlace_eu": "https://euclinicaltrials.eu/search-for-clinical-trials/?lang=es&EUCT=2024-517136-21-00",
   "id": "litespark-033",
@@ -506,25 +423,6 @@
   "intervencion": "Casdatifán + cabozantinib vs placebo + cabozantinib",
   "estado": "abierto",
   "enlace": "https://clinicaltrials.gov/study/NCT07011719",
-  "tipo_estudio": "ensayo"
- },
- {
-  "id": "proxima-9",
-  "area": "Genitourinario",
-  "subtipo": "Renal",
-  "contexto": "1ª línea, tras inducción con nivolumab + ipilimumab",
-  "fase": "Fase II",
-  "poblacion": "Carcinoma renal metastásico sin respuesta completa tras inducción con nivolumab + ipilimumab",
-  "estado": "proxima_apertura",
-  "tipo_estudio": "ensayo"
- },
- {
-  "id": "proxima-10",
-  "area": "Genitourinario",
-  "subtipo": "Renal",
-  "contexto": "1ª línea",
-  "poblacion": "Pacientes con carcinoma renal metastásico en primera línea",
-  "estado": "proxima_apertura",
   "tipo_estudio": "ensayo"
  },
  {
@@ -591,53 +489,6 @@
   "poblacion": "Cáncer de próstata metastásico resistente a la castración, adenocarcinoma, tratado previamente con ARPI y taxanos, ECOG 0-1",
   "intervencion": "Risvutatug rezetecán vs tratamiento estándar",
   "estado": "abierto",
-  "tipo_estudio": "ensayo"
- },
- {
-  "id": "proxima-11",
-  "area": "Genitourinario",
-  "subtipo": "Próstata",
-  "contexto": "Metastásico hormonosensible de alto volumen",
-  "poblacion": "Cáncer de próstata metastásico hormonosensible de alto volumen",
-  "estado": "proxima_apertura",
-  "tipo_estudio": "ensayo"
- },
- {
-  "id": "proxima-12",
-  "area": "Genitourinario",
-  "subtipo": "Próstata",
-  "contexto": "Metastásico hormonosensible tratado previamente",
-  "poblacion": "Cáncer de próstata metastásico hormonosensible tratado previamente con docetaxel o con terapia dirigida a PSMA con lutecio-177, sin progresión y con PSA ≥ 0,2",
-  "estado": "proxima_apertura",
-  "tipo_estudio": "ensayo"
- },
- {
-  "id": "proxima-13",
-  "area": "Genitourinario",
-  "subtipo": "Próstata",
-  "contexto": "Resistente a la castración tras ARPI",
-  "fase": "Fase III",
-  "poblacion": "Cáncer de próstata metastásico resistente a la castración tratado previamente con un inhibidor de la vía del receptor androgénico (ARPI)",
-  "estado": "proxima_apertura",
-  "tipo_estudio": "ensayo"
- },
- {
-  "id": "proxima-14",
-  "area": "Genitourinario",
-  "subtipo": "Próstata",
-  "contexto": "Resistente a la castración sin quimioterapia previa",
-  "poblacion": "Cáncer de próstata metastásico resistente a moduladores de la vía de los andrógenos, sin quimioterapia previa",
-  "estado": "proxima_apertura",
-  "tipo_estudio": "ensayo"
- },
- {
-  "id": "proxima-15",
-  "area": "Genitourinario",
-  "subtipo": "Próstata",
-  "contexto": "Resistente a la castración",
-  "fase": "Fase I/II",
-  "poblacion": "Cáncer de próstata metastásico resistente a la castración",
-  "estado": "proxima_apertura",
   "tipo_estudio": "ensayo"
  },
  {
@@ -744,24 +595,6 @@
   "tipo_estudio": "ensayo"
  },
  {
-  "id": "proxima-16",
-  "area": "Cabeza y cuello",
-  "subtipo": "Carcinoma escamoso",
-  "contexto": "Localmente avanzado irresecable",
-  "poblacion": "Carcinoma de cabeza y cuello localmente avanzado irresecable",
-  "estado": "proxima_apertura",
-  "tipo_estudio": "ensayo"
- },
- {
-  "id": "proxima-17",
-  "area": "Cabeza y cuello",
-  "subtipo": "Carcinoma escamoso",
-  "contexto": "Perioperatorio (resecable localmente avanzado)",
-  "poblacion": "Carcinoma epidermoide de cabeza y cuello resecable localmente avanzado",
-  "estado": "proxima_apertura",
-  "tipo_estudio": "ensayo"
- },
- {
   "eu_ct": "2025-521919-39-00",
   "enlace_eu": "https://euclinicaltrials.eu/search-for-clinical-trials/?lang=es&EUCT=2025-521919-39-00",
   "id": "nivostream",
@@ -831,45 +664,6 @@
   "intervencion": "Encorafenib + binimetinib seguido de cemiplimab + fianlimab",
   "estado": "abierto",
   "enlace": "https://clinicaltrials.gov/study/NCT06887088",
-  "tipo_estudio": "ensayo"
- },
- {
-  "id": "proxima-18",
-  "area": "Melanoma y piel",
-  "subtipo": "Melanoma",
-  "contexto": "Adyuvancia (resecado estadio II o III)",
-  "fase": "Fase I",
-  "poblacion": "Melanoma resecado estadio II o III",
-  "estado": "proxima_apertura",
-  "tipo_estudio": "ensayo"
- },
- {
-  "id": "proxima-19",
-  "area": "Fase I / tumores sólidos",
-  "subtipo": "Tumores sólidos",
-  "contexto": "Avanzado / metastásico",
-  "fase": "Fase II",
-  "poblacion": "Tumores sólidos avanzados o metastásicos",
-  "estado": "proxima_apertura",
-  "tipo_estudio": "ensayo"
- },
- {
-  "id": "proxima-20",
-  "area": "Melanoma y piel",
-  "subtipo": "Melanoma cutáneo",
-  "contexto": "Adyuvancia (estadios IIB-C, III y IV)",
-  "poblacion": "Melanoma cutáneo resecado en estadios IIB-C, III y IV",
-  "estado": "proxima_apertura",
-  "tipo_estudio": "ensayo"
- },
- {
-  "id": "proxima-21",
-  "area": "Cabeza y cuello",
-  "subtipo": "Carcinoma escamoso",
-  "contexto": "1ª línea recurrente o metastásico",
-  "fase": "Fase III",
-  "poblacion": "Carcinoma escamoso de cabeza y cuello recurrente o metastásico en primera línea",
-  "estado": "proxima_apertura",
   "tipo_estudio": "ensayo"
  },
  {
@@ -986,26 +780,6 @@
   "poblacion": "Adenocarcinoma esofagogástrico metastásico",
   "intervencion": "Trifluridina/tipiracilo + fruquintinib vs trifluridina/tipiracilo",
   "estado": "abierto",
-  "tipo_estudio": "ensayo"
- },
- {
-  "id": "proxima-22",
-  "area": "Digestivo",
-  "subtipo": "Digestivo (varios)",
-  "contexto": "Avanzado",
-  "fase": "Fase II",
-  "poblacion": "Cáncer digestivo avanzado",
-  "estado": "proxima_apertura",
-  "tipo_estudio": "ensayo"
- },
- {
-  "id": "proxima-23",
-  "area": "Digestivo",
-  "subtipo": "Gástrico",
-  "contexto": "1ª línea HER2+",
-  "biomarcador": "HER2+",
-  "poblacion": "Cáncer gástrico o de la unión gastroesofágica localmente avanzado irresecable o metastásico HER2+ sin tratamiento sistémico previo",
-  "estado": "proxima_apertura",
   "tipo_estudio": "ensayo"
  },
  {
@@ -1139,50 +913,6 @@
   "tipo_estudio": "ensayo"
  },
  {
-  "id": "proxima-24",
-  "area": "Digestivo",
-  "subtipo": "Colorrectal",
-  "contexto": "1ª línea, RAS/BRAF wt, colon izquierdo",
-  "fase": "Fase III",
-  "biomarcador": "RAS/BRAF wt",
-  "poblacion": "Cáncer colorrectal izquierdo irresecable o metastásico RAS y BRAF no mutado",
-  "estado": "proxima_apertura",
-  "tipo_estudio": "ensayo"
- },
- {
-  "id": "proxima-25",
-  "area": "Digestivo",
-  "subtipo": "Colorrectal",
-  "contexto": "KRAS G12C",
-  "fase": "Fase II",
-  "biomarcador": "KRAS G12C",
-  "poblacion": "Cáncer colorrectal localmente avanzado irresecable o metastásico con mutación KRAS G12C",
-  "estado": "proxima_apertura",
-  "tipo_estudio": "ensayo"
- },
- {
-  "id": "proxima-26",
-  "area": "Digestivo",
-  "subtipo": "Colorrectal",
-  "contexto": "Neoadyuvancia, colon estadio II alto riesgo o III",
-  "fase": "Fase III",
-  "biomarcador": "No MSI-H/dMMR",
-  "poblacion": "Cáncer de colon no MSI-H/dMMR en estadio II de alto riesgo o estadio III no tratado previamente",
-  "estado": "proxima_apertura",
-  "tipo_estudio": "ensayo"
- },
- {
-  "id": "proxima-27",
-  "area": "Digestivo",
-  "subtipo": "Colorrectal",
-  "contexto": "Perioperatorio, colon localmente avanzado",
-  "fase": "Fase III",
-  "biomarcador": "AREG/EREG alto, RAS/BRAF wt, pMMR",
-  "poblacion": "Cáncer de colon localmente avanzado AREG/EREG alto, RAS/BRAF no mutado y pMMR",
-  "estado": "proxima_apertura",
-  "tipo_estudio": "ensayo"
- },
- {
   "eu_ct": "2023-508057-19-00",
   "enlace_eu": "https://euclinicaltrials.eu/search-for-clinical-trials/?lang=es&EUCT=2023-508057-19-00",
   "id": "destiny-biliary",
@@ -1209,16 +939,6 @@
   "intervencion": "Rilvegostomig o durvalumab en combinación con quimioterapia",
   "estado": "abierto",
   "enlace": "https://clinicaltrials.gov/study/NCT07221253",
-  "tipo_estudio": "ensayo"
- },
- {
-  "id": "proxima-28",
-  "area": "Digestivo",
-  "subtipo": "Vías biliares",
-  "contexto": "Adyuvancia",
-  "fase": "Fase III",
-  "poblacion": "Cáncer de vías biliares",
-  "estado": "proxima_apertura",
   "tipo_estudio": "ensayo"
  },
  {
@@ -1388,17 +1108,6 @@
   "tipo_estudio": "ensayo"
  },
  {
-  "id": "proxima-29",
-  "area": "Fase I / tumores sólidos",
-  "subtipo": "Tumores sólidos MSI-H/dMMR",
-  "contexto": "Avanzado",
-  "fase": "Fase I/Ib",
-  "biomarcador": "MSI-H/dMMR",
-  "poblacion": "Tumores sólidos con inestabilidad de microsatélites alta (MSI-H) o deficiencia de reparación de errores de emparejamiento (dMMR)",
-  "estado": "proxima_apertura",
-  "tipo_estudio": "ensayo"
- },
- {
   "id": "retud",
   "nombre": "RETUD",
   "area": "Digestivo",
@@ -1420,5 +1129,385 @@
   "estado": "abierto",
   "enlace": "https://clinicaltrials.gov/study/NCT03855592",
   "tipo_estudio": "observacional"
+ },
+ {
+  "id": "proxima-1",
+  "area": "Cabeza y cuello",
+  "subtipo": "Carcinoma escamoso",
+  "contexto": "Localmente avanzado irresecable",
+  "poblacion": "Carcinoma de cabeza y cuello localmente avanzado irresecable",
+  "estado": "proxima_apertura",
+  "tipo_estudio": "ensayo"
+ },
+ {
+  "id": "proxima-2",
+  "area": "Cabeza y cuello",
+  "subtipo": "Carcinoma escamoso",
+  "contexto": "Perioperatorio (resecable localmente avanzado)",
+  "poblacion": "Carcinoma epidermoide de cabeza y cuello resecable localmente avanzado",
+  "estado": "proxima_apertura",
+  "tipo_estudio": "ensayo"
+ },
+ {
+  "id": "proxima-3",
+  "area": "Cabeza y cuello",
+  "subtipo": "Carcinoma escamoso",
+  "contexto": "1ª línea recurrente o metastásico",
+  "fase": "Fase III",
+  "poblacion": "Carcinoma escamoso de cabeza y cuello recurrente o metastásico en primera línea",
+  "estado": "proxima_apertura",
+  "tipo_estudio": "ensayo"
+ },
+ {
+  "id": "proxima-4",
+  "area": "Digestivo",
+  "subtipo": "Colorrectal",
+  "contexto": "1ª línea, colon derecho, RAS no mutado y AREG/EREG alto",
+  "fase": "Fase IV",
+  "biomarcador": "RAS wt, AREG/EREG alto",
+  "poblacion": "Cáncer colorrectal avanzado de localización derecha, RAS no mutado y con expresión alta de AREG/EREG",
+  "estado": "proxima_apertura",
+  "tipo_estudio": "ensayo"
+ },
+ {
+  "id": "proxima-5",
+  "area": "Digestivo",
+  "subtipo": "Colorrectal",
+  "contexto": "Neoadyuvancia, colon estadio II alto riesgo o III",
+  "fase": "Fase III",
+  "biomarcador": "No MSI-H/dMMR",
+  "poblacion": "Cáncer de colon no MSI-H/dMMR en estadio II de alto riesgo o estadio III no tratado previamente",
+  "estado": "proxima_apertura",
+  "tipo_estudio": "ensayo"
+ },
+ {
+  "id": "proxima-6",
+  "area": "Digestivo",
+  "subtipo": "Colorrectal",
+  "contexto": "1ª línea, RAS/BRAF wt, colon izquierdo",
+  "fase": "Fase III",
+  "biomarcador": "RAS/BRAF wt",
+  "poblacion": "Cáncer colorrectal izquierdo irresecable o metastásico RAS y BRAF no mutado",
+  "estado": "proxima_apertura",
+  "tipo_estudio": "ensayo"
+ },
+ {
+  "id": "proxima-7",
+  "area": "Digestivo",
+  "subtipo": "Digestivo (varios)",
+  "contexto": "Avanzado",
+  "fase": "Fase II",
+  "poblacion": "Cáncer digestivo avanzado",
+  "estado": "proxima_apertura",
+  "tipo_estudio": "ensayo"
+ },
+ {
+  "id": "proxima-8",
+  "area": "Digestivo",
+  "subtipo": "Gástrico",
+  "contexto": "1ª línea HER2+",
+  "biomarcador": "HER2+",
+  "poblacion": "Cáncer gástrico o de la unión gastroesofágica localmente avanzado irresecable o metastásico HER2+ sin tratamiento sistémico previo",
+  "estado": "proxima_apertura",
+  "tipo_estudio": "ensayo"
+ },
+ {
+  "id": "proxima-9",
+  "area": "Digestivo",
+  "subtipo": "Colorrectal",
+  "contexto": "KRAS G12C",
+  "fase": "Fase II",
+  "biomarcador": "KRAS G12C",
+  "poblacion": "Cáncer colorrectal localmente avanzado irresecable o metastásico con mutación KRAS G12C",
+  "estado": "proxima_apertura",
+  "tipo_estudio": "ensayo"
+ },
+ {
+  "id": "proxima-10",
+  "area": "Digestivo",
+  "subtipo": "Colorrectal",
+  "contexto": "1ª línea, KRAS G12D",
+  "fase": "Fase III",
+  "biomarcador": "KRAS G12D",
+  "poblacion": "Cáncer colorrectal metastásico con mutación KRAS G12D",
+  "estado": "proxima_apertura",
+  "tipo_estudio": "ensayo"
+ },
+ {
+  "id": "proxima-11",
+  "area": "Fase I / tumores sólidos",
+  "subtipo": "Tumores MSI-H/dMMR",
+  "contexto": "Avanzado",
+  "fase": "Fase I/Ib",
+  "biomarcador": "MSI-H/dMMR",
+  "poblacion": "Tumores sólidos con inestabilidad de microsatélites alta (MSI-H) o deficiencia de reparación de errores de emparejamiento (dMMR)",
+  "estado": "proxima_apertura",
+  "tipo_estudio": "ensayo"
+ },
+ {
+  "id": "proxima-12",
+  "area": "Fase I / tumores sólidos",
+  "subtipo": "Tumores sólidos",
+  "contexto": "Avanzado / metastásico",
+  "fase": "Fase II",
+  "poblacion": "Tumores sólidos avanzados o metastásicos",
+  "estado": "proxima_apertura",
+  "tipo_estudio": "ensayo"
+ },
+ {
+  "id": "proxima-13",
+  "area": "Genitourinario",
+  "subtipo": "Próstata",
+  "contexto": "Resistente a la castración",
+  "fase": "Fase I/II",
+  "poblacion": "Cáncer de próstata metastásico resistente a la castración",
+  "estado": "proxima_apertura",
+  "tipo_estudio": "ensayo"
+ },
+ {
+  "id": "proxima-14",
+  "area": "Genitourinario",
+  "subtipo": "Próstata",
+  "contexto": "Resistente a la castración sin quimioterapia previa",
+  "poblacion": "Cáncer de próstata metastásico resistente a moduladores de la vía de los andrógenos, sin quimioterapia previa",
+  "estado": "proxima_apertura",
+  "tipo_estudio": "ensayo"
+ },
+ {
+  "id": "proxima-15",
+  "area": "Genitourinario",
+  "subtipo": "Próstata",
+  "contexto": "Metastásico hormonosensible tratado previamente",
+  "poblacion": "Cáncer de próstata metastásico hormonosensible tratado previamente con docetaxel o con terapia dirigida a PSMA con lutecio-177, sin progresión y con PSA ≥ 0,2",
+  "estado": "proxima_apertura",
+  "tipo_estudio": "ensayo"
+ },
+ {
+  "id": "proxima-16",
+  "area": "Genitourinario",
+  "subtipo": "Próstata",
+  "contexto": "Resistente a la castración tras ARPI",
+  "fase": "Fase III",
+  "poblacion": "Cáncer de próstata metastásico resistente a la castración tratado previamente con un inhibidor de la vía del receptor androgénico (ARPI)",
+  "estado": "proxima_apertura",
+  "tipo_estudio": "ensayo"
+ },
+ {
+  "id": "proxima-17",
+  "area": "Genitourinario",
+  "subtipo": "Próstata",
+  "contexto": "Metastásico hormonosensible de alto volumen",
+  "poblacion": "Cáncer de próstata metastásico hormonosensible de alto volumen",
+  "estado": "proxima_apertura",
+  "tipo_estudio": "ensayo"
+ },
+ {
+  "id": "proxima-18",
+  "area": "Genitourinario",
+  "subtipo": "Renal",
+  "contexto": "1ª línea, tras inducción con nivolumab + ipilimumab",
+  "fase": "Fase II",
+  "poblacion": "Carcinoma renal metastásico sin respuesta completa tras inducción con nivolumab + ipilimumab",
+  "estado": "proxima_apertura",
+  "tipo_estudio": "ensayo"
+ },
+ {
+  "id": "proxima-19",
+  "area": "Genitourinario",
+  "subtipo": "Renal",
+  "contexto": "1ª línea",
+  "poblacion": "Pacientes con carcinoma renal metastásico en primera línea",
+  "estado": "proxima_apertura",
+  "tipo_estudio": "ensayo"
+ },
+ {
+  "id": "proxima-20",
+  "area": "Genitourinario",
+  "subtipo": "Urotelial",
+  "contexto": "1ª línea",
+  "fase": "Fase III",
+  "poblacion": "Adultos con cáncer urotelial localmente avanzado o metastásico sin tratamiento previo",
+  "estado": "proxima_apertura",
+  "tipo_estudio": "ensayo"
+ },
+ {
+  "id": "proxima-21",
+  "area": "Genitourinario",
+  "subtipo": "Urotelial",
+  "contexto": "Previamente tratado",
+  "fase": "Fase III",
+  "poblacion": "Carcinoma urotelial localmente avanzado o metastásico previamente tratado",
+  "estado": "proxima_apertura",
+  "tipo_estudio": "ensayo"
+ },
+ {
+  "id": "proxima-22",
+  "area": "Mama",
+  "subtipo": "Mama",
+  "contexto": "Adyuvancia (enfermedad precoz)",
+  "biomarcador": "RE+, HER2-",
+  "poblacion": "Cáncer de mama precoz RE+/HER2- de alto riesgo genómico y/o clínico",
+  "estado": "proxima_apertura",
+  "tipo_estudio": "ensayo"
+ },
+ {
+  "id": "proxima-23",
+  "area": "Mama",
+  "subtipo": "Mama",
+  "contexto": "Adyuvancia triple negativo con respuesta completa patológica",
+  "biomarcador": "Triple negativo",
+  "poblacion": "Cáncer de mama triple negativo precoz con respuesta completa patológica tras quimioterapia neoadyuvante + pembrolizumab",
+  "estado": "proxima_apertura",
+  "tipo_estudio": "ensayo"
+ },
+ {
+  "id": "proxima-24",
+  "area": "Mama",
+  "subtipo": "Mama",
+  "contexto": "Metastásico RE+/HER2+",
+  "fase": "Fase Ib/II",
+  "biomarcador": "RE+, HER2+",
+  "poblacion": "Cáncer de mama metastásico RE+/HER2+",
+  "estado": "proxima_apertura",
+  "tipo_estudio": "ensayo"
+ },
+ {
+  "id": "proxima-25",
+  "area": "Mama",
+  "subtipo": "Mama",
+  "contexto": "Metastásico HER2+ con enfermedad controlada",
+  "biomarcador": "HER2+",
+  "poblacion": "Cáncer de mama metastásico HER2+ con enfermedad controlada de forma mantenida",
+  "estado": "proxima_apertura",
+  "tipo_estudio": "ensayo"
+ },
+ {
+  "id": "proxima-26",
+  "area": "Mama",
+  "subtipo": "Mama",
+  "contexto": "Enfermedad precoz",
+  "fase": "Fase IIIb",
+  "biomarcador": "RE+, HER2-",
+  "poblacion": "Cáncer de mama precoz con receptor de estrógeno positivo y HER2 negativo",
+  "estado": "proxima_apertura",
+  "tipo_estudio": "ensayo"
+ },
+ {
+  "id": "proxima-27",
+  "area": "Melanoma y piel",
+  "subtipo": "Melanoma",
+  "contexto": "Adyuvancia (resecado estadio II o III)",
+  "fase": "Fase I",
+  "poblacion": "Melanoma resecado estadio II o III",
+  "estado": "proxima_apertura",
+  "tipo_estudio": "ensayo"
+ },
+ {
+  "id": "proxima-28",
+  "area": "Melanoma y piel",
+  "subtipo": "Melanoma cutáneo",
+  "contexto": "Adyuvancia (estadios IIB-C, III y IV)",
+  "poblacion": "Melanoma cutáneo resecado en estadios IIB-C, III y IV",
+  "estado": "proxima_apertura",
+  "tipo_estudio": "ensayo"
+ },
+ {
+  "id": "proxima-29",
+  "area": "Pulmón",
+  "subtipo": "No microcítico",
+  "contexto": "2ª línea o posterior (tras platino e inmunoterapia)",
+  "fase": "Fase III",
+  "biomarcador": "KRAS G12D",
+  "poblacion": "Cáncer de pulmón no microcítico localmente avanzado irresecable o metastásico con mutación KRAS G12D que ha progresado durante o tras quimioterapia con platino e inhibidores de checkpoint",
+  "estado": "proxima_apertura",
+  "tipo_estudio": "ensayo"
+ },
+ {
+  "id": "proxima-30",
+  "area": "Digestivo",
+  "subtipo": "Colorrectal",
+  "contexto": "Perioperatorio, colon localmente avanzado",
+  "fase": "Fase III",
+  "biomarcador": "AREG/EREG alto, RAS/BRAF wt, pMMR",
+  "poblacion": "Cáncer de colon localmente avanzado AREG/EREG alto, RAS/BRAF no mutado y pMMR",
+  "estado": "proxima_apertura",
+  "tipo_estudio": "ensayo"
+ },
+ {
+  "id": "proxima-31",
+  "area": "Digestivo",
+  "subtipo": "Vías biliares",
+  "contexto": "Adyuvancia",
+  "fase": "Fase III",
+  "poblacion": "Cáncer de vías biliares",
+  "estado": "proxima_apertura",
+  "tipo_estudio": "ensayo"
+ },
+ {
+  "id": "proxima-32",
+  "area": "Digestivo",
+  "subtipo": "Gástrico",
+  "contexto": "Avanzado",
+  "fase": "Fase II",
+  "biomarcador": "HER2-",
+  "poblacion": "Cáncer gástrico o de la unión gastroesofágica avanzado HER2 negativo",
+  "estado": "proxima_apertura",
+  "tipo_estudio": "ensayo"
+ },
+ {
+  "id": "proxima-33",
+  "area": "Digestivo",
+  "subtipo": "Esofagogástrico",
+  "contexto": "Avanzado",
+  "fase": "Fase III",
+  "poblacion": "Cáncer gástrico o de la unión gastroesofágica avanzado",
+  "estado": "proxima_apertura",
+  "tipo_estudio": "ensayo"
+ },
+ {
+  "id": "proxima-34",
+  "area": "Digestivo",
+  "fase": "Fase I/Ib",
+  "estado": "proxima_apertura",
+  "tipo_estudio": "ensayo"
+ },
+ {
+  "id": "proxima-35",
+  "area": "Genitourinario",
+  "subtipo": "Urotelial",
+  "contexto": "Tras inmunoterapia anti-PD-(L)1",
+  "fase": "Fase III",
+  "biomarcador": "HER2+",
+  "poblacion": "Cáncer urotelial metastásico con expresión de HER2 que ha progresado tras inmunoterapia anti-PD-(L)1",
+  "estado": "proxima_apertura",
+  "tipo_estudio": "ensayo"
+ },
+ {
+  "id": "proxima-36",
+  "area": "Genitourinario",
+  "subtipo": "Próstata",
+  "contexto": "Avanzado, con progresión al tratamiento previo",
+  "fase": "Fase I/II",
+  "poblacion": "Cáncer de próstata avanzado o metastásico con progresión al tratamiento previo",
+  "estado": "proxima_apertura",
+  "tipo_estudio": "ensayo"
+ },
+ {
+  "id": "proxima-37",
+  "area": "Pulmón",
+  "subtipo": "Microcítico",
+  "contexto": "2ª o 3ª línea (tras platino e inmunoterapia)",
+  "fase": "Fase II",
+  "poblacion": "Cáncer de pulmón microcítico que ha progresado tras hasta dos líneas, incluidas quimioterapia con platino e inmunoterapia",
+  "estado": "proxima_apertura",
+  "tipo_estudio": "ensayo"
+ },
+ {
+  "id": "proxima-38",
+  "area": "Mama",
+  "subtipo": "Mama",
+  "fase": "Fase II",
+  "estado": "proxima_apertura",
+  "tipo_estudio": "ensayo"
  }
 ]
