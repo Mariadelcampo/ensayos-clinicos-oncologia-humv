@@ -11,8 +11,9 @@
   "estado": "abierto",
   "enlace": "https://clinicaltrials.gov/study/NCT05306041",
   "tipo_estudio": "ensayo",
-  "inicio": "2023-01",
-  "n": 170
+  "inicio": "2023-01-02",
+  "n": 170,
+  "n_tipo": "Estimated"
  },
  {
   "eu_ct": "2025-520582-51-00",
@@ -28,8 +29,9 @@
   "estado": "abierto",
   "enlace": "https://clinicaltrials.gov/study/NCT07060807",
   "tipo_estudio": "ensayo",
-  "inicio": "2025-07",
-  "n": 1000
+  "inicio": "2025-07-21",
+  "n": 1000,
+  "n_tipo": "Estimated"
  },
  {
   "eu_ct": "2026-525328-10-00",
@@ -59,8 +61,9 @@
   "estado": "abierto",
   "tipo_estudio": "ensayo",
   "enlace": "https://clinicaltrials.gov/study/NCT06382948",
-  "inicio": "2024-12",
-  "n": 300
+  "inicio": "2024-12-05",
+  "n": 300,
+  "n_tipo": "Estimated"
  },
  {
   "eu_ct": "2025-521805-41-00",
@@ -76,8 +79,9 @@
   "estado": "abierto",
   "enlace": "https://clinicaltrials.gov/study/NCT07371585",
   "tipo_estudio": "ensayo",
-  "inicio": "2026-02",
-  "n": 300
+  "inicio": "2026-02-18",
+  "n": 300,
+  "n_tipo": "Estimated"
  },
  {
   "eu_ct": "2025-524613-89-00",
@@ -108,8 +112,9 @@
   "estado": "abierto",
   "enlace": "https://clinicaltrials.gov/study/NCT05633654",
   "tipo_estudio": "ensayo",
-  "inicio": "2022-12",
-  "n": 1514
+  "inicio": "2022-12-12",
+  "n": 1514,
+  "n_tipo": "Estimated"
  },
  {
   "id": "nooleta",
@@ -123,8 +128,9 @@
   "estado": "abierto",
   "enlace": "https://clinicaltrials.gov/study/NCT07237256",
   "tipo_estudio": "ensayo",
-  "inicio": "2025-12",
-  "n": 3902
+  "inicio": "2025-12-18",
+  "n": 3902,
+  "n_tipo": "Estimated"
  },
  {
   "eu_ct": "2023-503675-24-00",
@@ -140,8 +146,9 @@
   "estado": "abierto",
   "enlace": "https://clinicaltrials.gov/study/NCT06103864",
   "tipo_estudio": "ensayo",
-  "inicio": "2023-11",
-  "n": 625
+  "inicio": "2023-11-23",
+  "n": 625,
+  "n_tipo": "Estimated"
  },
  {
   "eu_ct": "2023-509806-31-00",
@@ -156,8 +163,9 @@
   "estado": "pausado",
   "enlace": "https://clinicaltrials.gov/study/NCT06465329",
   "tipo_estudio": "ensayo",
-  "inicio": "2024-11",
-  "n": 184
+  "inicio": "2024-11-18",
+  "n": 184,
+  "n_tipo": ""
  },
  {
   "eu_ct": "2022-501863-41-00",
@@ -173,8 +181,9 @@
   "estado": "abierto",
   "enlace": "https://clinicaltrials.gov/study/NCT05920356",
   "tipo_estudio": "ensayo",
-  "inicio": "2023-11",
-  "n": 750
+  "inicio": "2023-11-16",
+  "n": 750,
+  "n_tipo": "Estimated"
  },
  {
   "id": "m24-536",
@@ -188,8 +197,9 @@
   "estado": "abierto",
   "enlace": "https://clinicaltrials.gov/study/NCT06772623",
   "tipo_estudio": "ensayo",
-  "inicio": "2025-03",
-  "n": 252
+  "inicio": "2025-03-06",
+  "n": 252,
+  "n_tipo": "Estimated"
  },
  {
   "eu_ct": "2024-518365-10-00",
@@ -205,8 +215,9 @@
   "estado": "abierto",
   "enlace": "https://clinicaltrials.gov/study/NCT06793215",
   "tipo_estudio": "ensayo",
-  "inicio": "2025-10",
-  "n": 600
+  "inicio": "2025-10-24",
+  "n": 600,
+  "n_tipo": "Estimated"
  },
  {
   "eu_ct": "2024-516792-32-00",
@@ -222,8 +233,9 @@
   "estado": "abierto",
   "enlace": "https://clinicaltrials.gov/study/NCT07098988",
   "tipo_estudio": "ensayo",
-  "inicio": "2025-08",
-  "n": 107
+  "inicio": "2025-08-01",
+  "n": 107,
+  "n_tipo": "Estimated"
  },
  {
   "eu_ct": "2024-518629-14-00",
@@ -239,8 +251,9 @@
   "estado": "abierto",
   "enlace": "https://clinicaltrials.gov/study/NCT06767514",
   "tipo_estudio": "ensayo",
-  "inicio": "2025-02",
-  "n": 780
+  "inicio": "2025-02-27",
+  "n": 780,
+  "n_tipo": "Estimated"
  },
  {
   "eu_ct": "2024-515764-31-00",
@@ -256,8 +269,9 @@
   "estado": "abierto",
   "tipo_estudio": "ensayo",
   "enlace": "https://clinicaltrials.gov/study/NCT06712316",
-  "inicio": "2025-01",
-  "n": 1580
+  "inicio": "2025-01-07",
+  "n": 1580,
+  "n_tipo": "Estimated"
  },
  {
   "eu_ct": "2025-524843-11-00",
@@ -273,8 +287,9 @@
   "estado": "abierto",
   "enlace": "https://clinicaltrials.gov/study/NCT07098338",
   "tipo_estudio": "ensayo",
-  "inicio": "2025-08",
-  "n": 278
+  "inicio": "2025-08-07",
+  "n": 278,
+  "n_tipo": "Estimated"
  },
  {
   "eu_ct": "2025-521627-78-00",
@@ -289,8 +304,9 @@
   "estado": "abierto",
   "enlace": "https://clinicaltrials.gov/study/NCT07099898",
   "tipo_estudio": "ensayo",
-  "inicio": "2025-08",
-  "n": 420
+  "inicio": "2025-08-11",
+  "n": 420,
+  "n_tipo": "Estimated"
  },
  {
   "eu_ct": "2025-521606-18-00",
@@ -307,8 +323,9 @@
   "estado": "abierto",
   "enlace": "https://clinicaltrials.gov/study/NCT07059845",
   "tipo_estudio": "ensayo",
-  "inicio": "2025-11",
-  "n": 400
+  "inicio": "2025-11-13",
+  "n": 400,
+  "n_tipo": "Estimated"
  },
  {
   "eu_ct": "2025-525030-57-00",
@@ -323,8 +340,9 @@
   "estado": "abierto",
   "enlace": "https://clinicaltrials.gov/study/NCT07720284",
   "tipo_estudio": "ensayo",
-  "inicio": "2026-07",
-  "n": 915
+  "inicio": "2026-07-16",
+  "n": 915,
+  "n_tipo": "Estimated"
  },
  {
   "id": "harmoni-gu1",
@@ -338,8 +356,9 @@
   "estado": "abierto",
   "tipo_estudio": "ensayo",
   "enlace": "https://clinicaltrials.gov/study/NCT07815665",
-  "inicio": "2026-10",
-  "n": 800
+  "inicio": "2026-10-19",
+  "n": 800,
+  "n_tipo": "Estimated"
  },
  {
   "eu_ct": "2025-523523-21-00",
@@ -356,8 +375,9 @@
   "estado": "abierto",
   "enlace": "https://clinicaltrials.gov/study/NCT07421700",
   "tipo_estudio": "ensayo",
-  "inicio": "2026-03",
-  "n": 132
+  "inicio": "2026-03-11",
+  "n": 132,
+  "n_tipo": "Estimated"
  },
  {
   "eu_ct": "2025-522855-25-00",
@@ -373,8 +393,9 @@
   "estado": "abierto",
   "enlace": "https://clinicaltrials.gov/study/NCT07218380",
   "tipo_estudio": "ensayo",
-  "inicio": "2025-12",
-  "n": 450
+  "inicio": "2025-12-12",
+  "n": 450,
+  "n_tipo": "Estimated"
  },
  {
   "eu_ct": "2025-523523-21-00",
@@ -391,8 +412,9 @@
   "estado": "abierto",
   "enlace": "https://clinicaltrials.gov/study/NCT07421700",
   "tipo_estudio": "ensayo",
-  "inicio": "2026-03",
-  "n": 132
+  "inicio": "2026-03-11",
+  "n": 132,
+  "n_tipo": "Estimated"
  },
  {
   "eu_ct": "2024-520014-22-00",
@@ -408,8 +430,9 @@
   "estado": "abierto",
   "enlace": "https://clinicaltrials.gov/study/NCT07419295",
   "tipo_estudio": "ensayo",
-  "inicio": "2026-04",
-  "n": 590
+  "inicio": "2026-04-23",
+  "n": 590,
+  "n_tipo": "Estimated"
  },
  {
   "eu_ct": "2022-502755-59-00",
@@ -427,8 +450,9 @@
   "estado": "abierto",
   "enlace": "https://clinicaltrials.gov/study/NCT05614739",
   "tipo_estudio": "ensayo",
-  "inicio": "2023-01",
-  "n": 677
+  "inicio": "2023-01-12",
+  "n": 677,
+  "n_tipo": "Estimated"
  },
  {
   "eu_ct": "2022-502755-59-00",
@@ -446,8 +470,9 @@
   "estado": "abierto",
   "enlace": "https://clinicaltrials.gov/study/NCT05614739",
   "tipo_estudio": "ensayo",
-  "inicio": "2023-01",
-  "n": 677
+  "inicio": "2023-01-12",
+  "n": 677,
+  "n_tipo": "Estimated"
  },
  {
   "eu_ct": "2024-517136-21-00",
@@ -463,8 +488,9 @@
   "estado": "abierto",
   "enlace": "https://clinicaltrials.gov/study/NCT07227402",
   "tipo_estudio": "ensayo",
-  "inicio": "2025-11",
-  "n": 904
+  "inicio": "2025-11-26",
+  "n": 904,
+  "n_tipo": "Estimated"
  },
  {
   "eu_ct": "2024-515023-11-00",
@@ -479,8 +505,9 @@
   "estado": "abierto",
   "enlace": "https://clinicaltrials.gov/study/NCT07011719",
   "tipo_estudio": "ensayo",
-  "inicio": "2025-09",
-  "n": 720
+  "inicio": "2025-09-08",
+  "n": 720,
+  "n_tipo": "Estimated"
  },
  {
   "eu_ct": "2025-524408-30-00",
@@ -495,8 +522,9 @@
   "estado": "abierto",
   "enlace": "https://clinicaltrials.gov/study/NCT07333066",
   "tipo_estudio": "ensayo",
-  "inicio": "2026-06",
-  "n": 320
+  "inicio": "2026-06-05",
+  "n": 320,
+  "n_tipo": "Estimated"
  },
  {
   "id": "team-pc",
@@ -509,8 +537,9 @@
   "estado": "abierto",
   "enlace": "https://clinicaltrials.gov/study/NCT06582628",
   "tipo_estudio": "ensayo",
-  "inicio": "2024-07",
-  "n": 78
+  "inicio": "2024-07-05",
+  "n": 78,
+  "n_tipo": "Estimated"
  },
  {
   "eu_ct": "2024-517423-40-00",
@@ -525,8 +554,9 @@
   "estado": "abierto",
   "enlace": "https://clinicaltrials.gov/study/NCT06925737",
   "tipo_estudio": "ensayo",
-  "inicio": "2025-05",
-  "n": 1440
+  "inicio": "2025-05-13",
+  "n": 1440,
+  "n_tipo": "Estimated"
  },
  {
   "eu_ct": "2023-506817-23-00",
@@ -554,8 +584,9 @@
   "estado": "abierto",
   "tipo_estudio": "ensayo",
   "enlace": "https://clinicaltrials.gov/study/NCT07802704",
-  "inicio": "2026-09",
-  "n": 684
+  "inicio": "2026-09-01",
+  "n": 684,
+  "n_tipo": "Estimated"
  },
  {
   "id": "art",
@@ -604,8 +635,9 @@
   "estado": "abierto",
   "enlace": "https://clinicaltrials.gov/study/NCT06256588",
   "tipo_estudio": "ensayo",
-  "inicio": "2024-03",
-  "n": 864
+  "inicio": "2024-03-21",
+  "n": 864,
+  "n_tipo": "Estimated"
  },
  {
   "eu_ct": "2021-002163-22",
@@ -620,8 +652,9 @@
   "estado": "abierto",
   "enlace": "https://clinicaltrials.gov/study/NCT04892173",
   "tipo_estudio": "ensayo",
-  "inicio": "2021-12",
-  "n": 500
+  "inicio": "2021-12-10",
+  "n": 500,
+  "n_tipo": "Estimated"
  },
  {
   "eu_ct": "2024-514953-31-00",
@@ -637,8 +670,9 @@
   "estado": "abierto",
   "enlace": "https://clinicaltrials.gov/study/NCT06856213",
   "tipo_estudio": "ensayo",
-  "inicio": "2025-06",
-  "n": 65
+  "inicio": "2025-06-18",
+  "n": 65,
+  "n_tipo": "Estimated"
  },
  {
   "id": "r3767-onc-2431",
@@ -651,8 +685,9 @@
   "estado": "abierto",
   "tipo_estudio": "ensayo",
   "enlace": "https://clinicaltrials.gov/study/NCT06769698",
-  "inicio": "2026-04",
-  "n": 120
+  "inicio": "2026-04-14",
+  "n": 120,
+  "n_tipo": "Estimated"
  },
  {
   "eu_ct": "2024-519654-37-00",
@@ -668,8 +703,9 @@
   "estado": "abierto",
   "enlace": "https://clinicaltrials.gov/study/NCT06788990",
   "tipo_estudio": "ensayo",
-  "inicio": "2025-01",
-  "n": 650
+  "inicio": "2025-01-28",
+  "n": 650,
+  "n_tipo": "Estimated"
  },
  {
   "eu_ct": "2025-521919-39-00",
@@ -700,8 +736,9 @@
   "estado": "abierto",
   "tipo_estudio": "ensayo",
   "enlace": "https://clinicaltrials.gov/study/NCT06112314",
-  "inicio": "2024-06",
-  "n": 680
+  "inicio": "2024-06-05",
+  "n": 680,
+  "n_tipo": "Estimated"
  },
  {
   "eu_ct": "2024-512659-19-00",
@@ -716,8 +753,9 @@
   "estado": "abierto",
   "enlace": "https://clinicaltrials.gov/study/NCT06697301",
   "tipo_estudio": "ensayo",
-  "inicio": "2025-05",
-  "n": 740
+  "inicio": "2025-05-22",
+  "n": 740,
+  "n_tipo": "Estimated"
  },
  {
   "eu_ct": "2022-503140-41-00",
@@ -732,8 +770,9 @@
   "estado": "abierto",
   "enlace": "https://clinicaltrials.gov/study/NCT05727904",
   "tipo_estudio": "ensayo",
-  "inicio": "2023-03",
-  "n": 670
+  "inicio": "2023-03-30",
+  "n": 670,
+  "n_tipo": "Estimated"
  },
  {
   "eu_ct": "2024-513375-40-00",
@@ -749,8 +788,9 @@
   "estado": "abierto",
   "enlace": "https://clinicaltrials.gov/study/NCT06887088",
   "tipo_estudio": "ensayo",
-  "inicio": "2025-05",
-  "n": 33
+  "inicio": "2025-05-29",
+  "n": 33,
+  "n_tipo": "Estimated"
  },
  {
   "eu_ct": "2025-521843-19-00",
@@ -767,8 +807,9 @@
   "estado": "abierto",
   "tipo_estudio": "ensayo",
   "enlace": "https://clinicaltrials.gov/study/NCT07417761",
-  "inicio": "2025-12",
-  "n": 56
+  "inicio": "2025-12-19",
+  "n": 56,
+  "n_tipo": "Estimated"
  },
  {
   "eu_ct": "2023-509630-19-00",
@@ -784,8 +825,9 @@
   "estado": "abierto",
   "enlace": "https://clinicaltrials.gov/study/NCT06644781",
   "tipo_estudio": "ensayo",
-  "inicio": "2025-03",
-  "n": 510
+  "inicio": "2025-03-27",
+  "n": 510,
+  "n_tipo": "Estimated"
  },
  {
   "eu_ct": "2024-516909-23-00",
@@ -801,8 +843,9 @@
   "estado": "abierto",
   "enlace": "https://clinicaltrials.gov/study/NCT07069712",
   "tipo_estudio": "ensayo",
-  "inicio": "2025-07",
-  "n": 100
+  "inicio": "2025-07-17",
+  "n": 100,
+  "n_tipo": "Estimated"
  },
  {
   "eu_ct": "2022-002840-29",
@@ -819,8 +862,9 @@
   "estado": "abierto",
   "enlace": "https://clinicaltrials.gov/study/NCT05702229",
   "tipo_estudio": "ensayo",
-  "inicio": "2023-01",
-  "n": 163
+  "inicio": "2023-01-16",
+  "n": 163,
+  "n_tipo": "Estimated"
  },
  {
   "eu_ct": "2024-519787-40-00",
@@ -836,8 +880,9 @@
   "estado": "abierto",
   "enlace": "https://clinicaltrials.gov/study/NCT07431281",
   "tipo_estudio": "ensayo",
-  "inicio": "2026-02",
-  "n": 2130
+  "inicio": "2026-02-03",
+  "n": 2130,
+  "n_tipo": "Estimated"
  },
  {
   "eu_ct": "2025-524048-36-00",
@@ -853,8 +898,9 @@
   "estado": "abierto",
   "tipo_estudio": "ensayo",
   "enlace": "https://clinicaltrials.gov/study/NCT07763171",
-  "inicio": "2026-09",
-  "n": 244
+  "inicio": "2026-09-01",
+  "n": 244,
+  "n_tipo": "Estimated"
  },
  {
   "eu_ct": "2024-512583-57-00",
@@ -870,8 +916,9 @@
   "estado": "abierto",
   "enlace": "https://clinicaltrials.gov/study/NCT06764875",
   "tipo_estudio": "ensayo",
-  "inicio": "2025-03",
-  "n": 840
+  "inicio": "2025-03-01",
+  "n": 840,
+  "n_tipo": "Estimated"
  },
  {
   "id": "fruquitas",
@@ -884,8 +931,9 @@
   "estado": "abierto",
   "tipo_estudio": "ensayo",
   "enlace": "https://clinicaltrials.gov/study/NCT07270991",
-  "inicio": "2025-12",
-  "n": 324
+  "inicio": "2025-12-15",
+  "n": 324,
+  "n_tipo": "Estimated"
  },
  {
   "id": "sagittarius",
@@ -898,8 +946,9 @@
   "estado": "abierto",
   "enlace": "https://clinicaltrials.gov/study/NCT06490536",
   "tipo_estudio": "ensayo",
-  "inicio": "2024-10",
-  "n": 700
+  "inicio": "2024-10-22",
+  "n": 700,
+  "n_tipo": "Estimated"
  },
  {
   "eu_ct": "2025-521587-35-00",
@@ -915,8 +964,9 @@
   "estado": "abierto",
   "enlace": "https://clinicaltrials.gov/study/NCT07228832",
   "tipo_estudio": "ensayo",
-  "inicio": "2025-11",
-  "n": 900
+  "inicio": "2025-11-18",
+  "n": 900,
+  "n_tipo": "Estimated"
  },
  {
   "eu_ct": "2022-502352-31-00",
@@ -932,8 +982,9 @@
   "estado": "abierto",
   "enlace": "https://clinicaltrials.gov/study/NCT06252649",
   "tipo_estudio": "ensayo",
-  "inicio": "2024-07",
-  "n": 450
+  "inicio": "2024-07-17",
+  "n": 450,
+  "n_tipo": "Estimated"
  },
  {
   "eu_ct": "2024-517232-22-00",
@@ -949,8 +1000,9 @@
   "estado": "abierto",
   "enlace": "https://clinicaltrials.gov/study/NCT06997497",
   "tipo_estudio": "ensayo",
-  "inicio": "2025-07",
-  "n": 477
+  "inicio": "2025-07-16",
+  "n": 477,
+  "n_tipo": "Estimated"
  },
  {
   "eu_ct": "2024-512981-33-00",
@@ -967,8 +1019,9 @@
   "estado": "abierto",
   "enlace": "https://clinicaltrials.gov/study/NCT06820463",
   "tipo_estudio": "ensayo",
-  "inicio": "2025-04",
-  "n": 390
+  "inicio": "2025-04-24",
+  "n": 390,
+  "n_tipo": "Estimated"
  },
  {
   "id": "mountaineer-03",
@@ -983,8 +1036,9 @@
   "estado": "pausado",
   "enlace": "https://clinicaltrials.gov/study/NCT05253651",
   "tipo_estudio": "ensayo",
-  "inicio": "2022-10",
-  "n": 325
+  "inicio": "2022-10-24",
+  "n": 325,
+  "n_tipo": ""
  },
  {
   "eu_ct": "2024-519322-20-00",
@@ -999,8 +1053,9 @@
   "estado": "abierto",
   "enlace": "https://clinicaltrials.gov/study/NCT07389265",
   "tipo_estudio": "ensayo",
-  "inicio": "2025-10",
-  "n": 480
+  "inicio": "2025-10-01",
+  "n": 480,
+  "n_tipo": "Estimated"
  },
  {
   "eu_ct": "2023-503643-34-00",
@@ -1030,8 +1085,9 @@
   "estado": "abierto",
   "enlace": "https://clinicaltrials.gov/study/NCT07284849",
   "tipo_estudio": "ensayo",
-  "inicio": "2026-03",
-  "n": 700
+  "inicio": "2026-03-05",
+  "n": 700,
+  "n_tipo": "Estimated"
  },
  {
   "eu_ct": "2023-508057-19-00",
@@ -1047,8 +1103,9 @@
   "estado": "abierto",
   "enlace": "https://clinicaltrials.gov/study/NCT06467357",
   "tipo_estudio": "ensayo",
-  "inicio": "2024-08",
-  "n": 620
+  "inicio": "2024-08-12",
+  "n": 620,
+  "n_tipo": "Estimated"
  },
  {
   "eu_ct": "2025-523085-24-00",
@@ -1063,8 +1120,9 @@
   "estado": "abierto",
   "enlace": "https://clinicaltrials.gov/study/NCT07221253",
   "tipo_estudio": "ensayo",
-  "inicio": "2025-12",
-  "n": 1100
+  "inicio": "2025-12-04",
+  "n": 1100,
+  "n_tipo": "Estimated"
  },
  {
   "eu_ct": "2024-516233-12-00",
@@ -1080,8 +1138,9 @@
   "estado": "abierto",
   "tipo_estudio": "ensayo",
   "enlace": "https://clinicaltrials.gov/study/NCT06892054",
-  "inicio": "2025-08",
-  "n": 15
+  "inicio": "2025-08-08",
+  "n": 15,
+  "n_tipo": "Estimated"
  },
  {
   "eu_ct": "2025-525009-18-00",
@@ -1098,8 +1157,9 @@
   "estado": "abierto",
   "enlace": "https://clinicaltrials.gov/study/NCT07522073",
   "tipo_estudio": "ensayo",
-  "inicio": "2026-04",
-  "n": 588
+  "inicio": "2026-04-09",
+  "n": 588,
+  "n_tipo": "Estimated"
  },
  {
   "eu_ct": "2025-523684-38-00",
@@ -1115,8 +1175,9 @@
   "estado": "abierto",
   "tipo_estudio": "ensayo",
   "enlace": "https://clinicaltrials.gov/study/NCT07409272",
-  "inicio": "2026-02",
-  "n": 614
+  "inicio": "2026-02-17",
+  "n": 614,
+  "n_tipo": "Estimated"
  },
  {
   "eu_ct": "2020-004210-35",
@@ -1131,8 +1192,9 @@
   "estado": "abierto",
   "enlace": "https://clinicaltrials.gov/study/NCT04803994",
   "tipo_estudio": "ensayo",
-  "inicio": "2021-07",
-  "n": 434
+  "inicio": "2021-07-06",
+  "n": 434,
+  "n_tipo": "Estimated"
  },
  {
   "eu_ct": "2024-518210-81-00",
@@ -1147,8 +1209,9 @@
   "estado": "abierto",
   "enlace": "https://clinicaltrials.gov/study/NCT06921785",
   "tipo_estudio": "ensayo",
-  "inicio": "2025-05",
-  "n": 1220
+  "inicio": "2025-05-06",
+  "n": 1220,
+  "n_tipo": "Estimated"
  },
  {
   "eu_ct": "2025-521459-22-00",
@@ -1163,8 +1226,9 @@
   "estado": "abierto",
   "tipo_estudio": "ensayo",
   "enlace": "https://clinicaltrials.gov/study/NCT07018947",
-  "inicio": "2026-06",
-  "n": 90
+  "inicio": "2026-06-02",
+  "n": 90,
+  "n_tipo": "Estimated"
  },
  {
   "eu_ct": "2023-504898-20-00",
@@ -1180,8 +1244,9 @@
   "estado": "abierto",
   "enlace": "https://clinicaltrials.gov/study/NCT06235216",
   "tipo_estudio": "ensayo",
-  "inicio": "2024-09",
-  "n": 42
+  "inicio": "2024-09-13",
+  "n": 42,
+  "n_tipo": "Estimated"
  },
  {
   "eu_ct": "2025-523869-22-00",
@@ -1198,8 +1263,9 @@
   "estado": "abierto",
   "enlace": "https://clinicaltrials.gov/study/NCT07544654",
   "tipo_estudio": "ensayo",
-  "inicio": "2026-07",
-  "n": 390
+  "inicio": "2026-07-10",
+  "n": 390,
+  "n_tipo": "Estimated"
  },
  {
   "eu_ct": "2025-521043-20-00",
@@ -1214,8 +1280,9 @@
   "estado": "abierto",
   "enlace": "https://clinicaltrials.gov/study/NCT06943755",
   "tipo_estudio": "ensayo",
-  "inicio": "2025-07",
-  "n": 440
+  "inicio": "2025-07-21",
+  "n": 440,
+  "n_tipo": "Estimated"
  },
  {
   "eu_ct": "2024-511534-12-00",
@@ -1234,8 +1301,9 @@
   "estado": "abierto",
   "enlace": "https://clinicaltrials.gov/study/NCT04657068",
   "tipo_estudio": "ensayo",
-  "inicio": "2021-01",
-  "n": 542
+  "inicio": "2021-01-27",
+  "n": 542,
+  "n_tipo": "Estimated"
  },
  {
   "eu_ct": "2024-511534-12-00",
@@ -1254,8 +1322,9 @@
   "estado": "abierto",
   "enlace": "https://clinicaltrials.gov/study/NCT04657068",
   "tipo_estudio": "ensayo",
-  "inicio": "2021-01",
-  "n": 542
+  "inicio": "2021-01-27",
+  "n": 542,
+  "n_tipo": "Estimated"
  },
  {
   "id": "retud",
@@ -1279,8 +1348,9 @@
   "estado": "abierto",
   "enlace": "https://clinicaltrials.gov/study/NCT03855592",
   "tipo_estudio": "observacional",
-  "inicio": "2018-07",
-  "n": 700
+  "inicio": "2018-07-04",
+  "n": 700,
+  "n_tipo": "Estimated"
  },
  {
   "id": "proxima-1",
