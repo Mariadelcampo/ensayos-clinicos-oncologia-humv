@@ -1024,23 +1024,6 @@
   "n_tipo": "Estimated"
  },
  {
-  "id": "mountaineer-03",
-  "codigo": "SGNTUC-029",
-  "nombre": "MOUNTAINEER-03",
-  "area": "Digestivo",
-  "subtipo": "Colorrectal",
-  "contexto": "1ª línea HER2+",
-  "biomarcador": "HER2+",
-  "poblacion": "Cáncer colorrectal metastásico HER2+",
-  "intervencion": "Tucatinib + trastuzumab + mFOLFOX6 vs mFOLFOX6 ± cetuximab o bevacizumab",
-  "estado": "pausado",
-  "enlace": "https://clinicaltrials.gov/study/NCT05253651",
-  "tipo_estudio": "ensayo",
-  "inicio": "2022-10-24",
-  "n": 325,
-  "n_tipo": ""
- },
- {
   "eu_ct": "2024-519322-20-00",
   "enlace_eu": "https://euclinicaltrials.eu/search-for-clinical-trials/?lang=es&EUCT=2024-519322-20-00",
   "id": "capri-3",
@@ -1056,20 +1039,6 @@
   "inicio": "2025-10-01",
   "n": 480,
   "n_tipo": "Estimated"
- },
- {
-  "eu_ct": "2023-503643-34-00",
-  "enlace_eu": "https://euclinicaltrials.eu/search-for-clinical-trials/?lang=es&EUCT=2023-503643-34-00",
-  "id": "brave",
-  "nombre": "BRAVE",
-  "area": "Digestivo",
-  "subtipo": "Colorrectal",
-  "contexto": "2ª o 3ª línea, BRAF V600E",
-  "biomarcador": "BRAF V600E",
-  "poblacion": "Cáncer colorrectal BRAF V600E en 2ª o 3ª línea",
-  "intervencion": "Bevacizumab + encorafenib + cetuximab",
-  "estado": "abierto",
-  "tipo_estudio": "ensayo"
  },
  {
   "eu_ct": "2025-523735-19-00",
