@@ -1285,7 +1285,7 @@ footer { margin-top:3rem; padding:2rem 16px; text-align:center; font-size:.85rem
     if (t.inicio || t.n) {
       var d = el("p"); var parts = [];
       if (t.inicio) { var ym = String(t.inicio).split("-"); parts.push(["Inicio del estudio: ", (ym[1] ? MES[+ym[1] - 1] + " " : "") + ym[0]]); }
-      if (t.n) parts.push(["Tamaño muestral: ", "n = " + Number(t.n).toLocaleString("es-ES") + " participantes"]);
+      if (t.n) parts.push(["Tamaño muestral: ", Number(t.n).toLocaleString("es-ES") + " participantes"]);
       parts.forEach(function (x, i) { if (i) d.appendChild(document.createTextNode(" · ")); d.appendChild(el("span", "k", x[0])); d.appendChild(document.createTextNode(x[1])); });
       body.appendChild(d);
     }
