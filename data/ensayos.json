@@ -53,7 +53,8 @@
   "poblacion": "Pacientes con cáncer de mama avanzado ER+/HER2-, con mutación ESR1, que han recibido hormonoterapia y tratamiento con inhibidor de CDK4/6",
   "intervencion": "Elacestrant + everólimus vs elacestrant",
   "estado": "abierto",
-  "tipo_estudio": "ensayo"
+  "tipo_estudio": "ensayo",
+  "enlace": "https://clinicaltrials.gov/study/NCT06382948"
  },
  {
   "eu_ct": "2025-521805-41-00",
@@ -227,7 +228,8 @@
   "poblacion": "Cáncer de pulmón no microcítico estadio IIIB/C o IV sin mutación en FGFR ni ALK",
   "intervencion": "Subestudio A (no escamoso): BNT327 + pemetrexed + carboplatino vs pembrolizumab + carboplatino + pemetrexed. Subestudio B (escamoso): BNT327 + paclitaxel + carboplatino vs pembrolizumab + carboplatino + paclitaxel",
   "estado": "abierto",
-  "tipo_estudio": "ensayo"
+  "tipo_estudio": "ensayo",
+  "enlace": "https://clinicaltrials.gov/study/NCT06712316"
  },
  {
   "eu_ct": "2025-524843-11-00",
@@ -298,7 +300,8 @@
   "poblacion": "Pacientes con cáncer urotelial localmente avanzado o metastásico",
   "intervencion": "Ivonescimab + enfortumab vedotina (EV) vs pembrolizumab + EV",
   "estado": "abierto",
-  "tipo_estudio": "ensayo"
+  "tipo_estudio": "ensayo",
+  "enlace": "https://clinicaltrials.gov/study/NCT07815665"
  },
  {
   "eu_ct": "2025-523523-21-00",
@@ -489,7 +492,8 @@
   "poblacion": "Cáncer de próstata metastásico resistente a la castración, adenocarcinoma, tratado previamente con ARPI y taxanos, ECOG 0-1",
   "intervencion": "Risvutatug rezetecán vs tratamiento estándar",
   "estado": "abierto",
-  "tipo_estudio": "ensayo"
+  "tipo_estudio": "ensayo",
+  "enlace": "https://clinicaltrials.gov/study/NCT07802704"
  },
  {
   "id": "art",
@@ -577,7 +581,8 @@
   "poblacion": "Carcinoma epidermoide de cabeza y cuello recurrente o metastásico, no curable con tratamiento local",
   "intervencion": "Fianlimab + cemiplimab vs cemiplimab + placebo",
   "estado": "abierto",
-  "tipo_estudio": "ensayo"
+  "tipo_estudio": "ensayo",
+  "enlace": "https://clinicaltrials.gov/study/NCT06769698"
  },
  {
   "eu_ct": "2024-519654-37-00",
@@ -621,7 +626,8 @@
   "poblacion": "Melanoma avanzado estadio III o IV positivo para HLA-A*02:01",
   "intervencion": "Brenetafusp 40 o 160 mg + nivolumab vs nivolumab",
   "estado": "abierto",
-  "tipo_estudio": "ensayo"
+  "tipo_estudio": "ensayo",
+  "enlace": "https://clinicaltrials.gov/study/NCT06112314"
  },
  {
   "eu_ct": "2024-512659-19-00",
@@ -679,7 +685,8 @@
   "poblacion": "Pacientes con astrocitoma tratados previamente con radioterapia y quimioterapia estándar, con mutación de ATRX",
   "intervencion": "Tuvusertib en monoterapia",
   "estado": "abierto",
-  "tipo_estudio": "ensayo"
+  "tipo_estudio": "ensayo",
+  "enlace": "https://clinicaltrials.gov/study/NCT07417761"
  },
  {
   "eu_ct": "2023-509630-19-00",
@@ -754,7 +761,8 @@
   "poblacion": "Adenocarcinoma gastroesofágico avanzado o metastásico HER2- y PD-L1 positivo",
   "intervencion": "Paclitaxel + ramucirumab + tislelizumab vs QT + tislelizumab",
   "estado": "abierto",
-  "tipo_estudio": "ensayo"
+  "tipo_estudio": "ensayo",
+  "enlace": "https://clinicaltrials.gov/study/NCT07763171"
  },
  {
   "eu_ct": "2024-512583-57-00",
@@ -780,7 +788,8 @@
   "poblacion": "Adenocarcinoma esofagogástrico metastásico",
   "intervencion": "Trifluridina/tipiracilo + fruquintinib vs trifluridina/tipiracilo",
   "estado": "abierto",
-  "tipo_estudio": "ensayo"
+  "tipo_estudio": "ensayo",
+  "enlace": "https://clinicaltrials.gov/study/NCT07270991"
  },
  {
   "id": "sagittarius",
@@ -953,7 +962,8 @@
   "poblacion": "Adenocarcinoma de páncreas avanzado con mutación KRAS G12C",
   "intervencion": "Sotorasib con quimioterapia",
   "estado": "abierto",
-  "tipo_estudio": "ensayo"
+  "tipo_estudio": "ensayo",
+  "enlace": "https://clinicaltrials.gov/study/NCT06892054"
  },
  {
   "eu_ct": "2025-525009-18-00",
@@ -983,7 +993,8 @@
   "poblacion": "Adenocarcinoma ductal pancreático metastásico con mutación KRAS G12D no tratado previamente",
   "intervencion": "Setidegrasib (ASP3082) o placebo + mFOLFIRINOX o NALIRIFOX",
   "estado": "abierto",
-  "tipo_estudio": "ensayo"
+  "tipo_estudio": "ensayo",
+  "enlace": "https://clinicaltrials.gov/study/NCT07409272"
  },
  {
   "eu_ct": "2020-004210-35",
@@ -1024,7 +1035,8 @@
   "poblacion": "Carcinoma hepatocelular resecable",
   "intervencion": "Atezolizumab + bevacizumab",
   "estado": "abierto",
-  "tipo_estudio": "ensayo"
+  "tipo_estudio": "ensayo",
+  "enlace": "https://clinicaltrials.gov/study/NCT07018947"
  },
  {
   "eu_ct": "2023-504898-20-00",
@@ -1508,6 +1520,9 @@
   "subtipo": "Mama",
   "fase": "Fase II",
   "estado": "proxima_apertura",
-  "tipo_estudio": "ensayo"
+  "tipo_estudio": "ensayo",
+  "contexto": "Neoadyuvancia sin quimioterapia (enfermedad precoz)",
+  "biomarcador": "RE+, HER2+",
+  "poblacion": "Cáncer de mama precoz HER2+ y RE+"
  }
 ]
