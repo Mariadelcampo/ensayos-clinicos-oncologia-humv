@@ -94,7 +94,7 @@ h2 { color: var(--text); font-size:1.65rem; font-weight:400; margin:0 0 .5rem; }
 #actividad .act-kpis { grid-template-columns: repeat(4, minmax(0,1fr)); gap:.8rem; margin-bottom:.9rem; }
 #actividad .act-kpis .kpi { padding:.7rem 1rem; }
 #actividad .charts.one { display:grid; grid-template-columns: repeat(8, minmax(0,1fr)); gap:.9rem; }
-#actividad .charts .chart:nth-child(1) { grid-column: span 5; } #actividad .charts .chart:nth-child(2) { grid-column: 1 / -1; order: 99; } #actividad .charts .chart:nth-child(2) .fpanel { display:none; } #actividad .charts .chart:nth-child(6) { grid-column: span 3; }
+#actividad .charts .chart:nth-child(1) { grid-column: span 5; order:3; } #actividad .charts .chart:nth-child(6) { order:2; } #actividad .charts .chart.red { order:1; } #actividad .charts .chart.mapa { order:4; } #actividad .charts .chart:nth-child(2) { grid-column: 1 / -1; order: 99; } #actividad .charts .chart:nth-child(2) .fpanel { display:none; } #actividad .charts .chart:nth-child(6) { grid-column: span 3; }
 #actividad .charts .chart.mapa { grid-column: span 3; } #actividad .charts .chart.red { grid-column: span 5; }
 #actividad .mapa .mapbox { flex:1; min-height:0; display:flex; align-items:center; justify-content:center; }
 #actividad .mapa img { max-width:100%; max-height:100%; object-fit:contain; mix-blend-mode:multiply; }
@@ -551,7 +551,7 @@ footer { margin-top:3rem; padding:2rem 16px; text-align:center; font-size:.85rem
         <details class="tbl"><summary>Ver mínimo y máximo por año</summary><div class="tblwrap" id="tbTpp"></div></details></div><aside class="fpanel" id="fpTpp"></aside></div></div>
       <div class="card chart mapa"><h3>Procedencia de los pacientes</h3>
         <div class="mapbox"><img src="img/mapa-procedencia.png" alt="Mapa de España: el HUMV en Cantabria recibe pacientes de Asturias, Castilla y León, País Vasco, Navarra y La Rioja"></div></div>
-      <div class="card chart red"><h3>Red de promotores</h3>
+      <div class="card chart red"><h3>Promotores con los que colaboramos</h3>
       <div class="legend" id="legRed"></div><div class="svgbox" id="chRed"></div></div>
     </div>
     </div><aside class="fpanel segbar segder" id="segAct2"></aside></div>
@@ -1135,7 +1135,7 @@ footer { margin-top:3rem; padding:2rem 16px; text-align:center; font-size:.85rem
     var E8 = a.E.filter(function (r) { return fok(FS.ic, "area", r.area) && fok(FS.ic, "fase", r.fase); });
     var iniY = by(E8.filter(function (r) { return r.anio_inicio; }).map(function (r) { return { k: r.anio_inicio, n: r.n }; }), "k");
     var cieY = by(E8.filter(function (r) { return r.anio_cierre; }).map(function (r) { return { k: r.anio_cierre, n: r.n }; }), "k");
-    legend("legIC", ["Abiertos (visita de inicio)", "Cerrados"], ["--s1", "--s2"]);
+    legend("legIC", ["Abiertos", "Cerrados"], ["--s1", "--s2"]);
     lineChart("chIC", a.iniYears, [
       { name: "Abiertos", col: "--s1", vals: a.iniYears.map(function (y) { return iniY[y] || 0; }) },
       { name: "Cerrados", col: "--s2", dash: true, vals: a.iniYears.map(function (y) { return cieY[y] || 0; }) }]);
@@ -1166,7 +1166,7 @@ footer { margin-top:3rem; padding:2rem 16px; text-align:center; font-size:.85rem
     a.E = rowsOf(a.ens_cols, a.ens);
     a.T = a.tpp ? rowsOf(a.tpp_cols, a.tpp) : [];
     a.years = Object.keys(by(a.P, "anio")).sort();
-    a.iniYears = Object.keys(by(a.E.filter(function (r) { return r.anio_inicio; }).map(function (r) { return { k: r.anio_inicio, n: 1 }; }), "k")).filter(function (y) { return y >= "2019" && y <= String(new Date().getFullYear()); }).sort();
+    a.iniYears = Object.keys(by(a.E.filter(function (r) { return r.anio_inicio; }).map(function (r) { return { k: r.anio_inicio, n: 1 }; }), "k")).filter(function (y) { return y >= "2021" && y <= String(new Date().getFullYear()); }).sort();
     ACT = a;
     document.getElementById("btnEns").addEventListener("click", function () { ENS_ALL = !ENS_ALL; drawActividad(); });
     drawActividad();
