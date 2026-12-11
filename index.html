@@ -163,6 +163,9 @@ h2 { color: var(--text); font-size:1.65rem; font-weight:400; margin:0 0 .5rem; }
 .trial .head { display:flex; justify-content:space-between; gap:.75rem; flex-wrap:wrap; align-items:baseline; }
 .trial h3 { margin:0; font-size:1.05rem; }
 .trial .meta { display:flex; gap:.4rem; flex-wrap:wrap; margin:.4rem 0 .5rem; }
+.tag.tagf { border:none; font:inherit; font-size:.8rem; cursor:pointer; }
+.tag.tagf:hover { background: color-mix(in oklab, var(--s3) 18%, var(--surface)); }
+.tagchip { font:inherit; font-size:.82rem; padding:.15rem .6rem; margin:0 .35rem 0 0; border-radius:999px; border:1px solid var(--s3); background: color-mix(in oklab, var(--s3) 12%, var(--surface)); color: var(--text); cursor:pointer; }
 .tag { font-size:.8rem; padding:.15rem .55rem; border-radius:999px; background: var(--surface-2); color: var(--text); }
 .st-abierto { background: var(--badge-open-bg); color: var(--badge-open-tx); }
 .st-proxima_apertura { background: var(--badge-soon-bg); color: var(--badge-soon-tx); }
@@ -470,7 +473,7 @@ footer { margin-top:3rem; padding:2rem 16px; text-align:center; font-size:.85rem
     <p class="lead">La Unidad de Ensayos Clínicos de Oncología Médica del Hospital Universitario Marqués de Valdecilla, en colaboración con el Instituto de Investigación Sanitaria Valdecilla (IDIVAL), lleva a cabo los ensayos clínicos del Servicio de Oncología Médica en Santander.</p>
     <p>Nuestro equipo reúne a oncólogos investigadores, coordinadores de ensayos, enfermería de investigación, técnicos de farmacia y de muestras, gestión de datos, gestión de proyectos y personal administrativo, y desarrolla ensayos de fase I a III y estudios observacionales en prácticamente todos los tumores sólidos.</p>
     <p>Muchos de estos estudios forman parte de proyectos multicéntricos de grupos cooperativos nacionales e internacionales, decisivos para el desarrollo y la aprobación de nuevos fármacos. Una parte cada vez mayor se dirige a alteraciones moleculares concretas, como mutaciones, translocaciones o fusiones, en una apuesta firme por la medicina de precisión. Los ensayos de inmunoterapia se extienden ya a casi todos los tipos de tumor. Además de participar en ensayos de la industria y de grupos cooperativos, la unidad diseña y lidera sus propios estudios.</p>
-    <p>Esta actividad ha convertido al Servicio de Oncología Médica de Valdecilla en un referente en el norte de España, al que llegan pacientes de otras comunidades para acceder a nuestros ensayos. Queremos seguir ampliando esa oferta y reforzar la colaboración con otros centros.</p>
+    <p>Esta actividad ha convertido al Servicio de Oncología Médica de Valdecilla en un referente en el norte de España, al que llegan pacientes de otras comunidades para acceder a nuestros ensayos.</p>
     <p>Hoy la unidad tiene 161 ensayos activos, 77 de ellos con el reclutamiento abierto. En 2025 se pusieron en marcha 37 nuevos ensayos y en lo que va de 2026, 44. Desde 2023, 428 pacientes han participado en ensayos clínicos de la unidad.</p></div><aside class="jefes"><div class="jefe"><img src="img/equipo/jefe-rivera.jpg" alt="Dr. Fernando Rivera Herrero" loading="lazy"><p class="jn"><small>Dr.</small> Fernando Rivera Herrero</p><p class="jr">Jefe de Servicio de Oncología Médica</p></div><div class="jefe"><img src="img/equipo/jefe-duran.jpg" alt="Dr. Ignacio José Durán Martínez" loading="lazy"><p class="jn"><small>Dr.</small> Ignacio José Durán Martínez</p><p class="jr">Jefe de Sección</p></div></aside></div>
   </section>
 
@@ -1268,9 +1271,10 @@ footer { margin-top:3rem; padding:2rem 16px; text-align:center; font-size:.85rem
     if (t.estado) { head.appendChild(el("span", "tag st-" + t.estado, ST_LABEL[t.estado] || t.estado)); }
     sum.appendChild(head);
     var meta = el("div", "meta");
-    if (t.tipo_estudio === "observacional") meta.appendChild(el("span", "tag", "Observacional"));
-    [t.area, t.subtipo !== t.area ? t.subtipo : null, t.contexto, t.cohorte, t.fase].forEach(function (x) { if (x) meta.appendChild(el("span", "tag", x)); });
-    bioList(t).forEach(function (b) { meta.appendChild(el("span", "tag", b)); });
+    var mode = t.estado === "proxima_apertura" ? "soon" : "trials";
+    if (t.tipo_estudio === "observacional") meta.appendChild(tagBtn(mode, "tipo_estudio", "observacional", "Observacional"));
+    [["area", t.area], ["subtipo", t.subtipo !== t.area ? t.subtipo : null], ["contexto", t.contexto], ["cohorte", t.cohorte], ["fase", t.fase]].forEach(function (x) { if (x[1]) meta.appendChild(tagBtn(mode, x[0], x[1], x[1])); });
+    bioList(t).forEach(function (b) { meta.appendChild(tagBtn(mode, "bio", b, b)); });
     sum.appendChild(meta);
     c.appendChild(sum);
     var body = el("div", "body");
@@ -1289,6 +1293,28 @@ footer { margin-top:3rem; padding:2rem 16px; text-align:center; font-size:.85rem
   }
   function uniq(arr) { return Array.from(new Set(arr.filter(Boolean))).sort(function (a, b) { return a.localeCompare(b, "es"); }); }
 
+  // Etiquetas pulsables: filtran dentro de lo que se está mostrando
+  var TAGF = { trials: [], soon: [] };
+  function tagVal(t, k) { return k === "bio" ? bioList(t) : [t[k]]; }
+  function tagOk(mode, t) { return TAGF[mode].every(function (f) { return tagVal(t, f.k).indexOf(f.v) >= 0; }); }
+  function tagBtn(mode, k, v, label) {
+    var b = el("button", "tag tagf", label); b.type = "button"; b.title = "Filtrar por " + label;
+    b.addEventListener("click", function (e) {
+      e.stopPropagation(); e.preventDefault();
+      if (!TAGF[mode].some(function (f) { return f.k === k && f.v === v; })) TAGF[mode].push({ k: k, v: v, label: label });
+      SHOW_ALL = SHOW_ALL || mode === "trials";
+      (mode === "soon" ? renderSoon : renderTrials)();
+    });
+    return b;
+  }
+  function tagChips(box, mode) {
+    TAGF[mode].forEach(function (f, i) {
+      var c = el("button", "tagchip", f.label + " ✕"); c.type = "button"; c.title = "Quitar este filtro";
+      c.addEventListener("click", function () { TAGF[mode].splice(i, 1); (mode === "soon" ? renderSoon : renderTrials)(); });
+      box.appendChild(c);
+    });
+  }
+
   function renderTrials() {
     var q = norm(document.getElementById("q").value);
     var fa = document.getElementById("fArea").value, ff = document.getElementById("fFase").value, fb = document.getElementById("fBio").value;
@@ -1299,10 +1325,11 @@ footer { margin-top:3rem; padding:2rem 16px; text-align:center; font-size:.85rem
       if (fa && t.area !== fa) return false;
       if (ff && t.fase !== ff) return false;
       if (fb && bioList(t).indexOf(fb) < 0) return false;
+      if (!tagOk("trials", t)) return false;
       if (q) { var hay = norm([t.codigo, t.nombre, t.area, t.subtipo, t.contexto, t.fase, t.poblacion, t.intervencion, t.eu_ct, bioList(t).join(" ")].join(" ")); if (!qMatch(q, hay)) return false; }
       return true;
     });
-    var active = !!(q || fa || ff || fb || SHOW_ALL);
+    var active = !!(q || fa || ff || fb || SHOW_ALL || TAGF.trials.length);
     var countEl = document.getElementById("count"); countEl.innerHTML = "";
     if (open.length && !active) {
       countEl.textContent = "Hay " + open.length + " ensayos en el listado. Pulsa un área arriba, elige una fase o un biomarcador, o escribe en el buscador. ";
@@ -1313,8 +1340,9 @@ footer { margin-top:3rem; padding:2rem 16px; text-align:center; font-size:.85rem
     }
     if (open.length) {
       countEl.textContent = shown.length + " de " + open.length + " ensayos. ";
+      tagChips(countEl, "trials");
       var clr = el("button", "linkbtn", "Quitar filtros"); clr.type = "button";
-      clr.addEventListener("click", function () { SHOW_ALL = false; ["q", "fArea", "fFase", "fBio"].forEach(function (id) { document.getElementById(id).value = ""; }); renderTrials(); });
+      clr.addEventListener("click", function () { SHOW_ALL = false; TAGF.trials = []; ["q", "fArea", "fFase", "fBio"].forEach(function (id) { document.getElementById(id).value = ""; }); renderTrials(); });
       countEl.appendChild(clr);
     }
     if (!open.length) { list.appendChild(el("div", "empty", "El listado de ensayos se está actualizando. Mientras tanto, escríbenos y te indicamos los ensayos disponibles.")); return; }
@@ -1350,13 +1378,15 @@ footer { margin-top:3rem; padding:2rem 16px; text-align:center; font-size:.85rem
       if (fa && t.area !== fa) return false;
       if (ff && t.fase !== ff) return false;
       if (fb && bioList(t).indexOf(fb) < 0) return false;
+      if (!tagOk("soon", t)) return false;
       if (q) { var hay = norm([t.area, t.subtipo, t.contexto, t.fase, t.poblacion, bioList(t).join(" ")].join(" ")); if (!qMatch(q, hay)) return false; }
       return true;
     });
-    if (q || fa || ff || fb) {
+    if (q || fa || ff || fb || TAGF.soon.length) {
       countEl.textContent = shown.length + " de " + soon.length + " ensayos. ";
+      tagChips(countEl, "soon");
       var clr = el("button", "linkbtn", "Quitar filtros"); clr.type = "button";
-      clr.addEventListener("click", function () { ["q2", "fArea2", "fFase2", "fBio2"].forEach(function (id) { document.getElementById(id).value = ""; }); renderSoon(); });
+      clr.addEventListener("click", function () { TAGF.soon = []; ["q2", "fArea2", "fFase2", "fBio2"].forEach(function (id) { document.getElementById(id).value = ""; }); renderSoon(); });
       countEl.appendChild(clr);
     } else countEl.textContent = soon.length + " ensayos en próxima apertura.";
     if (!shown.length) { sl.appendChild(el("div", "empty", "Ningún ensayo coincide con estos filtros.")); return; }
