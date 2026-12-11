@@ -11,7 +11,8 @@
   "estado": "abierto",
   "enlace": "https://clinicaltrials.gov/study/NCT05306041",
   "tipo_estudio": "ensayo",
-  "inicio": "2023-01"
+  "inicio": "2023-01",
+  "n": 170
  },
  {
   "eu_ct": "2025-520582-51-00",
@@ -27,7 +28,8 @@
   "estado": "abierto",
   "enlace": "https://clinicaltrials.gov/study/NCT07060807",
   "tipo_estudio": "ensayo",
-  "inicio": "2025-07"
+  "inicio": "2025-07",
+  "n": 1000
  },
  {
   "eu_ct": "2026-525328-10-00",
@@ -56,7 +58,9 @@
   "intervencion": "Elacestrant + everólimus vs elacestrant",
   "estado": "abierto",
   "tipo_estudio": "ensayo",
-  "enlace": "https://clinicaltrials.gov/study/NCT06382948"
+  "enlace": "https://clinicaltrials.gov/study/NCT06382948",
+  "inicio": "2024-12",
+  "n": 300
  },
  {
   "eu_ct": "2025-521805-41-00",
@@ -72,7 +76,8 @@
   "estado": "abierto",
   "enlace": "https://clinicaltrials.gov/study/NCT07371585",
   "tipo_estudio": "ensayo",
-  "inicio": "2026-02"
+  "inicio": "2026-02",
+  "n": 300
  },
  {
   "eu_ct": "2025-524613-89-00",
@@ -103,7 +108,8 @@
   "estado": "abierto",
   "enlace": "https://clinicaltrials.gov/study/NCT05633654",
   "tipo_estudio": "ensayo",
-  "inicio": "2022-12"
+  "inicio": "2022-12",
+  "n": 1514
  },
  {
   "id": "nooleta",
@@ -117,7 +123,8 @@
   "estado": "abierto",
   "enlace": "https://clinicaltrials.gov/study/NCT07237256",
   "tipo_estudio": "ensayo",
-  "inicio": "2025-12"
+  "inicio": "2025-12",
+  "n": 3902
  },
  {
   "eu_ct": "2023-503675-24-00",
@@ -133,7 +140,8 @@
   "estado": "abierto",
   "enlace": "https://clinicaltrials.gov/study/NCT06103864",
   "tipo_estudio": "ensayo",
-  "inicio": "2023-11"
+  "inicio": "2023-11",
+  "n": 625
  },
  {
   "eu_ct": "2023-509806-31-00",
@@ -148,7 +156,8 @@
   "estado": "pausado",
   "enlace": "https://clinicaltrials.gov/study/NCT06465329",
   "tipo_estudio": "ensayo",
-  "inicio": "2024-11"
+  "inicio": "2024-11",
+  "n": 184
  },
  {
   "eu_ct": "2022-501863-41-00",
@@ -164,7 +173,8 @@
   "estado": "abierto",
   "enlace": "https://clinicaltrials.gov/study/NCT05920356",
   "tipo_estudio": "ensayo",
-  "inicio": "2023-11"
+  "inicio": "2023-11",
+  "n": 750
  },
  {
   "id": "m24-536",
@@ -178,7 +188,8 @@
   "estado": "abierto",
   "enlace": "https://clinicaltrials.gov/study/NCT06772623",
   "tipo_estudio": "ensayo",
-  "inicio": "2025-03"
+  "inicio": "2025-03",
+  "n": 252
  },
  {
   "eu_ct": "2024-518365-10-00",
@@ -194,7 +205,8 @@
   "estado": "abierto",
   "enlace": "https://clinicaltrials.gov/study/NCT06793215",
   "tipo_estudio": "ensayo",
-  "inicio": "2025-10"
+  "inicio": "2025-10",
+  "n": 600
  },
  {
   "eu_ct": "2024-516792-32-00",
@@ -210,7 +222,8 @@
   "estado": "abierto",
   "enlace": "https://clinicaltrials.gov/study/NCT07098988",
   "tipo_estudio": "ensayo",
-  "inicio": "2025-08"
+  "inicio": "2025-08",
+  "n": 107
  },
  {
   "eu_ct": "2024-518629-14-00",
@@ -226,7 +239,8 @@
   "estado": "abierto",
   "enlace": "https://clinicaltrials.gov/study/NCT06767514",
   "tipo_estudio": "ensayo",
-  "inicio": "2025-02"
+  "inicio": "2025-02",
+  "n": 780
  },
  {
   "eu_ct": "2024-515764-31-00",
@@ -241,7 +255,9 @@
   "intervencion": "Subestudio A (no escamoso): BNT327 + pemetrexed + carboplatino vs pembrolizumab + carboplatino + pemetrexed. Subestudio B (escamoso): BNT327 + paclitaxel + carboplatino vs pembrolizumab + carboplatino + paclitaxel",
   "estado": "abierto",
   "tipo_estudio": "ensayo",
-  "enlace": "https://clinicaltrials.gov/study/NCT06712316"
+  "enlace": "https://clinicaltrials.gov/study/NCT06712316",
+  "inicio": "2025-01",
+  "n": 1580
  },
  {
   "eu_ct": "2025-524843-11-00",
@@ -257,7 +273,8 @@
   "estado": "abierto",
   "enlace": "https://clinicaltrials.gov/study/NCT07098338",
   "tipo_estudio": "ensayo",
-  "inicio": "2025-08"
+  "inicio": "2025-08",
+  "n": 278
  },
  {
   "eu_ct": "2025-521627-78-00",
@@ -272,7 +289,8 @@
   "estado": "abierto",
   "enlace": "https://clinicaltrials.gov/study/NCT07099898",
   "tipo_estudio": "ensayo",
-  "inicio": "2025-08"
+  "inicio": "2025-08",
+  "n": 420
  },
  {
   "eu_ct": "2025-521606-18-00",
@@ -289,7 +307,8 @@
   "estado": "abierto",
   "enlace": "https://clinicaltrials.gov/study/NCT07059845",
   "tipo_estudio": "ensayo",
-  "inicio": "2025-11"
+  "inicio": "2025-11",
+  "n": 400
  },
  {
   "eu_ct": "2025-525030-57-00",
@@ -304,7 +323,8 @@
   "estado": "abierto",
   "enlace": "https://clinicaltrials.gov/study/NCT07720284",
   "tipo_estudio": "ensayo",
-  "inicio": "2026-07"
+  "inicio": "2026-07",
+  "n": 915
  },
  {
   "id": "harmoni-gu1",
@@ -317,7 +337,9 @@
   "intervencion": "Ivonescimab + enfortumab vedotina (EV) vs pembrolizumab + EV",
   "estado": "abierto",
   "tipo_estudio": "ensayo",
-  "enlace": "https://clinicaltrials.gov/study/NCT07815665"
+  "enlace": "https://clinicaltrials.gov/study/NCT07815665",
+  "inicio": "2026-10",
+  "n": 800
  },
  {
   "eu_ct": "2025-523523-21-00",
@@ -334,7 +356,8 @@
   "estado": "abierto",
   "enlace": "https://clinicaltrials.gov/study/NCT07421700",
   "tipo_estudio": "ensayo",
-  "inicio": "2026-03"
+  "inicio": "2026-03",
+  "n": 132
  },
  {
   "eu_ct": "2025-522855-25-00",
@@ -350,7 +373,8 @@
   "estado": "abierto",
   "enlace": "https://clinicaltrials.gov/study/NCT07218380",
   "tipo_estudio": "ensayo",
-  "inicio": "2025-12"
+  "inicio": "2025-12",
+  "n": 450
  },
  {
   "eu_ct": "2025-523523-21-00",
@@ -367,7 +391,8 @@
   "estado": "abierto",
   "enlace": "https://clinicaltrials.gov/study/NCT07421700",
   "tipo_estudio": "ensayo",
-  "inicio": "2026-03"
+  "inicio": "2026-03",
+  "n": 132
  },
  {
   "eu_ct": "2024-520014-22-00",
@@ -383,7 +408,8 @@
   "estado": "abierto",
   "enlace": "https://clinicaltrials.gov/study/NCT07419295",
   "tipo_estudio": "ensayo",
-  "inicio": "2026-04"
+  "inicio": "2026-04",
+  "n": 590
  },
  {
   "eu_ct": "2022-502755-59-00",
@@ -401,7 +427,8 @@
   "estado": "abierto",
   "enlace": "https://clinicaltrials.gov/study/NCT05614739",
   "tipo_estudio": "ensayo",
-  "inicio": "2023-01"
+  "inicio": "2023-01",
+  "n": 677
  },
  {
   "eu_ct": "2022-502755-59-00",
@@ -419,7 +446,8 @@
   "estado": "abierto",
   "enlace": "https://clinicaltrials.gov/study/NCT05614739",
   "tipo_estudio": "ensayo",
-  "inicio": "2023-01"
+  "inicio": "2023-01",
+  "n": 677
  },
  {
   "eu_ct": "2024-517136-21-00",
@@ -435,7 +463,8 @@
   "estado": "abierto",
   "enlace": "https://clinicaltrials.gov/study/NCT07227402",
   "tipo_estudio": "ensayo",
-  "inicio": "2025-11"
+  "inicio": "2025-11",
+  "n": 904
  },
  {
   "eu_ct": "2024-515023-11-00",
@@ -450,7 +479,8 @@
   "estado": "abierto",
   "enlace": "https://clinicaltrials.gov/study/NCT07011719",
   "tipo_estudio": "ensayo",
-  "inicio": "2025-09"
+  "inicio": "2025-09",
+  "n": 720
  },
  {
   "eu_ct": "2025-524408-30-00",
@@ -465,7 +495,8 @@
   "estado": "abierto",
   "enlace": "https://clinicaltrials.gov/study/NCT07333066",
   "tipo_estudio": "ensayo",
-  "inicio": "2026-06"
+  "inicio": "2026-06",
+  "n": 320
  },
  {
   "id": "team-pc",
@@ -478,7 +509,8 @@
   "estado": "abierto",
   "enlace": "https://clinicaltrials.gov/study/NCT06582628",
   "tipo_estudio": "ensayo",
-  "inicio": "2024-07"
+  "inicio": "2024-07",
+  "n": 78
  },
  {
   "eu_ct": "2024-517423-40-00",
@@ -493,7 +525,8 @@
   "estado": "abierto",
   "enlace": "https://clinicaltrials.gov/study/NCT06925737",
   "tipo_estudio": "ensayo",
-  "inicio": "2025-05"
+  "inicio": "2025-05",
+  "n": 1440
  },
  {
   "eu_ct": "2023-506817-23-00",
@@ -520,7 +553,9 @@
   "intervencion": "Risvutatug rezetecán vs tratamiento estándar",
   "estado": "abierto",
   "tipo_estudio": "ensayo",
-  "enlace": "https://clinicaltrials.gov/study/NCT07802704"
+  "enlace": "https://clinicaltrials.gov/study/NCT07802704",
+  "inicio": "2026-09",
+  "n": 684
  },
  {
   "id": "art",
@@ -569,7 +604,8 @@
   "estado": "abierto",
   "enlace": "https://clinicaltrials.gov/study/NCT06256588",
   "tipo_estudio": "ensayo",
-  "inicio": "2024-03"
+  "inicio": "2024-03",
+  "n": 864
  },
  {
   "eu_ct": "2021-002163-22",
@@ -584,7 +620,8 @@
   "estado": "abierto",
   "enlace": "https://clinicaltrials.gov/study/NCT04892173",
   "tipo_estudio": "ensayo",
-  "inicio": "2021-12"
+  "inicio": "2021-12",
+  "n": 500
  },
  {
   "eu_ct": "2024-514953-31-00",
@@ -600,7 +637,8 @@
   "estado": "abierto",
   "enlace": "https://clinicaltrials.gov/study/NCT06856213",
   "tipo_estudio": "ensayo",
-  "inicio": "2025-06"
+  "inicio": "2025-06",
+  "n": 65
  },
  {
   "id": "r3767-onc-2431",
@@ -612,7 +650,9 @@
   "intervencion": "Fianlimab + cemiplimab vs cemiplimab + placebo",
   "estado": "abierto",
   "tipo_estudio": "ensayo",
-  "enlace": "https://clinicaltrials.gov/study/NCT06769698"
+  "enlace": "https://clinicaltrials.gov/study/NCT06769698",
+  "inicio": "2026-04",
+  "n": 120
  },
  {
   "eu_ct": "2024-519654-37-00",
@@ -628,7 +668,8 @@
   "estado": "abierto",
   "enlace": "https://clinicaltrials.gov/study/NCT06788990",
   "tipo_estudio": "ensayo",
-  "inicio": "2025-01"
+  "inicio": "2025-01",
+  "n": 650
  },
  {
   "eu_ct": "2025-521919-39-00",
@@ -658,7 +699,9 @@
   "intervencion": "Brenetafusp 40 o 160 mg + nivolumab vs nivolumab",
   "estado": "abierto",
   "tipo_estudio": "ensayo",
-  "enlace": "https://clinicaltrials.gov/study/NCT06112314"
+  "enlace": "https://clinicaltrials.gov/study/NCT06112314",
+  "inicio": "2024-06",
+  "n": 680
  },
  {
   "eu_ct": "2024-512659-19-00",
@@ -673,7 +716,8 @@
   "estado": "abierto",
   "enlace": "https://clinicaltrials.gov/study/NCT06697301",
   "tipo_estudio": "ensayo",
-  "inicio": "2025-05"
+  "inicio": "2025-05",
+  "n": 740
  },
  {
   "eu_ct": "2022-503140-41-00",
@@ -688,7 +732,8 @@
   "estado": "abierto",
   "enlace": "https://clinicaltrials.gov/study/NCT05727904",
   "tipo_estudio": "ensayo",
-  "inicio": "2023-03"
+  "inicio": "2023-03",
+  "n": 670
  },
  {
   "eu_ct": "2024-513375-40-00",
@@ -704,7 +749,8 @@
   "estado": "abierto",
   "enlace": "https://clinicaltrials.gov/study/NCT06887088",
   "tipo_estudio": "ensayo",
-  "inicio": "2025-05"
+  "inicio": "2025-05",
+  "n": 33
  },
  {
   "eu_ct": "2025-521843-19-00",
@@ -720,7 +766,9 @@
   "intervencion": "Tuvusertib en monoterapia",
   "estado": "abierto",
   "tipo_estudio": "ensayo",
-  "enlace": "https://clinicaltrials.gov/study/NCT07417761"
+  "enlace": "https://clinicaltrials.gov/study/NCT07417761",
+  "inicio": "2025-12",
+  "n": 56
  },
  {
   "eu_ct": "2023-509630-19-00",
@@ -736,7 +784,8 @@
   "estado": "abierto",
   "enlace": "https://clinicaltrials.gov/study/NCT06644781",
   "tipo_estudio": "ensayo",
-  "inicio": "2025-03"
+  "inicio": "2025-03",
+  "n": 510
  },
  {
   "eu_ct": "2024-516909-23-00",
@@ -752,7 +801,8 @@
   "estado": "abierto",
   "enlace": "https://clinicaltrials.gov/study/NCT07069712",
   "tipo_estudio": "ensayo",
-  "inicio": "2025-07"
+  "inicio": "2025-07",
+  "n": 100
  },
  {
   "eu_ct": "2022-002840-29",
@@ -769,7 +819,8 @@
   "estado": "abierto",
   "enlace": "https://clinicaltrials.gov/study/NCT05702229",
   "tipo_estudio": "ensayo",
-  "inicio": "2023-01"
+  "inicio": "2023-01",
+  "n": 163
  },
  {
   "eu_ct": "2024-519787-40-00",
@@ -785,7 +836,8 @@
   "estado": "abierto",
   "enlace": "https://clinicaltrials.gov/study/NCT07431281",
   "tipo_estudio": "ensayo",
-  "inicio": "2026-02"
+  "inicio": "2026-02",
+  "n": 2130
  },
  {
   "eu_ct": "2025-524048-36-00",
@@ -800,7 +852,9 @@
   "intervencion": "Paclitaxel + ramucirumab + tislelizumab vs QT + tislelizumab",
   "estado": "abierto",
   "tipo_estudio": "ensayo",
-  "enlace": "https://clinicaltrials.gov/study/NCT07763171"
+  "enlace": "https://clinicaltrials.gov/study/NCT07763171",
+  "inicio": "2026-09",
+  "n": 244
  },
  {
   "eu_ct": "2024-512583-57-00",
@@ -816,7 +870,8 @@
   "estado": "abierto",
   "enlace": "https://clinicaltrials.gov/study/NCT06764875",
   "tipo_estudio": "ensayo",
-  "inicio": "2025-03"
+  "inicio": "2025-03",
+  "n": 840
  },
  {
   "id": "fruquitas",
@@ -828,7 +883,9 @@
   "intervencion": "Trifluridina/tipiracilo + fruquintinib vs trifluridina/tipiracilo",
   "estado": "abierto",
   "tipo_estudio": "ensayo",
-  "enlace": "https://clinicaltrials.gov/study/NCT07270991"
+  "enlace": "https://clinicaltrials.gov/study/NCT07270991",
+  "inicio": "2025-12",
+  "n": 324
  },
  {
   "id": "sagittarius",
@@ -841,7 +898,8 @@
   "estado": "abierto",
   "enlace": "https://clinicaltrials.gov/study/NCT06490536",
   "tipo_estudio": "ensayo",
-  "inicio": "2024-10"
+  "inicio": "2024-10",
+  "n": 700
  },
  {
   "eu_ct": "2025-521587-35-00",
@@ -857,7 +915,8 @@
   "estado": "abierto",
   "enlace": "https://clinicaltrials.gov/study/NCT07228832",
   "tipo_estudio": "ensayo",
-  "inicio": "2025-11"
+  "inicio": "2025-11",
+  "n": 900
  },
  {
   "eu_ct": "2022-502352-31-00",
@@ -873,7 +932,8 @@
   "estado": "abierto",
   "enlace": "https://clinicaltrials.gov/study/NCT06252649",
   "tipo_estudio": "ensayo",
-  "inicio": "2024-07"
+  "inicio": "2024-07",
+  "n": 450
  },
  {
   "eu_ct": "2024-517232-22-00",
@@ -889,7 +949,8 @@
   "estado": "abierto",
   "enlace": "https://clinicaltrials.gov/study/NCT06997497",
   "tipo_estudio": "ensayo",
-  "inicio": "2025-07"
+  "inicio": "2025-07",
+  "n": 477
  },
  {
   "eu_ct": "2024-512981-33-00",
@@ -906,7 +967,8 @@
   "estado": "abierto",
   "enlace": "https://clinicaltrials.gov/study/NCT06820463",
   "tipo_estudio": "ensayo",
-  "inicio": "2025-04"
+  "inicio": "2025-04",
+  "n": 390
  },
  {
   "id": "mountaineer-03",
@@ -921,7 +983,8 @@
   "estado": "pausado",
   "enlace": "https://clinicaltrials.gov/study/NCT05253651",
   "tipo_estudio": "ensayo",
-  "inicio": "2022-10"
+  "inicio": "2022-10",
+  "n": 325
  },
  {
   "eu_ct": "2024-519322-20-00",
@@ -936,7 +999,8 @@
   "estado": "abierto",
   "enlace": "https://clinicaltrials.gov/study/NCT07389265",
   "tipo_estudio": "ensayo",
-  "inicio": "2025-10"
+  "inicio": "2025-10",
+  "n": 480
  },
  {
   "eu_ct": "2023-503643-34-00",
@@ -966,7 +1030,8 @@
   "estado": "abierto",
   "enlace": "https://clinicaltrials.gov/study/NCT07284849",
   "tipo_estudio": "ensayo",
-  "inicio": "2026-03"
+  "inicio": "2026-03",
+  "n": 700
  },
  {
   "eu_ct": "2023-508057-19-00",
@@ -982,7 +1047,8 @@
   "estado": "abierto",
   "enlace": "https://clinicaltrials.gov/study/NCT06467357",
   "tipo_estudio": "ensayo",
-  "inicio": "2024-08"
+  "inicio": "2024-08",
+  "n": 620
  },
  {
   "eu_ct": "2025-523085-24-00",
@@ -997,7 +1063,8 @@
   "estado": "abierto",
   "enlace": "https://clinicaltrials.gov/study/NCT07221253",
   "tipo_estudio": "ensayo",
-  "inicio": "2025-12"
+  "inicio": "2025-12",
+  "n": 1100
  },
  {
   "eu_ct": "2024-516233-12-00",
@@ -1012,7 +1079,9 @@
   "intervencion": "Sotorasib con quimioterapia",
   "estado": "abierto",
   "tipo_estudio": "ensayo",
-  "enlace": "https://clinicaltrials.gov/study/NCT06892054"
+  "enlace": "https://clinicaltrials.gov/study/NCT06892054",
+  "inicio": "2025-08",
+  "n": 15
  },
  {
   "eu_ct": "2025-525009-18-00",
@@ -1029,7 +1098,8 @@
   "estado": "abierto",
   "enlace": "https://clinicaltrials.gov/study/NCT07522073",
   "tipo_estudio": "ensayo",
-  "inicio": "2026-04"
+  "inicio": "2026-04",
+  "n": 588
  },
  {
   "eu_ct": "2025-523684-38-00",
@@ -1044,7 +1114,9 @@
   "intervencion": "Setidegrasib (ASP3082) o placebo + mFOLFIRINOX o NALIRIFOX",
   "estado": "abierto",
   "tipo_estudio": "ensayo",
-  "enlace": "https://clinicaltrials.gov/study/NCT07409272"
+  "enlace": "https://clinicaltrials.gov/study/NCT07409272",
+  "inicio": "2026-02",
+  "n": 614
  },
  {
   "eu_ct": "2020-004210-35",
@@ -1059,7 +1131,8 @@
   "estado": "abierto",
   "enlace": "https://clinicaltrials.gov/study/NCT04803994",
   "tipo_estudio": "ensayo",
-  "inicio": "2021-07"
+  "inicio": "2021-07",
+  "n": 434
  },
  {
   "eu_ct": "2024-518210-81-00",
@@ -1074,7 +1147,8 @@
   "estado": "abierto",
   "enlace": "https://clinicaltrials.gov/study/NCT06921785",
   "tipo_estudio": "ensayo",
-  "inicio": "2025-05"
+  "inicio": "2025-05",
+  "n": 1220
  },
  {
   "eu_ct": "2025-521459-22-00",
@@ -1088,7 +1162,9 @@
   "intervencion": "Atezolizumab + bevacizumab",
   "estado": "abierto",
   "tipo_estudio": "ensayo",
-  "enlace": "https://clinicaltrials.gov/study/NCT07018947"
+  "enlace": "https://clinicaltrials.gov/study/NCT07018947",
+  "inicio": "2026-06",
+  "n": 90
  },
  {
   "eu_ct": "2023-504898-20-00",
@@ -1104,7 +1180,8 @@
   "estado": "abierto",
   "enlace": "https://clinicaltrials.gov/study/NCT06235216",
   "tipo_estudio": "ensayo",
-  "inicio": "2024-09"
+  "inicio": "2024-09",
+  "n": 42
  },
  {
   "eu_ct": "2025-523869-22-00",
@@ -1121,7 +1198,8 @@
   "estado": "abierto",
   "enlace": "https://clinicaltrials.gov/study/NCT07544654",
   "tipo_estudio": "ensayo",
-  "inicio": "2026-07"
+  "inicio": "2026-07",
+  "n": 390
  },
  {
   "eu_ct": "2025-521043-20-00",
@@ -1136,7 +1214,8 @@
   "estado": "abierto",
   "enlace": "https://clinicaltrials.gov/study/NCT06943755",
   "tipo_estudio": "ensayo",
-  "inicio": "2025-07"
+  "inicio": "2025-07",
+  "n": 440
  },
  {
   "eu_ct": "2024-511534-12-00",
@@ -1155,7 +1234,8 @@
   "estado": "abierto",
   "enlace": "https://clinicaltrials.gov/study/NCT04657068",
   "tipo_estudio": "ensayo",
-  "inicio": "2021-01"
+  "inicio": "2021-01",
+  "n": 542
  },
  {
   "eu_ct": "2024-511534-12-00",
@@ -1174,7 +1254,8 @@
   "estado": "abierto",
   "enlace": "https://clinicaltrials.gov/study/NCT04657068",
   "tipo_estudio": "ensayo",
-  "inicio": "2021-01"
+  "inicio": "2021-01",
+  "n": 542
  },
  {
   "id": "retud",
@@ -1198,7 +1279,8 @@
   "estado": "abierto",
   "enlace": "https://clinicaltrials.gov/study/NCT03855592",
   "tipo_estudio": "observacional",
-  "inicio": "2018-07"
+  "inicio": "2018-07",
+  "n": 700
  },
  {
   "id": "proxima-1",
