@@ -1470,11 +1470,12 @@
   "id": "proxima-33",
   "area": "Digestivo",
   "subtipo": "Esofagogástrico",
-  "contexto": "Avanzado",
+  "contexto": "1ª línea avanzado o metastásico, HER2-, PD-L1+",
   "fase": "Fase III",
-  "poblacion": "Cáncer gástrico o de la unión gastroesofágica avanzado",
+  "poblacion": "Adenocarcinoma gástrico, de la unión esofagogástrica o de esófago avanzado o metastásico, HER2 negativo y PD-L1 positivo",
   "estado": "proxima_apertura",
-  "tipo_estudio": "ensayo"
+  "tipo_estudio": "ensayo",
+  "biomarcador": "HER2-, PD-L1+"
  },
  {
   "id": "proxima-34",
