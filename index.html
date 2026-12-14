@@ -1267,6 +1267,9 @@ footer { margin-top:3rem; padding:2rem 16px; text-align:center; font-size:.85rem
   function norm(s) { return (s || "").toString().normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase(); }
   function bioList(t) { var b = t.biomarcador; if (!b) return []; return Array.isArray(b) ? b : String(b).split(/[;,]/).map(function (x) { return x.trim(); }).filter(Boolean); }
 
+  // Los observacionales no son ensayos (María 14-dic)
+  function labN(list) { var o = list.filter(function (t) { return t.tipo_estudio === "observacional"; }).length, e = list.length - o;
+    var s = []; if (e || !o) s.push(e + (e === 1 ? " ensayo" : " ensayos")); if (o) s.push(o + (o === 1 ? " estudio observacional" : " estudios observacionales")); return s.join(" y "); }
   function trialCard(t) {
     var c = el("article", "trial");
     var sum = el("div", "top");
@@ -1346,21 +1349,21 @@ footer { margin-top:3rem; padding:2rem 16px; text-align:center; font-size:.85rem
     var active = !!(q || fa || ff || fb || SHOW_ALL || TAGF.trials.length);
     var countEl = document.getElementById("count"); countEl.innerHTML = "";
     if (open.length && !active) {
-      countEl.textContent = "Hay " + open.length + " ensayos en el listado. Pulsa un área arriba, elige una fase o un biomarcador, o escribe en el buscador. ";
+      countEl.textContent = "Hay " + labN(open) + " en el listado. Pulsa un área arriba, elige una fase o un biomarcador, o escribe en el buscador. ";
       var all = el("button", "linkbtn", "Ver todos"); all.type = "button";
       all.addEventListener("click", function () { SHOW_ALL = true; renderTrials(); });
       countEl.appendChild(all);
       return;
     }
     if (open.length) {
-      countEl.textContent = shown.length + " de " + open.length + " ensayos. ";
+      countEl.textContent = labN(shown) + " (de " + open.length + "). ";
       tagChips(countEl, "trials");
       var clr = el("button", "linkbtn", "Quitar filtros"); clr.type = "button";
       clr.addEventListener("click", function () { SHOW_ALL = false; TAGF.trials = []; ["q", "fArea", "fFase", "fBio"].forEach(function (id) { document.getElementById(id).value = ""; }); renderTrials(); });
       countEl.appendChild(clr);
     }
     if (!open.length) { list.appendChild(el("div", "empty", "El listado de ensayos se está actualizando. Mientras tanto, escríbenos y te indicamos los ensayos disponibles.")); return; }
-    if (!shown.length) { list.appendChild(el("div", "empty", "Ningún ensayo coincide con estos filtros.")); return; }
+    if (!shown.length) { list.appendChild(el("div", "empty", "Ningún estudio coincide con estos filtros.")); return; }
     shown.forEach(function (t) { list.appendChild(trialCard(t)); });
   }
 
@@ -1397,13 +1400,13 @@ footer { margin-top:3rem; padding:2rem 16px; text-align:center; font-size:.85rem
       return true;
     });
     if (q || fa || ff || fb || TAGF.soon.length) {
-      countEl.textContent = shown.length + " de " + soon.length + " ensayos. ";
+      countEl.textContent = labN(shown) + " (de " + soon.length + "). ";
       tagChips(countEl, "soon");
       var clr = el("button", "linkbtn", "Quitar filtros"); clr.type = "button";
       clr.addEventListener("click", function () { TAGF.soon = []; ["q2", "fArea2", "fFase2", "fBio2"].forEach(function (id) { document.getElementById(id).value = ""; }); renderSoon(); });
       countEl.appendChild(clr);
-    } else countEl.textContent = soon.length + " ensayos en próxima apertura.";
-    if (!shown.length) { sl.appendChild(el("div", "empty", "Ningún ensayo coincide con estos filtros.")); return; }
+    } else countEl.textContent = labN(soon) + " en próxima apertura.";
+    if (!shown.length) { sl.appendChild(el("div", "empty", "Ningún estudio coincide con estos filtros.")); return; }
     shown.sort(function (a, b) { return (a.area || "").localeCompare(b.area || "", "es"); }).forEach(function (t) { sl.appendChild(trialCard(t)); });
   }
 
