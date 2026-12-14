@@ -589,39 +589,6 @@
   "n_tipo": "Estimated"
  },
  {
-  "id": "art",
-  "nombre": "ART",
-  "area": "Genitourinario",
-  "subtipo": "Renal",
-  "contexto": "Metastásico (sin límite de líneas previas)",
-  "poblacion": "Pacientes con cáncer renal metastásico",
-  "intervencion": "Implementación en la clínica de algoritmos de inteligencia artificial",
-  "estado": "abierto",
-  "tipo_estudio": "observacional"
- },
- {
-  "id": "icitox",
-  "nombre": "ICITOX",
-  "area": "Genitourinario",
-  "subtipo": "Renal",
-  "contexto": "Pacientes que van a recibir inmunoterapia",
-  "poblacion": "Pacientes que vayan a recibir inmunoterapia",
-  "intervencion": "Aplicación de biomarcadores de daño renal en sangre y orina",
-  "estado": "abierto",
-  "tipo_estudio": "observacional"
- },
- {
-  "id": "chessy",
-  "nombre": "CHESSY",
-  "area": "Genitourinario",
-  "subtipo": "Vejiga / tracto urinario",
-  "contexto": "Metastásico (ambispectivo)",
-  "poblacion": "Cáncer de vejiga o del tracto urinario metastásico (histología no urotelial pura o mixta) que haya recibido inmunoterapia en monoterapia",
-  "intervencion": "Análisis de los factores que influyen en la respuesta a la inmunoterapia",
-  "estado": "abierto",
-  "tipo_estudio": "observacional"
- },
- {
   "eu_ct": "2023-508613-17-00",
   "enlace_eu": "https://euclinicaltrials.eu/search-for-clinical-trials/?lang=es&EUCT=2023-508613-17-00",
   "id": "jade",
@@ -1293,32 +1260,6 @@
   "tipo_estudio": "ensayo",
   "inicio": "2021-01-27",
   "n": 542,
-  "n_tipo": "Estimated"
- },
- {
-  "id": "retud",
-  "nombre": "RETUD",
-  "area": "Digestivo",
-  "subtipo": "Digestivo (varios)",
-  "contexto": "Observacional",
-  "poblacion": "Tumores digestivos: cáncer de vías biliares, hepatocarcinoma, cáncer colorrectal MSI-H y cáncer de páncreas",
-  "intervencion": "Estudio epidemiológico observacional multicéntrico descriptivo",
-  "estado": "abierto",
-  "tipo_estudio": "observacional"
- },
- {
-  "id": "teseo",
-  "nombre": "TESEO",
-  "area": "Digestivo",
-  "subtipo": "Trombosis asociada al cáncer",
-  "contexto": "Observacional",
-  "poblacion": "Pacientes españoles con trombosis asociada al cáncer",
-  "intervencion": "Registro prospectivo y consecutivo",
-  "estado": "abierto",
-  "enlace": "https://clinicaltrials.gov/study/NCT03855592",
-  "tipo_estudio": "observacional",
-  "inicio": "2018-07-04",
-  "n": 700,
   "n_tipo": "Estimated"
  },
  {
