@@ -1604,5 +1604,27 @@
   "contexto": "Neoadyuvancia sin quimioterapia (enfermedad precoz)",
   "biomarcador": "RE+, HER2+",
   "poblacion": "Cáncer de mama precoz HER2+ y RE+"
+ },
+ {
+  "id": "proxima-39",
+  "area": "Digestivo",
+  "subtipo": "Gástrico",
+  "contexto": "1ª línea irresecable o metastásico, HER2-",
+  "fase": "Fase III",
+  "biomarcador": "HER2-",
+  "poblacion": "Adenocarcinoma gástrico o de la unión gastroesofágica HER2 negativo, irresecable o metastásico",
+  "estado": "proxima_apertura",
+  "tipo_estudio": "ensayo"
+ },
+ {
+  "id": "proxima-40",
+  "area": "Digestivo",
+  "subtipo": "Recto",
+  "contexto": "Neoadyuvancia, estadio II/III no tratado",
+  "fase": "Fase III",
+  "biomarcador": "dMMR/MSI-H",
+  "poblacion": "Cáncer de recto localmente avanzado dMMR/MSI-H en estadio II/III no tratado previamente",
+  "estado": "proxima_apertura",
+  "tipo_estudio": "ensayo"
  }
 ]
