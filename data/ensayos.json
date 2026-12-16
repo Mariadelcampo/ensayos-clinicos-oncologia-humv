@@ -1324,16 +1324,6 @@
   "tipo_estudio": "ensayo"
  },
  {
-  "id": "proxima-7",
-  "area": "Digestivo",
-  "subtipo": "Digestivo (varios)",
-  "contexto": "Avanzado",
-  "fase": "Fase II",
-  "poblacion": "Cáncer digestivo avanzado",
-  "estado": "proxima_apertura",
-  "tipo_estudio": "ensayo"
- },
- {
   "id": "proxima-8",
   "area": "Digestivo",
   "subtipo": "Gástrico",
