@@ -11,3 +11,5 @@ Configuración en Cloudflare Pages:
 - Variable secreta: `NOTION_TOKEN` (la llave de la integración "Web ensayos HUMV")
 
 Nunca datos de pacientes.
+
+Estado (21-dic-2026): proyecto Pages `ensayos-oncologia-humv` creado; secreto NOTION_TOKEN configurado en Cloudflare.
