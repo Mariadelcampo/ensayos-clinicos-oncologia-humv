@@ -40,6 +40,6 @@ export async function onRequestGet({ request, env, waitUntil }) {
       return out;
     });
   } catch (e) {
-    return new Response(JSON.stringify({ error: "No se pudo leer Notion" }), { status: 502, headers: { "Content-Type": "application/json" } });
+    return new Response(JSON.stringify({ error: "No se pudo leer Notion", motivo: !env.NOTION_TOKEN ? "falta la llave" : (String(e.message).match(/^Notion \d+/) || ["error interno"])[0] }), { status: 502, headers: { "Content-Type": "application/json" } });
   }
 }
