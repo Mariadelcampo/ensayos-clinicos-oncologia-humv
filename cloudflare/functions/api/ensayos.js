@@ -40,6 +40,6 @@ export async function onRequestGet({ request, env, waitUntil }) {
       return out;
     });
   } catch (e) {
-    return new Response(JSON.stringify({ error: "No se pudo leer Notion", motivo: !env.NOTION_TOKEN ? "falta la llave" : (String(e.message).match(/^Notion \d+/) || ["error interno"])[0] }), { status: 502, headers: { "Content-Type": "application/json" } });
+    return new Response(JSON.stringify({ error: "No se pudo leer Notion", motivo: !env.NOTION_TOKEN ? "falta la llave" : (String(e.message).match(/^Notion \d+/) || ["error interno"])[0], tipo_llave: (env.NOTION_TOKEN||"").trim().slice(0,4) + "… (" + (env.NOTION_TOKEN||"").length + " caracteres" + ((env.NOTION_TOKEN||"") !== (env.NOTION_TOKEN||"").trim() ? ", con espacios" : "") + ")" }), { status: 502, headers: { "Content-Type": "application/json" } });
   }
 }
