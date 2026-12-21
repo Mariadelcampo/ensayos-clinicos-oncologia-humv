@@ -12,5 +12,5 @@ Configuración en Cloudflare Pages:
 
 Nunca datos de pacientes.
 
-Estado (21-dic-2026): proyecto Pages `ensayos-oncologia-humv` creado; secreto NOTION_TOKEN configurado en Cloudflare.
+Estado (21-dic-2026): proyecto Pages `ensayos-oncologia-humv` creado; secreto NOTION_TOKEN configurado en Cloudflare (llave ntn_).
 Si se cambia el secreto, hay que volver a publicar (nuevo commit o "Retry deployment").
