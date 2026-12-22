@@ -121,6 +121,7 @@ h2 { color: var(--text); font-size:1.65rem; font-weight:400; margin:0 0 .5rem; }
 .dn li::before { content:""; width:.75rem; height:.75rem; border-radius:50%; background:var(--c); }
 .dn li small { grid-column:2; color:var(--text-2); font-size:.92rem; }
 .ared { margin-top:1rem; }
+.ared .sub:empty { display:none; }
 .ared .sub { color: var(--text-2); margin:.2rem 0 0; }
 #chRed svg { display:block; width:100%; height:auto; max-width:1060px; margin:0 auto; }
 #chRed text { font-family:inherit; fill: var(--text); pointer-events:none; }
@@ -1110,7 +1111,7 @@ footer { margin-top:3rem; padding:2rem 16px; text-align:center; font-size:.85rem
     var proms = Object.keys(P).map(function (k) { return P[k]; }).sort(function (x, y) { return y.n - x.n || x.nom.localeCompare(y.nom, "es"); });
     // Orden de las áreas en el óvalo de partida: las que comparten promotores, cerca
     var orden = ["Digestivo", "Genitourinario", "Pulmón", "Mama", "Cabeza y cuello", "Melanoma y piel", "Ginecológico", "Cerebrales", "Tiroides y neuroendocrinos", VARIOS].filter(function (a) { return porA[a]; });
-    document.getElementById("subRed").textContent = proms.length + " promotores, unidos a las áreas en las que tenemos ensayos con ellos. Cuanto más grande el círculo, más ensayos." + (movil ? " Toca un punto para ver su nombre." : "");
+    document.getElementById("subRed").textContent = movil ? "Toca un punto para ver su nombre." : "";
 
     var W = movil ? 460 : 1060, H = movil ? 640 : 760, cx = W / 2, cy = H / 2, FT = 13, maxP = proms[0].n, E = movil ? .75 : 1;
     var pA = {}, N = [], K = [];
