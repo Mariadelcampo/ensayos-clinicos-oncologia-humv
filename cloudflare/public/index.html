@@ -483,10 +483,10 @@ footer { margin-top:3rem; padding:2rem 16px; text-align:center; font-size:.85rem
     <p id="pdfMsg" role="status"></p>
     <div class="organs" id="organs" aria-label="Ensayos con reclutamiento abierto por área"></div>
     <div class="filters">
-      <div class="q"><label for="q">Buscar</label><input id="q" type="search" placeholder="Código, fármaco, población…"></div>
+      <div class="q"><label for="q">Buscar</label><input id="q" type="search" placeholder="Código, fármaco, biomarcador…"></div>
       <div><span class="lb" id="lArea">Patología</span><details class="msel" id="fArea"><summary aria-labelledby="lArea fAreat"><span id="fAreat">Todas</span></summary><div class="ops" role="group" aria-labelledby="lArea"></div></details></div>
       <div><label for="fFase">Fase</label><select id="fFase"><option value="">Todas</option></select></div>
-      <div><label for="fBio">Biomarcador</label><select id="fBio"><option value="">Todos</option></select></div>
+      <div><label for="fCtx">Contexto</label><select id="fCtx"><option value="">Todos</option></select></div>
     </div>
     <div class="count" id="count" aria-live="polite"></div>
     <div class="trials" id="trialList"></div>
@@ -498,10 +498,10 @@ footer { margin-top:3rem; padding:2rem 16px; text-align:center; font-size:.85rem
     <p class="lead">Ensayos que se abrirán próximamente en la unidad.</p>
     <div class="organs" id="organs2" aria-label="Próximas aperturas por área"></div>
     <div class="filters">
-      <div class="q"><label for="q2">Buscar</label><input id="q2" type="search" placeholder="Población, contexto, biomarcador…"></div>
+      <div class="q"><label for="q2">Buscar</label><input id="q2" type="search" placeholder="Población, biomarcador…"></div>
       <div><span class="lb" id="lArea2">Patología</span><details class="msel" id="fArea2"><summary aria-labelledby="lArea2 fArea2t"><span id="fArea2t">Todas</span></summary><div class="ops" role="group" aria-labelledby="lArea2"></div></details></div>
       <div><label for="fFase2">Fase</label><select id="fFase2"><option value="">Todas</option></select></div>
-      <div><label for="fBio2">Biomarcador</label><select id="fBio2"><option value="">Todos</option></select></div>
+      <div><label for="fCtx2">Contexto</label><select id="fCtx2"><option value="">Todos</option></select></div>
     </div>
     <div class="count" id="count2" aria-live="polite"></div>
     <div class="trials" id="soonList"></div>
@@ -831,9 +831,13 @@ footer { margin-top:3rem; padding:2rem 16px; text-align:center; font-size:.85rem
     var x = normCtx([t.contexto || "", t.poblacion || ""]);
     return /precoz/.test(x) ? CTXS[3] : /metasta|avanzad|irresecable|resistente a la castracion|recaida|recurrente|progresion/.test(x) ? CTXS[7] : CTXS[8];
   }
+  // Orden de María para los subtipos (el resto, alfabético al final)
+  var SUBS = { "Genitourinario": ["urotelial", "renal", "prostata"], "Digestivo": ["esofago", "esofagogastrico", "gastrico", "colorrectal", "colon", "recto", "ano", "pancreas", "vias biliares", "hepatocarcinoma"] };
+  function rangoSub(t) { var l = SUBS[t.area] || [], i = l.indexOf(norm(t.subtipo)); return i < 0 ? l.length : i; }
+  function ctxDe(L) { var g = L.map(grupoCtx); return CTXS.filter(function (c) { return g.indexOf(c) >= 0; }); }
   function porSubtipo(a, b) {
     var es = function (x, y) { return (x || "").localeCompare(y || "", "es"); }, sub = function (t) { return t.subtipo && t.subtipo !== t.area ? t.subtipo : ""; };
-    return es(a.area, b.area) || (!sub(a) - !sub(b)) || es(sub(a), sub(b)) || CTXS.indexOf(grupoCtx(a)) - CTXS.indexOf(grupoCtx(b)) || es(a.nombre || a.codigo, b.nombre || b.codigo) || es(a.cohorte, b.cohorte);
+    return es(a.area, b.area) || (!sub(a) - !sub(b)) || rangoSub(a) - rangoSub(b) || es(sub(a), sub(b)) || CTXS.indexOf(grupoCtx(a)) - CTXS.indexOf(grupoCtx(b)) || es(a.nombre || a.codigo, b.nombre || b.codigo) || es(a.cohorte, b.cohorte);
   }
 
   // ---- Descargar en PDF: se crea al pulsar, con lo que se está viendo en la lista ----
@@ -946,14 +950,14 @@ footer { margin-top:3rem; padding:2rem 16px; text-align:center; font-size:.85rem
 
   function renderTrials() {
     var q = norm(document.getElementById("q").value);
-    var fa = ASEL.trials, ff = document.getElementById("fFase").value, fb = document.getElementById("fBio").value;
+    var fa = ASEL.trials, ff = document.getElementById("fFase").value, fb = document.getElementById("fCtx").value;
     var list = document.getElementById("trialList"); list.innerHTML = "";
     renderOrgans();
     var open = TRIALS.filter(function (t) { return t.estado !== "proxima_apertura"; });
     var shown = open.filter(function (t) {
       if (fa.length && fa.indexOf(t.area) < 0) return false;
       if (ff && t.fase !== ff) return false;
-      if (fb && bioList(t).indexOf(fb) < 0) return false;
+      if (fb && grupoCtx(t) !== fb) return false;
       if (!tagOk("trials", t)) return false;
       if (q) { var hay = norm([t.codigo, t.nombre, t.area, t.subtipo, t.contexto, t.fase, t.poblacion, t.intervencion, t.eu_ct, bioList(t).join(" ")].join(" ")); if (!qMatch(q, hay)) return false; }
       return true;
@@ -963,7 +967,7 @@ footer { margin-top:3rem; padding:2rem 16px; text-align:center; font-size:.85rem
     var active = !!(q || fa.length || ff || fb || SHOW_ALL || TAGF.trials.length);
     var countEl = document.getElementById("count"); countEl.innerHTML = "";
     if (open.length && !active) {
-      countEl.textContent = "Hay " + labN(open) + " en el listado. Pulsa una o varias áreas arriba, elige una fase o un biomarcador, o escribe en el buscador. ";
+      countEl.textContent = "Hay " + labN(open) + " en el listado. Pulsa una o varias áreas arriba, elige una fase o un contexto, o escribe en el buscador. ";
       var all = el("button", "linkbtn", "Ver todos"); all.type = "button";
       all.addEventListener("click", function () { SHOW_ALL = true; renderTrials(); });
       countEl.appendChild(all);
@@ -973,7 +977,7 @@ footer { margin-top:3rem; padding:2rem 16px; text-align:center; font-size:.85rem
       countEl.textContent = labN(shown) + " (de " + open.length + "). ";
       tagChips(countEl, "trials");
       var clr = el("button", "linkbtn", "Quitar filtros"); clr.type = "button";
-      clr.addEventListener("click", function () { SHOW_ALL = false; TAGF.trials = []; ASEL.trials = []; ["q", "fFase", "fBio"].forEach(function (id) { document.getElementById(id).value = ""; }); renderTrials(); });
+      clr.addEventListener("click", function () { SHOW_ALL = false; TAGF.trials = []; ASEL.trials = []; ["q", "fFase", "fCtx"].forEach(function (id) { document.getElementById(id).value = ""; }); renderTrials(); });
       countEl.appendChild(clr);
     }
     if (!open.length) { list.appendChild(el("div", "empty", "El listado de ensayos se está actualizando. Mientras tanto, escríbenos y te indicamos los ensayos disponibles.")); return; }
@@ -986,21 +990,21 @@ footer { margin-top:3rem; padding:2rem 16px; text-align:center; font-size:.85rem
     TRIALS.forEach(function (t) { if (t.area === "Fase I / tumores sólidos") t.area = VARIOS; });
     fillAreas("fArea", "trials", uniq(TRIALS.map(function (t) { return t.area; })).filter(function (a) { return a !== VARIOS || hayAbiertos(a); }));
     fillSelect("fFase", uniq(TRIALS.map(function (t) { return t.fase; })));
-    fillSelect("fBio", uniq([].concat.apply([], TRIALS.map(bioList))));
-    ["q", "fFase", "fBio"].forEach(function (id) { document.getElementById(id).addEventListener("input", renderTrials); });
+    fillSelect("fCtx", ctxDe(TRIALS.filter(function (t) { return t.estado !== "proxima_apertura"; })));
+    ["q", "fFase", "fCtx"].forEach(function (id) { document.getElementById(id).addEventListener("input", renderTrials); });
     renderTrials();
     if (ACT) drawActividad();
     var soon = TRIALS.filter(function (t) { return t.estado === "proxima_apertura"; });
     fillAreas("fArea2", "soon", uniq(soon.map(function (t) { return t.area; })));
     fillSelect("fFase2", uniq(soon.map(function (t) { return t.fase; })));
-    fillSelect("fBio2", uniq([].concat.apply([], soon.map(bioList))));
-    ["q2", "fFase2", "fBio2"].forEach(function (id) { document.getElementById(id).addEventListener("input", renderSoon); });
+    fillSelect("fCtx2", ctxDe(soon));
+    ["q2", "fFase2", "fCtx2"].forEach(function (id) { document.getElementById(id).addEventListener("input", renderSoon); });
     renderSoon();
   }
 
   function renderSoon() {
     var q = norm(document.getElementById("q2").value);
-    var fa = ASEL.soon, ff = document.getElementById("fFase2").value, fb = document.getElementById("fBio2").value;
+    var fa = ASEL.soon, ff = document.getElementById("fFase2").value, fb = document.getElementById("fCtx2").value;
     var sl = document.getElementById("soonList"); sl.innerHTML = "";
     renderOrgans(true);
     var soon = TRIALS.filter(function (t) { return t.estado === "proxima_apertura"; });
@@ -1009,7 +1013,7 @@ footer { margin-top:3rem; padding:2rem 16px; text-align:center; font-size:.85rem
     var shown = soon.filter(function (t) {
       if (fa.length && fa.indexOf(t.area) < 0) return false;
       if (ff && t.fase !== ff) return false;
-      if (fb && bioList(t).indexOf(fb) < 0) return false;
+      if (fb && grupoCtx(t) !== fb) return false;
       if (!tagOk("soon", t)) return false;
       if (q) { var hay = norm([t.area, t.subtipo, t.contexto, t.fase, t.poblacion, bioList(t).join(" ")].join(" ")); if (!qMatch(q, hay)) return false; }
       return true;
@@ -1018,11 +1022,11 @@ footer { margin-top:3rem; padding:2rem 16px; text-align:center; font-size:.85rem
       countEl.textContent = labN(shown) + " (de " + soon.length + "). ";
       tagChips(countEl, "soon");
       var clr = el("button", "linkbtn", "Quitar filtros"); clr.type = "button";
-      clr.addEventListener("click", function () { TAGF.soon = []; ASEL.soon = []; ["q2", "fFase2", "fBio2"].forEach(function (id) { document.getElementById(id).value = ""; }); renderSoon(); });
+      clr.addEventListener("click", function () { TAGF.soon = []; ASEL.soon = []; ["q2", "fFase2", "fCtx2"].forEach(function (id) { document.getElementById(id).value = ""; }); renderSoon(); });
       countEl.appendChild(clr);
     } else countEl.textContent = labN(soon) + " en próxima apertura.";
     if (!shown.length) { sl.appendChild(el("div", "empty", "Ningún estudio coincide con estos filtros.")); return; }
-    shown.sort(function (a, b) { return (a.area || "").localeCompare(b.area || "", "es"); }).forEach(function (t) { sl.appendChild(trialCard(t)); });
+    shown.sort(porSubtipo).forEach(function (t) { sl.appendChild(trialCard(t)); });
   }
 
   function sizeTeam() {
