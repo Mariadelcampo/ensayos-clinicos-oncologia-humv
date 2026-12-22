@@ -6,6 +6,7 @@ const NOMBRES = [
   [/astellas/i, "Astellas"], [/gilead/i, "Gilead"], [/iovance/i, "Iovance"], [/bicycle/i, "Bicycle"], [/basilea/i, "Basilea"],
   [/boehringer/i, "Boehringer"], [/anthos/i, "Anthos"], [/captor/i, "Captor"], [/eikon/i, "Eikon"], [/bicara/i, "Bicara"],
   [/artios/i, "Artios"], [/sandoz|hexal/i, "Sandoz"], [/medsir/i, "MEDSIR"], [/vanvitelli/i, "Univ. Vanvitelli"],
+  [/biontech/i, "BioNTech"], [/\bGEM\b|multidisciplinar de melanoma/i, "GEM"], [/jazz/i, "Jazz"], [/medicenna/i, "Medicenna"],
   [/cl[ií]nic per a la recerca/i, "Clínic Barcelona"], [/geino/i, "GEINO"], [/oncosur/i, "Fundación Oncosur"], [/canadian cancer/i, "CCTG"],
 ];
 const ACADEMICO = /grupo|group|gruppo|fundaci|universi|institut|alianza|f[eé]d[eé]ration|\b(TTD|TTCC|GEM|GEICAM|GEICO|GEINO|GETNE|SOLTI|GUARD|SOGUG|GORTEC|EORTC|UNICANCER|VHIO|FISABIO|GBG|WSG|FFCD|GONO|IFOM|IKF|Gustave Roussy)\b/i;
