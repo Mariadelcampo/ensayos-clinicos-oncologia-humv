@@ -72,6 +72,8 @@ header.hero .wrap { position:relative; z-index:1; }
 nav.top { position: sticky; top:0; z-index:10; background: var(--brand); border-bottom: 3px solid var(--band); }
 nav.top ul { list-style:none; margin:0 auto; padding: .6rem 16px 0; display:flex; gap:.3rem; overflow-x:auto; max-width:1100px; white-space:nowrap; scrollbar-width: thin; }
 nav.top a { display:block; padding:.6rem 1.05rem; color: var(--text-2); text-decoration:none; font-size:.95rem; background: var(--surface); border:1px solid var(--line); border-bottom:none; border-radius: 8px 8px 0 0; }
+@media (min-width: 761px) { nav.top ul { gap:.2rem; } nav.top a { padding:.6rem .8rem; } }
+@media (min-width: 761px) and (max-width: 1130px) { nav.top a { padding:.6rem .48rem; font-size:.85rem; } }
 nav.top a:hover { color: var(--text); background: var(--bg); }
 nav.top a.on { background: var(--band); color: #FFFFFF; border-color: var(--band); font-weight:700; }
 section { padding: 2.5rem 0 1rem; }
