@@ -132,6 +132,8 @@ h2 { color: var(--text); font-size:1.65rem; font-weight:400; margin:0 0 .5rem; }
 .lred { display:flex; flex-wrap:wrap; justify-content:center; gap:.3rem 1.5rem; margin:.5rem 0 0; font-size:.95rem; }
 .lred span::before { content:""; display:inline-block; width:.8rem; height:.8rem; margin-right:.45rem; vertical-align:-1px; border-radius:50%; background: var(--text-2); }
 .lred .aca::before { background: var(--surface); box-shadow: inset 0 0 0 2px var(--text-2); }
+/* En ordenador, cifras y gráficos de Actividad un 20 % más pequeños (la red no: no se leerían los nombres); la letra pequeña no baja de 12 px */
+@media (min-width: 761px) { .ak, .ag { zoom:.8; } .ay small, .dn li small { font-size:.95rem; } .dn .s { font-size:15px; } }
 @media (max-width: 760px) {
   .ak { grid-template-columns:1fr; gap:.6rem; } .ak .card { display:flex; align-items:center; gap:1rem; padding:.7rem 1.1rem; } .ak .n { font-size:2.6rem; min-width:2.1em; }
   .ag { grid-template-columns: minmax(0,1fr); } .ay { min-height:220px; } }
