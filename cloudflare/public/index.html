@@ -1354,9 +1354,11 @@ footer { margin-top:3rem; padding:2rem 16px; text-align:center; font-size:.85rem
 
   // ---- Descargar en PDF: se crea al pulsar, con lo que se está viendo en la lista ----
   var PDFSEL = { t: "Todas las áreas", L: [] };
+  // Los de Fase I con un tumor concreto salen también en el PDF de su área
+  var FASE1 = "Fase I / tumores sólidos", F1AREA = { "Próstata": "Genitourinario", "Renal": "Genitourinario", "Urotelial": "Genitourinario", "Mama": "Mama", "Microcítico": "Pulmón", "No microcítico": "Pulmón", "Ovario": "Ginecológico", "Colon": "Digestivo", "Colorrectal": "Digestivo", "Páncreas": "Digestivo", "Gástrico": "Digestivo", "Esófago": "Digestivo", "Hepatocarcinoma": "Digestivo", "Vías biliares": "Digestivo", "Melanoma": "Melanoma y piel" };
   function pdfSel(shown, area, otros) {
     var so = otros ? [] : TRIALS.filter(function (t) { return t.estado === "proxima_apertura" && (!area || t.area === area); });
-    PDFSEL = { t: (area || "Todas las áreas") + (otros ? " (selección)" : ""), L: shown.concat(so) };
+    PDFSEL = { t: (area || "Todas las áreas") + (otros ? " (selección)" : ""), L: shown.concat(so, otros || !area ? [] : TRIALS.filter(function (t) { return t.area === FASE1 && area !== FASE1 && F1AREA[t.subtipo] === area; })) };
     var b = document.getElementById("pdfBtn");
     b.hidden = !shown.length;
     b.title = "Descargar en PDF: " + PDFSEL.t;
@@ -1383,8 +1385,9 @@ footer { margin-top:3rem; padding:2rem 16px; text-align:center; font-size:.85rem
       mes = mes.charAt(0).toUpperCase() + mes.slice(1);
       var AZUL = [78, 110, 142], TX = [62, 60, 65], T2 = [107, 104, 112], BANDA = [225, 231, 238], LIN = [205, 213, 222];
       doc.setProperties({ title: "Ensayos clínicos · " + n.t + " · " + mes, author: "Unidad de Ensayos Clínicos, Oncología Médica, HUMV" });
-      var L = n.L.slice().sort(porSubtipo), varias = uniq(L.map(function (t) { return t.area; })).length > 1;
-      var grupo = function (t) { var s = t.subtipo || t.area; return s === t.area || !varias ? s : t.area + " · " + s; };
+      var varias = uniq(n.L.map(function (t) { return t.area; }).filter(function (a) { return a !== FASE1; })).length > 1;
+      var L = n.L.slice().sort(function (a, b) { return (varias ? 0 : (a.area === FASE1) - (b.area === FASE1)) || porSubtipo(a, b); });
+      var grupo = function (t) { var s = t.subtipo || t.area; if (t.area === FASE1) return s === FASE1 ? s : "Fase I · " + s; return s === t.area || !varias ? s : t.area + " · " + s; };
       function filas(X, soon) {
         var out = [], g = null;
         X.forEach(function (t) {
