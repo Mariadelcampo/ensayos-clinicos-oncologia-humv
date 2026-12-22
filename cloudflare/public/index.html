@@ -1338,7 +1338,7 @@ footer { margin-top:3rem; padding:2rem 16px; text-align:center; font-size:.85rem
   }
 
   // Orden de la lista: subtipo y, dentro, contexto (mismo criterio que la intranet). Manda el campo Contexto; si no aclara nada, población y tratamiento.
-  var CTXS = ["Neoadyuvancia", "Perioperatorio", "Adyuvancia", "Enfermedad precoz", "1ª línea", "2ª línea o posterior", "Avanzado (línea sin indicar)", "Otros contextos"];
+  var CTXS = ["Neoadyuvancia", "Perioperatorio", "Adyuvancia", "Enfermedad precoz", "Hormonosensible", "1ª línea", "2ª línea o posterior", "Avanzado (línea sin indicar)", "Otros contextos"];
   function normCtx(arr) { return norm(arr.join(" ").replace(/ª/g, "a").replace(/º/g, "o")); }
   function lineas(arr) {
     var t = normCtx(arr).replace(/(tras|despues de|posterior a)( la)? (neo)?adyuvancia/g, "").replace(/maximo \d+ lineas? previas?/g, "previamente tratado"), o = [];
@@ -1346,17 +1346,18 @@ footer { margin-top:3rem; padding:2rem 16px; text-align:center; font-size:.85rem
     if (/(^|[^o])adyuv/.test(t.replace(/neoadyuv/g, ""))) o.push(CTXS[2]);
     if (/perioperator/.test(t)) o.push(CTXS[1]);
     var precoz = o.length > 0;
-    if (/1[ao]?\s*linea|primera linea/.test(t) || (!precoz && /metasta|avanzad|irresecable/.test(t) && /sin tratamiento (sistemico )?previo|no tratado previamente/.test(t))) o.push(CTXS[4]);
-    if (/2[ao]?\s*(o 3[ao]?\s*)?linea|segunda linea|[34][ao]?\s*(o 4[ao]?\s*)?linea|previamente tratad|tratado previamente|tras inmunoterapia|tras platino|tras arpi|progresado|progresion al tratamiento/.test(t.replace(/no tratado previamente/g, ""))) o.push(CTXS[5]);
+    if (/1[ao]?\s*linea|primera linea/.test(t) || (!precoz && /metasta|avanzad|irresecable/.test(t) && /sin tratamiento (sistemico )?previo|no tratado previamente/.test(t))) o.push(CTXS[5]);
+    if (/2[ao]?\s*(o 3[ao]?\s*)?linea|segunda linea|[34][ao]?\s*(o 4[ao]?\s*)?linea|previamente tratad|tratado previamente|tras inmunoterapia|tras platino|tras arpi|progresado|progresion al tratamiento/.test(t.replace(/no tratado previamente/g, ""))) o.push(CTXS[6]);
     return o;
   }
   function grupoCtx(t) {
     var l = lineas([t.contexto || ""]);
+    if (!l.length && /hormonosensible/.test(normCtx([t.contexto || "", t.poblacion || ""]))) return CTXS[4];
     if (!l.length) l = lineas([t.contexto || "", t.poblacion || "", t.intervencion || ""]);
     if (l.indexOf(CTXS[1]) >= 0 || (l.indexOf(CTXS[0]) >= 0 && l.indexOf(CTXS[2]) >= 0)) return CTXS[1];
     for (var i = 0; i < CTXS.length; i++) if (l.indexOf(CTXS[i]) >= 0) return CTXS[i];
     var x = normCtx([t.contexto || "", t.poblacion || ""]);
-    return /precoz/.test(x) ? CTXS[3] : /metasta|avanzad|irresecable|resistente a la castracion|recaida|recurrente|progresion/.test(x) ? CTXS[6] : CTXS[7];
+    return /precoz/.test(x) ? CTXS[3] : /metasta|avanzad|irresecable|resistente a la castracion|recaida|recurrente|progresion/.test(x) ? CTXS[7] : CTXS[8];
   }
   function porSubtipo(a, b) {
     var es = function (x, y) { return (x || "").localeCompare(y || "", "es"); }, sub = function (t) { return t.subtipo && t.subtipo !== t.area ? t.subtipo : ""; };
