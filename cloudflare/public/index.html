@@ -28,6 +28,7 @@
   --badge-soon-bg: #FFF1D6; --badge-soon-tx: #7A4A00;
   --badge-pause-bg: #C62828; --badge-pause-tx: #FFFFFF;
   --s1:#437742; --s2:#DA525D; --s3:#5A82B3; --s4:#B09F36; --s5:#F15A30; --s6:#9A72AA; --s7:#8B835B; --s8:#C49A6C; --s9:#A84222; --s10:#5F6B73;
+  --f1:#DEA135; --f2:#E0657F; --f3:#4B7FBE; --an:#A8C6E6; --anh:#4B7FBE;
   --p1:#A9C3CF; --p2:#588194; --p3:#162A41; --heat:#2F6E6C; --heat-hi:#FFFFFF; --y1:#C59F6B; --y1l:#C59F6B; --y2:#F37F94; --y3:#AE5224; --y4:#1A7444; --h0:#FDEADF; --h1:#F9CAC4; --h2:#E58A8F; --h3:#B9474A; --h4:#7A2530;
 }
 @media (prefers-color-scheme: dark) {
@@ -37,7 +38,7 @@
     --brand:#2A2F37; --brand-ink:#F1F1F3; --brand-line:#B7CCDB; --accent:#B7CCDB; --btn-bg:#B7CCDB; --btn-tx:#3E3C41; --lead:#B7CCDB; --band:#4E6B87; --brand-fade: rgba(42,47,55,.75);
     --badge-open-bg:#173A24; --badge-open-tx:#9BE0B0; --badge-soon-bg:#3D2E10; --badge-soon-tx:#F5CF85; --badge-pause-bg:#C62828; --badge-pause-tx:#FFFFFF;
     --s1:#6FA86E; --s2:#E87A83; --s3:#86A8D6; --s4:#CDBB55; --s5:#F47D59; --s6:#B597C3; --s7:#ADA57C; --s8:#D9B48A; --s9:#C9684A; --s10:#9AA6AE;
-    --p1:#3E5C6C; --p2:#7FA6B8; --p3:#D6E4E7; --heat:#8CC8C4; --heat-hi:#1C1B1F; --y1:#D2B184; --y1l:#D2B184; --y2:#F59AAB; --y3:#D0743F; --y4:#4FA373; --h0:#3B2B2D; --h1:#6A3A40; --h2:#B0545A; --h3:#E58A8F; --h4:#FBD9D3;
+    --f1:#C48F2C; --f2:#D9637C; --f3:#5E92D2; --an:#48658A; --anh:#7FB0E8; --p1:#3E5C6C; --p2:#7FA6B8; --p3:#D6E4E7; --heat:#8CC8C4; --heat-hi:#1C1B1F; --y1:#D2B184; --y1l:#D2B184; --y2:#F59AAB; --y3:#D0743F; --y4:#4FA373; --h0:#3B2B2D; --h1:#6A3A40; --h2:#B0545A; --h3:#E58A8F; --h4:#FBD9D3;
   }
 }
 :root[data-theme="dark"] {
@@ -46,7 +47,7 @@
   --brand:#2A2F37; --brand-ink:#F1F1F3; --brand-line:#B7CCDB; --accent:#B7CCDB; --btn-bg:#B7CCDB; --btn-tx:#3E3C41; --lead:#B7CCDB; --band:#4E6B87; --brand-fade: rgba(42,47,55,.75);
   --badge-open-bg:#173A24; --badge-open-tx:#9BE0B0; --badge-soon-bg:#3D2E10; --badge-soon-tx:#F5CF85; --badge-pause-bg:#C62828; --badge-pause-tx:#FFFFFF;
   --s1:#4FA39F; --s2:#EE9CA1; --s3:#8FA8E0; --s4:#D9AC3A; --s5:#D86A5C; --s6:#94BCCF; --s7:#9DB04A; --s8:#D9B48A; --s9:#B396C4; --s10:#9AA6AE;
-  --p1:#3E5C6C; --p2:#7FA6B8; --p3:#D6E4E7; --heat:#8CC8C4; --heat-hi:#1C1B1F; --y1:#D2B184; --y1l:#D2B184; --y2:#F59AAB; --y3:#D0743F; --y4:#4FA373; --h0:#3B2B2D; --h1:#6A3A40; --h2:#B0545A; --h3:#E58A8F; --h4:#FBD9D3;
+  --f1:#C48F2C; --f2:#D9637C; --f3:#5E92D2; --an:#48658A; --anh:#7FB0E8; --p1:#3E5C6C; --p2:#7FA6B8; --p3:#D6E4E7; --heat:#8CC8C4; --heat-hi:#1C1B1F; --y1:#D2B184; --y1l:#D2B184; --y2:#F59AAB; --y3:#D0743F; --y4:#4FA373; --h0:#3B2B2D; --h1:#6A3A40; --h2:#B0545A; --h3:#E58A8F; --h4:#FBD9D3;
 }
 * { box-sizing: border-box; }
 input, select, button { font-family: inherit; }
@@ -109,9 +110,16 @@ h2 { color: var(--text); font-size:1.65rem; font-weight:400; margin:0 0 .5rem; }
 .ay { flex:1; display:flex; justify-content:space-around; align-items:stretch; gap:.75rem; min-height:260px; margin-top:1rem; }
 .ay div { flex:1; max-width:5.5rem; display:flex; flex-direction:column; text-align:center; }
 .ay b { flex:1; display:flex; flex-direction:column; justify-content:flex-end; font-size:1.35rem; font-weight:400; }
-.ay i { display:block; margin-top:.3rem; border-radius:4px 4px 0 0; }
+.ay i { display:block; margin-top:.3rem; border-radius:8px 8px 0 0; }
 .ay span { border-top:1px solid var(--line); padding-top:.4rem; font-size:1.1rem; font-weight:700; }
 .ay small { color: var(--text-2); font-size:.8rem; display:block; height:1.4em; line-height:1.4; }
+.dn { flex:1; display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:1rem 1.6rem; margin-top:1rem; }
+.dn svg { width:210px; height:210px; flex:none; }
+.dn .t { font-size:36px; font-weight:300; fill:var(--text); } .dn .s { font-size:13px; fill:var(--text-2); }
+.dn ul { list-style:none; margin:0; padding:0; display:grid; gap:.7rem; }
+.dn li { display:grid; grid-template-columns:.75rem 1fr; column-gap:.55rem; align-items:baseline; font-size:1.05rem; }
+.dn li::before { content:""; width:.75rem; height:.75rem; border-radius:50%; background:var(--c); }
+.dn li small { grid-column:2; color:var(--text-2); font-size:.92rem; }
 .ared .sub { color: var(--text-2); margin:.2rem 0 0; }
 #chRed svg { display:block; width:100%; height:auto; max-width:1060px; margin:0 auto; }
 #chRed text { font-family:inherit; fill: var(--text); pointer-events:none; }
@@ -510,7 +518,7 @@ footer { margin-top:3rem; padding:2rem 16px; text-align:center; font-size:.85rem
     </div>
     <div class="ag">
       <div class="card"><h3>Pacientes incluidos por año</h3><div class="ay" id="chAnio"></div></div>
-      <div class="card"><h3 id="hFase">Pacientes incluidos por fase</h3><div class="ay" id="chFase"></div></div>
+      <div class="card"><h3 id="hFase">Pacientes incluidos por fase</h3><div class="dn" id="chFase"></div></div>
     </div>
     <div class="card ared">
       <h3>Promotores con los que colaboramos</h3>
@@ -998,9 +1006,25 @@ footer { margin-top:3rem; padding:2rem 16px; text-align:center; font-size:.85rem
 
     var anios = Object.keys(ACT.porAnio).sort();
     document.getElementById("hFase").textContent = "Pacientes incluidos por fase, desde " + anios[0];
-    columnas("chAnio", anios, ACT.porAnio, ["--accent"], function (y) { return y === ACT.anio ? "hasta hoy" : ""; });
-    columnas("chFase", Object.keys(ACT.porFase).sort(), ACT.porFase, ["--p1", "--p2", "--p3"], function () { return ""; });
+    columnas("chAnio", anios, ACT.porAnio, anios.map(function (y) { return y === ACT.anio ? "--anh" : "--an"; }), function (y) { return y === ACT.anio ? "hasta hoy" : ""; });
+    donut("chFase", Object.keys(ACT.porFase).sort(), ACT.porFase, ["--f1", "--f2", "--f3"]);
     drawRed();
+  }
+
+  function donut(id, claves, val, cols) {
+    var box = document.getElementById(id), R = 80, L = 2 * Math.PI * R, NS = "http://www.w3.org/2000/svg", ac = 0;
+    var tot = claves.reduce(function (a, k) { return a + val[k]; }, 0), ul = el("ul"); box.innerHTML = "";
+    function n(t, at, txt) { var e = document.createElementNS(NS, t); for (var k in at) e.setAttribute(k, at[k]); if (txt) e.textContent = txt; return e; }
+    var svg = n("svg", { viewBox: "0 0 210 210", role: "img", "aria-label": claves.map(function (k) { return k + ": " + val[k]; }).join(", ") });
+    claves.forEach(function (k, j) {
+      var l = val[k] / tot * L, c = "var(" + cols[j % cols.length] + ")", pc = Math.round(val[k] / tot * 100) + " %";
+      var a = n("circle", { cx: 105, cy: 105, r: R, fill: "none", "stroke-width": 34, "stroke-dasharray": Math.max(l - 3, 1) + " " + L, "stroke-dashoffset": -ac, transform: "rotate(-90 105 105)" });
+      a.style.stroke = c; ac += l; tipOn(a, k + ": " + fmt(val[k]) + " pacientes (" + pc + ")"); svg.appendChild(a);
+      var li = el("li", null, k); li.style.setProperty("--c", c); li.appendChild(el("small", null, fmt(val[k]) + " · " + pc)); ul.appendChild(li);
+    });
+    svg.appendChild(n("text", { x: 105, y: 110, "text-anchor": "middle", "class": "t" }, fmt(tot)));
+    svg.appendChild(n("text", { x: 105, y: 130, "text-anchor": "middle", "class": "s" }, "pacientes"));
+    box.appendChild(svg); box.appendChild(ul);
   }
 
   function columnas(id, claves, val, cols, nota) {
