@@ -96,62 +96,42 @@ h2 { color: var(--text); font-size:1.65rem; font-weight:400; margin:0 0 .5rem; }
 .jefe .jn { margin:0; font-size:1rem; color: var(--text, #3E3C41); max-width:none; }
 .jefe .jr { margin:.35rem 0 0; font-size:.78rem; text-transform:uppercase; letter-spacing:.07em; color: var(--text-2); max-width:none; line-height:1.4; }
 @media (max-width: 760px) { .unitop { grid-template-columns: 1fr; } .jefes { flex-direction:row; flex-wrap:wrap; } .jefe { flex:1 1 12rem; } }
-#actividad .act-vacia, #actividad .kini { display:none !important; }
-#actividad::after { display:none; }
-#actividad .act-kpis { grid-template-columns: repeat(4, minmax(0,1fr)); gap:.8rem; margin-bottom:.9rem; }
-#actividad .act-kpis .kpi { padding:.7rem 1rem; }
-#actividad .charts.one { display:grid; grid-template-columns: repeat(8, minmax(0,1fr)); gap:.9rem; }
-#actividad .charts .chart:nth-child(1) { grid-column: span 5; order:3; } #actividad .charts .chart:nth-child(6) { order:2; } #actividad .charts .chart.red { order:1; } #actividad .charts .chart.mapa { order:4; } #actividad .charts .chart:nth-child(2) { grid-column: 1 / -1; order: 99; } #actividad .charts .chart:nth-child(2) .fpanel { display:none; } #actividad .charts .chart:nth-child(6) { grid-column: span 3; }
-#actividad .charts .chart.mapa { grid-column: span 3; } #actividad .charts .chart.red { grid-column: span 5; }
-#actividad .mapa .mapbox { flex:1; min-height:0; display:flex; align-items:center; justify-content:center; }
-#actividad .mapa img { max-width:100%; max-height:100%; object-fit:contain; mix-blend-mode:multiply; }
-@media (max-width: 1100px) { #actividad .charts.one { grid-template-columns: 1fr; } #actividad .charts .chart { grid-column: auto !important; } }
-#actividad .charts .chart:nth-child(3), #actividad .charts .chart:nth-child(4), #actividad .charts .chart:nth-child(5), #actividad .charts .chart:nth-child(7) { display:none; }
-#actividad .cbody .fpanel { display:none !important; }
-#actividad h2 { margin-bottom:.8rem; }
-#actividad .dash { display:grid; grid-template-columns: 11.5rem minmax(0,1fr) 10.5rem; gap:1.2rem; align-items:start; }
-#actividad .segbar.segder { border-right:none; border-left:1px solid var(--line); padding:0 0 0 1rem; }
-#actividad .segbar { display:grid; gap:.9rem; border:none; border-right:1px solid var(--line); padding:0 1rem 0 0; margin:0; position:sticky; top:1rem; }
-#actividad .segbar .opts { display:grid; gap:3px; }
-#actividad .segbar .opts button { padding:.22rem .5rem; font-size:.78rem; }
-#actividad h2 { margin-top:0; }
-#actividad .act-kpis .kpi .n { font-size:1.9rem; line-height:1.1; }
-#actividad .act-kpis .kpi .l { font-size:.78rem; line-height:1.25; }
-#actividad .act-kpis .kpi { padding:.5rem .9rem; }
-#actividad.view { width: min(1400px, 96vw); margin-left: calc(50% - min(700px, 48vw)); }
-#actividad > h2 { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); }
-#actividad { padding-top:1rem; }
-#actividad .charts .chart { height: 318px; overflow:hidden; display:flex; flex-direction:column; }
-#actividad .chart .sub { display:none; }
-#actividad .chart h3 { font-size:.92rem; }
-#actividad .cbody, #actividad .cmain { flex:1; min-height:0; display:flex; flex-direction:column; align-items:stretch; }
-#actividad .cmain { width:100%; }
-#actividad .svgbox { flex:1; min-height:0; display:flex; justify-content:center; }
-#actividad .svgbox { overflow:hidden; } #actividad .svgbox svg { display:block; }
-#actividad .bars { flex:1; min-height:0; overflow:auto; font-size:.78rem; }
-#actividad .legend { display:flex; flex-wrap:wrap; gap:.1rem .7rem; }
-#actividad .chart .legend { font-size:.75rem; margin-bottom:.2rem; }
-@media (max-width: 900px) { #actividad .dash { grid-template-columns: 1fr; } #actividad .segbar { position:static; border-right:none; } #actividad .segbar.segder { border-left:none; padding:0; order:-1; } }
-#actividad .cbody { grid-template-columns: 1fr !important; }
-#actividad .chart { padding:.8rem 1rem; }
-#actividad .red { padding:.8rem 1rem; }
-#actividad #chRed { flex:1; min-height:0; }
-#actividad .red .sub2 { font-size:.8rem; color:var(--text-2); margin:.2rem 0 .4rem; max-width:70ch; }
-#actividad .red .nota { font-size:.72rem; color:var(--text-2); margin:.3rem 0 0; }
-#actividad #chRed svg { max-height:none; width:100%; height:auto; }
-#chRed svg text { font-family:inherit; pointer-events:none; fill:var(--text); font-size:10px; paint-order:stroke; stroke:var(--surface); stroke-width:3px; }
-#chRed svg text.ar { font-size:11px; font-weight:700; }
-#legRed span.hueco::before { background:var(--surface); box-shadow: inset 0 0 0 2px var(--text-2); border-radius:50%; }
-#legRed { font-size:.85rem !important; gap:1.2rem; margin:.15rem 0 0; }
-#legRed span::before { border-radius:50%; width:.9rem; height:.9rem; vertical-align:-2px; margin-right:.4rem; }
-#chRed .ed { fill:none; stroke-linecap:round; transition:opacity .2s; }
-#chRed .nd { transition:opacity .2s; cursor:default; }
-#chRed.hov .ed:not(.on), #chRed.hov .nd:not(.on) { opacity:.12; }
 
-#actividad .chart h3 { margin:0; }
-#actividad .chart .sub { margin:.1rem 0 .4rem; font-size:.8rem; }
-#actividad .bars { max-height: 210px; }
-@media (max-width: 900px) { #actividad .act-kpis, #actividad .charts.one { grid-template-columns: 1fr 1fr; } }
+/* Actividad */
+#actividad > h2 { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); }
+#actividad .card h3 { margin:0; font-size:1.1rem; }
+.ak { display:grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap:1rem; margin:1rem 0; }
+.ak .card { padding:1.3rem 1.5rem; }
+.ak .n { font-size:3.6rem; font-weight:300; line-height:1.15; height:1.15em; overflow:hidden; font-variant-numeric: tabular-nums; }
+.ak .l { color: var(--text-2); font-size:1.05rem; margin-top:.2rem; }
+.ag { display:grid; grid-template-columns: 2fr 3fr; gap:1rem; margin-bottom:1rem; }
+.ag .card { display:flex; flex-direction:column; }
+.ay { flex:1; display:flex; justify-content:space-around; align-items:stretch; gap:.75rem; min-height:260px; margin-top:1rem; }
+.ay div { flex:1; max-width:4.5rem; display:flex; flex-direction:column; text-align:center; }
+.ay b { flex:1; display:flex; flex-direction:column; justify-content:flex-end; font-size:1.35rem; font-weight:400; }
+.ay i { display:block; margin-top:.3rem; border-radius:4px 4px 0 0; background: var(--accent); }
+.ay span { border-top:1px solid var(--line); padding-top:.4rem; font-size:1.1rem; font-weight:700; }
+.ay small { color: var(--text-2); font-size:.8rem; display:block; height:1.4em; line-height:1.4; }
+.aa { flex:1; display:grid; grid-template-columns: max-content minmax(0,1fr); gap:.55rem 1rem; align-items:center; margin-top:1rem; }
+.aa span { font-size:1.05rem; }
+.aa div { display:flex; align-items:center; gap:.6rem; }
+.aa i { display:block; height:20px; min-width:4px; border-radius:0 4px 4px 0; }
+.aa b { font-size:1.15rem; font-weight:400; font-variant-numeric: tabular-nums; }
+.ared .sub { color: var(--text-2); margin:.2rem 0 0; }
+#chRed svg { display:block; width:100%; height:auto; max-width:1060px; margin:0 auto; }
+#chRed text { font-family:inherit; fill: var(--text); pointer-events:none; }
+#chRed .ar text { font-weight:700; paint-order:stroke; stroke: var(--surface); stroke-width:5px; stroke-linejoin:round; }
+#chRed path { fill:none; stroke-linecap:round; opacity:.6; transition:opacity .15s; }
+#chRed g { transition:opacity .15s; cursor:pointer; }
+#chRed .hov path:not(.on) { opacity:.06; }
+#chRed .hov g:not(.on) { opacity:.18; }
+.lred { display:flex; flex-wrap:wrap; justify-content:center; gap:.3rem 1.5rem; margin:.5rem 0 0; font-size:.95rem; }
+.lred span::before { content:""; display:inline-block; width:.8rem; height:.8rem; margin-right:.45rem; vertical-align:-1px; border-radius:50%; background: var(--text-2); }
+.lred .aca::before { background: var(--surface); box-shadow: inset 0 0 0 2px var(--text-2); }
+@media (max-width: 760px) {
+  .ak { grid-template-columns:1fr; gap:.6rem; } .ak .card { display:flex; align-items:center; gap:1rem; padding:.7rem 1.1rem; } .ak .n { font-size:2.6rem; min-width:2.1em; }
+  .ag { grid-template-columns: minmax(0,1fr); } .ay { min-height:220px; } .aa span { font-size:.95rem; }
+}
 .about .lead { font-size: 1.25rem; line-height: 1.45; }
 .lead { color: var(--lead); font-weight:400; font-size:1.08rem; line-height:1.5; margin:0 0 1.25rem; max-width: 48rem; }
 .card { background: var(--surface); border:1px solid var(--line); border-radius:12px; padding:1.25rem; }
@@ -256,12 +236,6 @@ section.view > h2 { font-size:1.9rem; margin-bottom: 1rem; }
 .top .te { font-weight:700; font-size:.85rem; margin:.05rem 0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
 .top .tv { font-size:.75rem; color:var(--muted); } .top .tv b { font-size:1rem; color:var(--ink, inherit); }
 @media (max-width:720px) { .tops { grid-template-columns:repeat(2, minmax(0,1fr)); } .tops .trofeo { display:none; } }
-#actividad { position:relative; }
-#actividad::after { content:""; position:absolute; inset:0; pointer-events:none; z-index:5; background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='420' height='300'><text x='210' y='160' text-anchor='middle' transform='rotate(-30 210 150)' font-family='Lato,sans-serif' font-size='46' font-weight='700' letter-spacing='6' fill='%23B0453A' fill-opacity='0.13'>EN REVISIÓN</text></svg>"); background-repeat:repeat; }
-#actividad .revision { display:inline-block; margin-left:.6rem; vertical-align:middle; font-size:.75rem; font-weight:700; letter-spacing:.1em; color:#fff; background:#B0453A; border-radius:4px; padding:.2rem .5rem; }
-.act-kpis .kpi { border-top:4px solid var(--c, var(--line)); }
-.act-kpis .kpi:nth-child(1) { --c: var(--s1); } .act-kpis .kpi:nth-child(2) { --c: var(--s2); } .act-kpis .kpi:nth-child(3) { --c: var(--s4); } .act-kpis .kpi:nth-child(4) { --c: var(--s5); }
-.act-kpis { margin-top:1rem; grid-template-columns: repeat(auto-fit, minmax(150px,1fr)); }
 .cols { display:flex; align-items:flex-end; gap:6px; height:190px; padding-top:1rem; border-bottom:1px solid var(--line); }
 .col { flex:1 1 0; display:flex; flex-direction:column; justify-content:flex-end; align-items:stretch; height:100%; position:relative; min-width:0; }
 .col .grp { display:flex; align-items:flex-end; gap:2px; height:100%; }
@@ -335,7 +309,6 @@ section.view > h2 { font-size:1.9rem; margin-bottom: 1rem; }
   .fpanel { order:-1; border-left:none; padding-left:0; grid-template-columns: 1fr; }
   .fg .opts { display:flex; flex-wrap:wrap; }
 }
-.act-kpis .kpi:nth-child(5) { --c: var(--s3); }
 .roll { display:flex; overflow:hidden; line-height:1.15; height:1.15em; }
 .roll .dg { display:block; height:1.15em; overflow:hidden; }
 .roll .strip { display:flex; flex-direction:column; transition: transform 1.6s cubic-bezier(.12,.75,.2,1); }
@@ -535,39 +508,22 @@ footer { margin-top:3rem; padding:2rem 16px; text-align:center; font-size:.85rem
 
   <!-- ACTIVIDAD -->
   <section class="view" id="actividad">
-    <h2>Actividad de la Unidad de Ensayos de Oncología Médica del HUMV</h2>
-    <p class="lead act-vacia">Próximamente.</p>
-    <div class="dash"><aside class="fpanel segbar" id="segAct"></aside><div class="dmain">
-    <div class="grid kpis act-kpis">
-      <div class="card kpi"><div class="n roll" id="kAct">–</div><div class="l">ensayos activos</div></div>
-      <div class="card kpi"><div class="n roll" id="kAb">–</div><div class="l">ensayos con reclutamiento abierto</div></div>
-      <div class="card kpi"><div class="n roll" id="kNew">–</div><div class="l" id="kNewL">ensayos nuevos</div></div>
-      <div class="card kpi"><div class="n roll" id="kPac">–</div><div class="l" id="kPacL">pacientes incluidos</div></div>
-      <div class="card kpi kini"><div class="n roll" id="kIni">–</div><div class="l" id="kIniL">días de mediana hasta el primer paciente</div></div>
+    <h2>Actividad de la Unidad</h2>
+    <div class="ak">
+      <div class="card"><div class="n roll" id="kPac">–</div><div class="l" id="kPacL">pacientes incluidos este año</div></div>
+      <div class="card"><div class="n roll" id="kAb">–</div><div class="l">ensayos con reclutamiento abierto</div></div>
+      <div class="card"><div class="n roll" id="kNew">–</div><div class="l" id="kNewL">ensayos nuevos este año</div></div>
     </div>
-    <div class="grid charts one">
-      <div class="card chart"><h3 id="hArea">Pacientes incluidos por área</h3><p class="sub" id="subArea">Número de pacientes de cada año</p>
-        <div class="cbody"><div class="cmain"><div class="legend" id="legArea"></div><div class="svgbox" id="chArea"></div></div><aside class="fpanel" id="fpArea"></aside></div></div>
-      <div class="card chart"><h3>Ensayos abiertos por fase</h3><p class="sub" id="subFase">Porcentaje de pacientes de cada año</p>
-        <div class="cbody"><div class="cmain"><div class="legend" id="legFase"></div><div class="donuts" id="chFase"></div></div><aside class="fpanel" id="fpFase"></aside></div></div>
-      <div class="card chart"><h3>Pacientes incluidos por mes</h3><p class="sub" id="subMes">Número de pacientes incluidos cada mes, por área</p>
-        <div class="cbody"><div class="cmain"><div class="legend" id="legMes"></div><div class="svgbox" id="chMes"></div></div><aside class="fpanel" id="fpMes"></aside></div></div>
-      <div class="card chart"><h3>Pacientes incluidos por ensayo</h3><p class="sub" id="subEns">Los 12 ensayos con más pacientes</p>
-        <div class="cbody"><div class="cmain"><div class="tops" id="topEns"></div><div class="bars" id="chEns"></div><button type="button" class="linkbtn" id="btnEns">Ver todos</button></div><aside class="fpanel" id="fpEns"></aside></div></div>
-      
-      <div class="card chart"><h3>Ensayos activos por área</h3><p class="sub">Ensayos iniciados y no cerrados. Los pacientes se cuentan desde 2023</p>
-        <div class="cbody"><div class="cmain"><div class="legend" id="legAct"></div><div class="bars" id="chAct"></div></div><aside class="fpanel" id="fpAct"></aside></div></div>
-      <div class="card chart"><h3 id="hIC">Ensayos abiertos y cerrados por año</h3><p class="sub">Número de ensayos que se iniciaron (visita de inicio) y que se cerraron cada año</p>
-        <div class="cbody"><div class="cmain"><div class="legend" id="legIC"></div><div class="svgbox" id="chIC"></div></div><aside class="fpanel" id="fpIC"></aside></div></div>
-      <div class="card chart"><h3>Tiempo hasta el primer paciente</h3><p class="sub" id="subTpp">Días desde la visita de inicio hasta el primer paciente incluido. Cada punto es un ensayo; la raya marca la mediana del año.</p>
-        <div class="cbody"><div class="cmain"><div class="svgbox" id="chTpp"></div>
-        <details class="tbl"><summary>Ver mínimo y máximo por año</summary><div class="tblwrap" id="tbTpp"></div></details></div><aside class="fpanel" id="fpTpp"></aside></div></div>
-      <div class="card chart mapa"><h3>Procedencia de los pacientes</h3>
-        <div class="mapbox"><img src="data:image/png;base64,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" alt="Mapa de España: el HUMV en Cantabria recibe pacientes de Asturias, Castilla y León, País Vasco, Navarra y La Rioja"></div></div>
-      <div class="card chart red"><h3>Promotores con los que colaboramos</h3>
-      <div class="legend" id="legRed"></div><div class="svgbox" id="chRed"></div></div>
+    <div class="ag">
+      <div class="card"><h3>Pacientes incluidos por año</h3><div class="ay" id="chAnio"></div></div>
+      <div class="card"><h3 id="hArea">Pacientes incluidos por área</h3><div class="aa" id="chArea"></div></div>
     </div>
-    </div><aside class="fpanel segbar segder" id="segAct2"></aside></div>
+    <div class="card ared">
+      <h3>Promotores con los que colaboramos</h3>
+      <p class="sub" id="subRed"></p>
+      <div id="chRed"></div>
+      <p class="lred"><span class="ind">Industria farmacéutica</span><span class="aca">Grupo cooperativo o académico</span></p>
+    </div>
   </section>
 
   <!-- EQUIPO -->
@@ -620,383 +576,28 @@ footer { margin-top:3rem; padding:2rem 16px; text-align:center; font-size:.85rem
   "use strict";
   var AREAS = ["Digestivo","Genitourinario","Pulmón","Mama","Cabeza y cuello","Melanoma y piel","Ginecológico","Cerebrales"];
   var AREA_COL = ["--s1","--s2","--s3","--s4","--s5","--s6","--s7","--s9"];
-  var FASES = ["Fase I","Fase II","Fase III"];
-  var FASE_COL = ["--p1","--p2","--p3"];
   document.querySelectorAll(".eqtabs button").forEach(function (b) { b.addEventListener("click", function () {
     document.querySelectorAll(".eqtabs button").forEach(function (x) { x.setAttribute("aria-selected", x === b ? "true" : "false"); document.getElementById("eq-" + x.getAttribute("data-eq")).hidden = x !== b; });
   }); });
   var tip = document.getElementById("tip");
-  var TROFEO = '<svg class="trofeo" viewBox="0 0 64 64" aria-hidden="true"><path d="M18 8h28v14a14 14 0 0 1-28 0z" fill="#E8B83A"/><path d="M18 12H9v4a10 10 0 0 0 10 10M46 12h9v4a10 10 0 0 1-10 10" fill="none" stroke="#C9952A" stroke-width="3"/><rect x="29" y="35" width="6" height="9" fill="#C9952A"/><rect x="21" y="44" width="22" height="6" rx="2" fill="#E8B83A"/><rect x="17" y="50" width="30" height="6" rx="2" fill="#B0453A"/><path d="M32 13l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z" fill="#fff"/></svg>';
   function el(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
   function fmt(n) { return n.toLocaleString("es-ES"); }
 
   function showTip(e, text) { tip.textContent = text; tip.style.opacity = 1; tip.style.left = (e.clientX + 12) + "px"; tip.style.top = (e.clientY - 30) + "px"; }
   function hideTip() { tip.style.opacity = 0; }
 
-  function legend(id, names, cols) {
-    var l = document.getElementById(id); l.innerHTML = "";
-    names.forEach(function (n, i) { var s = el("span", null, n); s.style.setProperty("--c", "var(" + cols[i] + ")"); l.appendChild(s); });
-  }
   function tipOn(node, text) {
     node.setAttribute("aria-label", text);
     node.addEventListener("mousemove", function (e) { showTip(e, text); });
     node.addEventListener("mouseleave", hideTip);
   }
 
-  // rows: [{label, parts:[{name,value,col,onclick,dim,tip}], total?, onclick?}]
-  function bars(id, rows, opts) {
-    opts = opts || {};
-    var box = document.getElementById(id); box.innerHTML = "";
-    var tot = function (r) { return r.parts.reduce(function (a, p) { return a + p.value; }, 0); };
-    var max = opts.percent ? 1 : Math.max.apply(null, rows.map(tot).concat([1]));
-    if (!rows.length || rows.every(function (r) { return !tot(r); })) { box.appendChild(el("div", "empty", "Sin datos para este filtro.")); return; }
-    rows.forEach(function (r) {
-      var total = tot(r);
-      var row = el("div", "barrow" + (r.onclick ? " click" : ""));
-      row.appendChild(el("div", "lab", r.label));
-      var track = el("div", "track");
-      track.style.width = (opts.percent ? (total ? 100 : 0) : total / max * 100) + "%";
-      r.parts.forEach(function (p) {
-        if (!p.value) return;
-        var s = el("div", "seg" + (p.onclick || r.onclick ? " click" : "") + (p.dim ? " dim" : ""));
-        s.style.flex = p.value + " 1 0";
-        s.style.background = "var(" + p.col + ")";
-        tipOn(s, p.tip || (r.label + " · " + (p.name ? p.name + ": " : "") + fmt(p.value)));
-        if (p.onclick) s.addEventListener("click", function (e) { e.stopPropagation(); hideTip(); p.onclick(); });
-        track.appendChild(s);
-      });
-      if (r.onclick) row.addEventListener("click", function () { hideTip(); r.onclick(); });
-      var wrap = el("div"); wrap.appendChild(track); row.appendChild(wrap);
-      row.appendChild(el("div", "val", opts.percent ? "" : fmt(total)));
-      box.appendChild(row);
-    });
-  }
-
-  // cols: [{label, parts:[{name,value,col,tip}]}]  (barras agrupadas en vertical)
-  function columns(id, cols) {
-    var box = document.getElementById(id); box.innerHTML = "";
-    var max = 1;
-    cols.forEach(function (c) { c.parts.forEach(function (p) { max = Math.max(max, p.value); }); });
-    var axis = el("div", "colx");
-    cols.forEach(function (c) {
-      var col = el("div", "col"), grp = el("div", "grp");
-      c.parts.forEach(function (p) {
-        var b = el("div", "cb");
-        b.style.height = (p.value / max * 100) + "%";
-        b.style.background = "var(" + p.col + ")";
-        tipOn(b, p.tip || (c.label + " · " + (p.name ? p.name + ": " : "") + fmt(p.value)));
-        grp.appendChild(b);
-      });
-      col.appendChild(grp); box.appendChild(col);
-      axis.appendChild(el("span", null, c.label));
-    });
-    box.parentNode.insertBefore(axis, box.nextSibling);
-    if (box._axis) box._axis.remove();
-    box._axis = axis;
-  }
-
-  function table(id, head, rows) {
-    if (!document.getElementById(id)) return;
-    var t = el("table"), h = el("tr");
-    head.forEach(function (c, i) { var th = el("th", null, c); if (!i) th.style.textAlign = "left"; h.appendChild(th); });
-    var thead = el("thead"); thead.appendChild(h); t.appendChild(thead);
-    var tb = el("tbody");
-    rows.forEach(function (r) {
-      var tr = el("tr");
-      r.forEach(function (v, i) { var td = el("td", null, typeof v === "number" ? fmt(v) : v); if (!i) td.style.textAlign = "left"; tr.appendChild(td); });
-      tb.appendChild(tr);
-    });
-    t.appendChild(tb);
-    var box = document.getElementById(id); box.innerHTML = ""; box.appendChild(t);
-  }
-
-  var MESES = ["Ene","Feb","Mar","Abr","May","Jun","Jul","Ago","Sep","Oct","Nov","Dic"];
-  var MESES_L = ["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
-  var TRIAL_AREAS = AREAS.concat(["Tiroides y neuroendocrinos", "Varios tumores", "Otros", "Sin especificar"]);
-  var ACT = null, SEL = { anio: [], area: [], fase: [] }, ENS_ALL = false, DON_Y = null;
-
-  function toggle(dim, v) {
-    var a = SEL[dim], i = a.indexOf(v);
-    if (i >= 0) a.splice(i, 1); else a.push(v);
-    drawActividad();
-  }
-  function pass(dim, v) { return !SEL[dim].length || SEL[dim].indexOf(v) >= 0; }
-  function sum(rows) { return rows.reduce(function (a, r) { return a + r.n; }, 0); }
-  function by(rows, key) { var o = {}; rows.forEach(function (r) { o[r[key]] = (o[r[key]] || 0) + r.n; }); return o; }
-  function pct(v, t) { return t ? Math.round(v / t * 100) : 0; }
-
-  function slicer(id, dim, values) {
-    var box = document.getElementById(id); box.innerHTML = "";
-    values.forEach(function (v) {
-      var b = el("button", null, v); b.type = "button";
-      b.setAttribute("aria-pressed", SEL[dim].indexOf(v) >= 0 ? "true" : "false");
-      b.addEventListener("click", function () { toggle(dim, v); });
-      box.appendChild(b);
-    });
-  }
+  var ACT = null;
 
   // ---- helpers de gráficos ----
   var SVGNS = "http://www.w3.org/2000/svg";
   function sv(tag, attrs, parent) { var n = document.createElementNS(SVGNS, tag); for (var k in attrs) n.setAttribute(k, attrs[k]); if (parent) parent.appendChild(n); return n; }
-  function stext(parent, x, y, txt, cls, anchor) { var t = sv("text", { x: x, y: y, "text-anchor": anchor || "start" }, parent); if (cls) t.setAttribute("class", cls); t.textContent = txt; return t; }
-  function boxH(id, d) { var b = document.getElementById(id), h = b.clientHeight; return h > 140 ? h - 4 : d; }
-  function boxW(id) { var b = document.getElementById(id); return Math.max(260, b.clientWidth || 520); }
-  function niceMax(v, n) { if (v <= 0) return n || 4; var step = Math.pow(10, Math.floor(Math.log10(v / (n || 4)))); var m = [1, 2, 2.5, 5, 10].map(function (k) { return k * step; }).filter(function (s) { return s * (n || 4) >= v; })[0]; return m * (n || 4); }
-  function median(arr) { if (!arr.length) return null; var s = arr.slice().sort(function (a, b) { return a - b; }), m = Math.floor(s.length / 2); return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; }
-  function heatBg(v, max) {
-    if (!v) return { bg: "transparent", tx: "var(--text-2)" };
-    var t = Math.min(1, v / max) * 4, i = Math.min(3, Math.floor(t)), f = Math.round((t - i) * 100);
-    return { bg: "color-mix(in oklab, var(--h" + (i + 1) + ") " + f + "%, var(--h" + i + "))", tx: t >= 2.4 ? "var(--heat-hi)" : "var(--text)" };
-  }
-
-  // rows:[{label, dim, onclick}], cols:[{label, dim, onclick}], val(r,c), tipf(r,c,v)
-  function heatmap(id, rows, cols, val, tipf, cellClick, labW) {
-    var box = document.getElementById(id); box.innerHTML = "";
-    var narrow = cols.length > 8 && boxW(id) < 560; box.classList.toggle("narrow", narrow);
-    box.style.gridTemplateColumns = (labW || "7.5rem") + " repeat(" + cols.length + ", minmax(0,1fr)) 3rem";
-    var max = 1;
-    rows.forEach(function (r) { cols.forEach(function (c) { max = Math.max(max, val(r, c)); }); });
-    box.appendChild(el("div"));
-    cols.forEach(function (c) {
-      var h = el("div", "hh" + (c.dim ? " dim" : "") + (c.onclick ? " click" : ""), narrow && c.short ? c.short : c.label);
-      if (c.onclick) h.addEventListener("click", function () { hideTip(); c.onclick(); });
-      box.appendChild(h);
-    });
-    box.appendChild(el("div", "hh", "Total"));
-    rows.forEach(function (r) {
-      var l = el("div", "hl" + (r.dim ? " dim" : "") + (r.onclick ? " click" : ""), r.label);
-      if (r.onclick) l.addEventListener("click", function () { hideTip(); r.onclick(); });
-      box.appendChild(l);
-      var tot = 0;
-      cols.forEach(function (c) {
-        var v = val(r, c), k = heatBg(v, max);
-        if (!c.dim) tot += v;
-        var cell = el("div", "hc" + (c.dim || r.dim ? " dim" : ""), v ? fmt(v) : "");
-        cell.style.background = k.bg; cell.style.color = k.tx;
-        tipOn(cell, tipf(r, c, v));
-        if (cellClick) cell.addEventListener("click", function () { hideTip(); cellClick(r, c); });
-        box.appendChild(cell);
-      });
-      box.appendChild(el("div", "ht" + (r.dim ? " dim" : ""), fmt(tot)));
-    });
-    return max;
-  }
-  function heatKey(id, max) { var k = document.getElementById(id); k.innerHTML = ""; k.appendChild(el("span", null, "1")); k.appendChild(el("i")); k.appendChild(el("span", null, fmt(max) + " pacientes")); }
-
-  // Columnas agrupadas (como el dashboard): groups:[{label,key,dim,onclick}], series:[{name,key,col,line,dim}]
-  function groupedCols(id, groups, series, val, tipf) {
-    var box = document.getElementById(id); box.innerHTML = "";
-    var W = boxW(id), H = boxH(id, 290), L = 34, R = 8, T = 18, B = 44, iw = W - L - R, ih = H - T - B;
-    var svg = sv("svg", { width: W, height: H, viewBox: "0 0 " + W + " " + H, role: "img" }, box);
-    var mx = 1; groups.forEach(function (g) { series.forEach(function (s) { mx = Math.max(mx, val(g, s)); }); });
-    var max = niceMax(mx), y = function (v) { return T + ih - ih * v / max; };
-    var gw = iw / groups.length, bw = Math.min(46, Math.max(3, (gw * 0.78 - 2 * (series.length - 1)) / series.length)), inner = bw * series.length + 2 * (series.length - 1);
-    var showVals = bw >= 18;
-    var gr = sv("g", { "class": "grid" }, svg);
-    for (var t = 0; t <= 4; t++) { var v = max * t / 4; sv("line", { x1: L, x2: L + iw, y1: y(v), y2: y(v) }, gr); stext(svg, L - 6, y(v) + 4, fmt(v), null, "end"); }
-    groups.forEach(function (g, gi) {
-      var x0 = L + gw * gi + (gw - inner) / 2;
-      series.forEach(function (s, si) {
-        var v = val(g, s), x = x0 + si * (bw + 2), h = ih * v / max, op = (g.dim || s.dim) ? .25 : 1;
-        if (v) {
-          var r = Math.min(4, bw / 2, h);
-          var path = sv("path", { d: "M" + x + " " + (T + ih) + " V" + (T + ih - h + r) + " Q" + x + " " + (T + ih - h) + " " + (x + r) + " " + (T + ih - h) + " H" + (x + bw - r) + " Q" + (x + bw) + " " + (T + ih - h) + " " + (x + bw) + " " + (T + ih - h + r) + " V" + (T + ih) + " Z" }, svg);
-          path.style.fill = "var(" + s.col + ")"; path.style.opacity = op; path.style.cursor = "pointer";
-          if (s.line) { path.style.stroke = "var(" + s.line + ")"; path.style.strokeWidth = "1"; }
-          tipOn(path, tipf(g, s, v));
-          if (g.onclick) path.addEventListener("click", function () { hideTip(); g.onclick(); });
-          if (showVals) { var tv = stext(svg, x + bw / 2, T + ih - h - 4, fmt(v), null, "middle"); tv.style.opacity = op; tv.style.fontSize = "10px"; }
-        }
-      });
-      var lab = g.label.split(" ");
-      var mid = L + gw * gi + gw / 2, lines = [];
-      if (gw < 90 && lab.length > 1) { lines = [lab[0], lab.slice(1).join(" ")]; } else lines = [g.label];
-      lines.forEach(function (ln, li) {
-        var tl = stext(svg, mid, T + ih + 16 + li * 13, ln.length > 14 && gw < 70 ? ln.slice(0, 12) + "…" : ln, "lab", "middle");
-        tl.style.opacity = g.dim ? .35 : 1; tl.style.fontSize = "11px";
-      });
-    });
-    sv("line", { x1: L, x2: L + iw, y1: T + ih, y2: T + ih, "class": "base" }, svg);
-  }
-
-  // Barras finas apiladas: xs:[{label,tick,tip}], series:[{name,col}]
-  function stackCols(id, xs, series, val) {
-    var box = document.getElementById(id); box.innerHTML = "";
-    var W = boxW(id), H = 240, L = 30, R = 6, T = 12, B = 26, iw = W - L - R, ih = H - T - B;
-    var tots = xs.map(function (x) { return series.reduce(function (t, s) { return t + val(x, s); }, 0); });
-    if (!tots.some(Boolean)) { box.appendChild(el("div", "empty", "Sin datos para este filtro.")); return; }
-    var max = niceMax(Math.max.apply(null, tots.concat([1]))), y = function (v) { return T + ih - ih * v / max; };
-    var svg = sv("svg", { width: W, height: H, viewBox: "0 0 " + W + " " + H, role: "img" }, box);
-    var gr = sv("g", { "class": "grid" }, svg);
-    for (var t = 0; t <= 4; t++) { var v = max * t / 4; sv("line", { x1: L, x2: L + iw, y1: y(v), y2: y(v) }, gr); stext(svg, L - 6, y(v) + 4, fmt(v), null, "end"); }
-    var cw = iw / xs.length, bw = Math.max(2, Math.min(14, cw * 0.55));
-    xs.forEach(function (x, i) {
-      var cx = L + cw * i + cw / 2, acc = 0, parts = [];
-      series.forEach(function (s) {
-        var v = val(x, s); if (!v) return;
-        var y0 = y(acc), y1 = y(acc + v); acc += v;
-        var r = sv("rect", { x: cx - bw / 2, y: y1, width: bw, height: Math.max(0, y0 - y1 - 1), rx: Math.min(2, bw / 2) }, svg);
-        r.style.fill = "var(" + s.col + ")";
-        parts.push(s.name + ": " + fmt(v));
-      });
-      if (x.tick) { var tl = sv("line", { x1: L + cw * i, x2: L + cw * i, y1: T, y2: T + ih + 6 }, svg); tl.style.stroke = "var(--line)"; }
-      if (x.label) stext(svg, x.tick ? L + cw * i + 3 : cx, H - 8, x.label, null, x.tick ? "start" : "middle");
-      var hit = sv("rect", { "class": "hit", x: L + cw * i, y: T, width: cw, height: ih }, svg);
-      var txt = x.tip + ": " + fmt(tots[i]) + " pacientes" + (parts.length > 1 ? "\n" + parts.join("\n") : "");
-      hit.addEventListener("mousemove", function (e) { showTip(e, txt); });
-      hit.addEventListener("mouseleave", hideTip);
-    });
-    sv("line", { x1: L, x2: L + iw, y1: T + ih, y2: T + ih, "class": "base" }, svg);
-  }
-
-  // Línea: xs:[label], series:[{name,col,vals}]
-  function lineChart(id, xs, series) {
-    var box = document.getElementById(id); box.innerHTML = "";
-    var W = boxW(id), H = boxH(id, 230), L = 34, R = 86, T = 14, B = 26, iw = W - L - R, ih = H - T - B;
-    var svg = sv("svg", { width: W, height: H, viewBox: "0 0 " + W + " " + H, role: "img" }, box);
-    var max = niceMax(Math.max.apply(null, [1].concat.apply([1], series.map(function (s) { return s.vals; }))));
-    var x = function (i) { return L + (xs.length > 1 ? iw * i / (xs.length - 1) : iw / 2); }, y = function (v) { return T + ih - ih * v / max; };
-    var g = sv("g", { "class": "grid" }, svg);
-    for (var t = 0; t <= 4; t++) { var v = max * t / 4; sv("line", { x1: L, x2: L + iw, y1: y(v), y2: y(v) }, g); stext(svg, L - 6, y(v) + 4, fmt(v), null, "end"); }
-    xs.forEach(function (lab, i) { stext(svg, x(i), H - 6, lab, null, "middle"); });
-    var labs = [];
-    series.forEach(function (s) {
-      var d = s.vals.map(function (v, i) { return (i ? "L" : "M") + x(i).toFixed(1) + " " + y(v).toFixed(1); }).join(" ");
-      var p = sv("path", { d: d, fill: "none", "stroke-width": 2, "stroke-linejoin": "round", "stroke-linecap": "round" }, svg); p.style.stroke = "var(" + s.col + ")"; if (s.dash) p.setAttribute("stroke-dasharray", "6 4");
-      s.vals.forEach(function (v, i) { var c = sv("circle", { cx: x(i), cy: y(v), r: 4, "stroke-width": 2 }, svg); c.style.fill = "var(" + s.col + ")"; c.style.stroke = "var(--surface)"; });
-      labs.push({ s: s, y: y(s.vals[s.vals.length - 1]) });
-    });
-    labs.sort(function (a, b) { return a.y - b.y; });
-    for (var i = 1; i < labs.length; i++) if (labs[i].y - labs[i - 1].y < 14) labs[i].y = labs[i - 1].y + 14;
-    labs.forEach(function (l) { stext(svg, L + iw + 8, l.y + 4, l.s.name + " " + fmt(l.s.vals[l.s.vals.length - 1]), "lab"); });
-    var xh = sv("line", { "class": "xh", y1: T, y2: T + ih }, svg);
-    xs.forEach(function (lab, i) {
-      var w = xs.length > 1 ? iw / (xs.length - 1) : iw;
-      var r = sv("rect", { "class": "hit", x: x(i) - w / 2, y: T, width: w, height: ih }, svg);
-      var txt = lab + "\n" + series.map(function (s) { return s.name + ": " + fmt(s.vals[i]); }).join("\n");
-      r.addEventListener("mousemove", function (e) { xh.setAttribute("x1", x(i)); xh.setAttribute("x2", x(i)); xh.style.opacity = 1; showTip(e, txt); });
-      r.addEventListener("mouseleave", function () { xh.style.opacity = 0; hideTip(); });
-    });
-  }
-
-  // Puntos por fila: rows:[{label, pts:[{v,tip}], dim}]
-  function dotPlot(id, rows, unit) {
-    var box = document.getElementById(id); box.innerHTML = "";
-    if (!rows.some(function (r) { return r.pts.length; })) { box.appendChild(el("div", "empty", "Sin datos para este filtro.")); return; }
-    var W = boxW(id), RH = 46, L = 44, R = 110, T = 6, B = 28, H = T + RH * rows.length + B, iw = W - L - R;
-    var all = [].concat.apply([], rows.map(function (r) { return r.pts.map(function (p) { return p.v; }); }));
-    var max = niceMax(Math.max.apply(null, all.concat([1])), 5);
-    var x = function (v) { return L + iw * Math.min(v, max) / max; };
-    var svg = sv("svg", { width: W, height: H, viewBox: "0 0 " + W + " " + H, role: "img" }, box);
-    var g = sv("g", { "class": "grid" }, svg);
-    for (var t = 0; t <= 5; t++) { var v = max * t / 5; sv("line", { x1: x(v), x2: x(v), y1: T, y2: T + RH * rows.length }, g); stext(svg, x(v), H - 10, fmt(v), null, "middle"); }
-    stext(svg, L + iw, H + 4, unit, null, "end");
-    rows.forEach(function (r, ri) {
-      var cy = T + RH * ri + RH / 2, op = r.dim ? .3 : 1;
-      stext(svg, L - 8, cy + 4, r.label, "lab", "end").style.opacity = op;
-      r.pts.forEach(function (p, i) {
-        var c = sv("circle", { cx: x(p.v), cy: cy + (((i * 7) % 9) - 4) * 3, r: 5, "stroke-width": 1.5 }, svg);
-        c.style.fill = "var(--p2)"; c.style.stroke = "var(--surface)"; c.style.opacity = r.dim ? .25 : .85;
-        tipOn(c, p.tip);
-      });
-      var m = median(r.pts.map(function (p) { return p.v; }));
-      if (m != null) {
-        var ml = sv("line", { x1: x(m), x2: x(m), y1: cy - 17, y2: cy + 17, "stroke-width": 3, "stroke-linecap": "round" }, svg); ml.style.stroke = "var(--text)"; ml.style.opacity = op;
-        var tx = stext(svg, L + iw + 10, cy + 4, "mediana " + fmt(Math.round(m)) + " d", "val"); tx.style.opacity = op;
-        stext(svg, L + iw + 10, cy + 18, r.pts.length + (r.pts.length === 1 ? " ensayo" : " ensayos")).style.opacity = op;
-      }
-    });
-  }
-
-  // Piruleta: rows:[{label,value,col,tip,onclick,dim}], ref
-  function lollipop(id, rows, ref, refLabel) {
-    var box = document.getElementById(id); box.innerHTML = "";
-    if (!rows.length) { box.appendChild(el("div", "empty", "Sin datos para este filtro.")); return; }
-    var W = boxW(id), RH = 30, L = Math.min(130, W * .36), R = 40, T = 22, B = 8, H = T + RH * rows.length + B, iw = W - L - R;
-    var max = niceMax(Math.max.apply(null, rows.map(function (r) { return r.value; }).concat([ref || 0, 1])));
-    var x = function (v) { return L + iw * v / max; };
-    var svg = sv("svg", { width: W, height: H, viewBox: "0 0 " + W + " " + H, role: "img" }, box);
-    if (ref) {
-      var rl = sv("line", { x1: x(ref), x2: x(ref), y1: T - 6, y2: H - B, "stroke-width": 1, "stroke-dasharray": "4 3" }, svg); rl.style.stroke = "var(--text-2)";
-      stext(svg, x(ref), T - 10, refLabel, null, "middle");
-    }
-    rows.forEach(function (r, i) {
-      var cy = T + RH * i + RH / 2, g = sv("g", {}, svg);
-      if (r.dim) g.style.opacity = .3;
-      stext(g, L - 10, cy + 4, r.label.length > 18 ? r.label.slice(0, 17) + "…" : r.label, "lab", "end");
-      var ln = sv("line", { x1: L, x2: x(r.value), y1: cy, y2: cy, "stroke-width": 2, "stroke-linecap": "round" }, g); ln.style.stroke = "var(" + r.col + ")";
-      var c = sv("circle", { cx: x(r.value), cy: cy, r: 6, "stroke-width": 2 }, g); c.style.fill = "var(" + r.col + ")"; c.style.stroke = "var(--surface)";
-      stext(g, x(r.value) + 10, cy + 4, r.value.toLocaleString("es-ES", { maximumFractionDigits: 1 }), "val");
-      var hit = sv("rect", { "class": "hit", x: 0, y: cy - RH / 2, width: W, height: RH }, g);
-      tipOn(hit, r.tip);
-      if (r.onclick) { hit.style.cursor = "pointer"; hit.addEventListener("click", function () { hideTip(); r.onclick(); }); }
-    });
-  }
-
-  // Donut: parts:[{name,value,col,dim,onclick}]
-  function donut(id, parts, S, unit) {
-    unit = unit || "pacientes";
-    var box = typeof id === "string" ? document.getElementById(id) : id; box.innerHTML = "";
-    var tot = parts.reduce(function (a, p) { return a + p.value; }, 0);
-    if (!tot) { box.appendChild(el("div", "empty", "Sin datos para este filtro.")); return; }
-    S = S || 180; var c = S / 2, R = S * 0.478, r = S * 0.311;
-    var svg = sv("svg", { width: S, height: S, viewBox: "0 0 " + S + " " + S, role: "img" }, box);
-    var a0 = -Math.PI / 2;
-    parts.forEach(function (p) {
-      if (!p.value) return;
-      var a1 = a0 + 2 * Math.PI * p.value / tot, big = a1 - a0 > Math.PI ? 1 : 0;
-      if (p.value === tot) a1 -= 0.0001;
-      var pt = function (rad, a) { return (c + rad * Math.cos(a)).toFixed(2) + " " + (c + rad * Math.sin(a)).toFixed(2); };
-      var path = sv("path", { d: "M" + pt(R, a0) + " A" + R + " " + R + " 0 " + big + " 1 " + pt(R, a1) + " L" + pt(r, a1) + " A" + r + " " + r + " 0 " + big + " 0 " + pt(r, a0) + " Z" }, svg);
-      path.style.fill = "var(" + p.col + ")";
-      if (p.dim) path.setAttribute("class", "dim");
-      tipOn(path, p.name + ": " + pct(p.value, tot) + " % (" + fmt(p.value) + " " + unit + ")");
-      path.addEventListener("click", function () { hideTip(); p.onclick(); });
-      a0 = a1;
-    });
-    var t1 = stext(svg, c, c + 4, fmt(parts.filter(function (p) { return !p.dim; }).reduce(function (a, p) { return a + p.value; }, 0)), null, "middle"); t1.style.fontSize = (S < 150 ? 20 : 26) + "px"; t1.style.fontWeight = "300";
-    var t2 = stext(svg, c, c + 22, unit, null, "middle"); t2.style.fontSize = "11px"; t2.style.fill = "var(--text-2)";
-    var ul = el("ul", "dlist");
-    parts.forEach(function (p) {
-      var li = el("li", p.dim ? "dim" : null), i = el("i"); i.style.setProperty("--c", "var(" + p.col + ")");
-      li.appendChild(i); li.appendChild(el("span", null, p.name));
-      var b = el("b", null, pct(p.value, tot) + " % "); b.appendChild(el("span", "n", "(" + fmt(p.value) + ")")); li.appendChild(b);
-      li.addEventListener("click", p.onclick);
-      ul.appendChild(li);
-    });
-    box.appendChild(ul);
-  }
-
-  // ---- filtros por gráfico (segmentadores a la derecha) ----
-  var FS = {
-    area: { anio: [], fase: [], area: [] }, mes: { anio: [], area: [] }, fase: { area: [] },
-    ens: { anio: [], area: [] }, act: { fase: [] }, ic: { area: [], fase: [] }, glob: { ens: [], anio: [], area: [], fase: [] }, tpp: { area: [], fase: [] }
-  };
-  function fok(st, dim, v) { var s = st[dim]; return !s || !s.length || s.indexOf(v) >= 0; }
-  // groups: [[dim, title, values, colors?]]
-  function fpanel(id, key, groups) {
-    var box = document.getElementById(id); box.innerHTML = "";
-    var st = FS[key];
-    groups.forEach(function (g) {
-      var dim = g[0], wrap = el("div", "fg" + (g[2].length <= 4 ? " row" : "")), h = el("h4", null, g[1]);
-      if (st[dim].length) { var clr = el("button", null, "Todos"); clr.type = "button"; clr.addEventListener("click", function () { st[dim] = []; drawActividad(); }); h.appendChild(clr); }
-      wrap.appendChild(h);
-      var opts = el("div", "opts");
-      g[2].forEach(function (v, i) {
-        var b = el("button"); b.type = "button";
-        if (g[3]) { var ic = el("i"); ic.style.setProperty("--c", "var(" + g[3][i] + ")"); b.appendChild(ic); }
-        b.appendChild(document.createTextNode(v));
-        b.setAttribute("aria-pressed", st[dim].indexOf(v) >= 0 ? "true" : "false");
-        b.addEventListener("click", function () { var a = st[dim], k = a.indexOf(v); if (k >= 0) a.splice(k, 1); else a.push(v); drawActividad(); });
-        opts.appendChild(b);
-      });
-      wrap.appendChild(opts); box.appendChild(wrap);
-    });
-  }
-  function selTxt(arr, all) { return arr.length ? arr.slice().sort().join(", ") : all; }
-
   // ---- números tipo tragaperras ----
-  var ROLLED = false;
   function rollTo(id, n) {
     var node = document.getElementById(id), txt = fmt(n);
     node.innerHTML = ""; node.setAttribute("aria-label", txt);
@@ -1012,164 +613,6 @@ footer { margin-top:3rem; padding:2rem 16px; text-align:center; font-size:.85rem
     requestAnimationFrame(function () { requestAnimationFrame(function () {
       strips.forEach(function (s) { s[0].style.transitionDuration = (1.3 + s[2] * 0.25) + "s"; s[0].style.transform = "translateY(-" + (s[1] * 1.15) + "em)"; });
     }); });
-  }
-
-  function drawActividad() {
-    var G = FS.glob;
-    var okE = function (r) { return !G.ens.length || (G.ens.indexOf("Activos") >= 0 && r.estado === "activo") || (G.ens.indexOf("Con reclutamiento abierto") >= 0 && r.abierto === 1); };
-    var a = Object.create(ACT); a.P = ACT.P.filter(okE); a.E = ACT.E.filter(okE);
-    var Y = a.years[a.years.length - 1];
-    fpanel("segAct", "glob", [["anio", "Año", a.years]]);
-    G.fase = []; G.ens = []; FS.fase.area = G.area.slice();
-    fpanel("segAct2", "glob", [["area", "Área", AREAS, AREA_COL]]);
-    FS.area.anio = G.anio.slice(); FS.area.area = G.area.slice(); FS.area.fase = G.fase.slice();
-    FS.mes.anio = G.anio.slice(); FS.mes.area = G.area.slice(); FS.mes.fase = G.fase.slice();
-    FS.act.fase = G.fase.slice(); FS.ic.area = G.area.slice(); FS.ic.fase = G.fase.slice();
-    var areaColsOf = function (list) { return list.map(function (x) { return AREA_COL[AREAS.indexOf(x)]; }); };
-
-    // KPIs: año en curso, o los años marcados en el filtro del primer gráfico
-    var KY = FS.area.anio.length ? FS.area.anio.slice().sort() : [Y];
-    var inKY = function (y) { return KY.indexOf(y) >= 0; };
-    var yTxt = KY.length > 1 ? KY.slice(0, -1).join(", ") + " y " + KY[KY.length - 1] : KY[0];
-    var okAF = function (r) { return fok(FS.area, "area", r.area) && fok(FS.area, "fase", r.fase); };
-    var Pk = a.P.filter(function (r) { return inKY(r.anio) && okAF(r); });
-    var EA0 = a.E.filter(function (r) { return r.estado === "activo"; });
-    var newY = sum(a.E.filter(function (r) { return inKY(r.anio_inicio) && okAF(r); }));
-    var tY = (a.T || []).filter(function (r) { return inKY(r.anio_inicio) && okAF(r); }).map(function (r) { return r.dias; });
-    var K = [["kAct", sum(EA0.filter(function (r) { return fok(G, "area", r.area) && fok(G, "fase", r.fase); }))], ["kAb", (TRIALS || []).filter(function (t) { return t.estado === "abierto" && fok(G, "area", t.area); }).length], ["kNew", newY], ["kPac", sum(Pk)], ["kIni", Math.round(median(tY) || 0)]];
-    document.getElementById("kNewL").textContent = "ensayos nuevos en " + yTxt;
-    document.getElementById("kPacL").textContent = "pacientes incluidos en " + yTxt;
-        var afTxt = FS.area.area.concat(FS.area.fase);
-    if (afTxt.length) { document.getElementById("kPacL").textContent += " (" + afTxt.join(", ") + ")"; }
-    document.getElementById("kIniL").textContent = "días de mediana hasta el primer paciente, ensayos de " + yTxt;
-    var visible = document.getElementById("actividad").classList.contains("on");
-    if (visible) {
-      K.forEach(function (k) { var n = document.getElementById(k[0]); if (n.getAttribute("data-v") !== String(k[1])) { n.setAttribute("data-v", k[1]); rollTo(k[0], k[1]); } });
-      ROLLED = true;
-    } else if (!ROLLED) K.forEach(function (k) { document.getElementById(k[0]).textContent = fmt(k[1]); });
-
-    // 1. Por área (columnas agrupadas por año, como el dashboard)
-    var F1 = FS.area;
-    fpanel("fpArea", "area", [["anio", "Año", a.years], ["area", "Área", AREAS, AREA_COL], ["fase", "Fase", FASES]]);
-    var byYA = {};
-    a.P.filter(function (r) { return fok(F1, "fase", r.fase); }).forEach(function (r) { var k = r.anio + "|" + r.area; byYA[k] = (byYA[k] || 0) + r.n; });
-    var YCOL = ["--y1", "--y2", "--y3", "--y4"];
-    var ySer = a.years.map(function (y, i) { return { name: y, key: y, col: YCOL[i % 4], line: i % 4 === 0 ? "--y1l" : null }; }).filter(function (s) { return fok(F1, "anio", s.key); });
-    legend("legArea", ySer.map(function (s) { return s.name; }), ySer.map(function (s) { return s.col; }));
-    var aTot = {}; AREAS.forEach(function (ar) { aTot[ar] = ySer.reduce(function (t, s) { return t + (byYA[s.key + "|" + ar] || 0); }, 0); });
-    document.getElementById("subArea").textContent = "Número de pacientes de cada año" + (F1.fase.length ? ", " + selTxt(F1.fase) : "");
-    groupedCols("chArea", AREAS.filter(function (x) { return fok(F1, "area", x); }).sort(function (x, y) { return aTot[y] - aTot[x]; }).map(function (ar) { return { label: ar === "Genitourinario" ? "Genito- urinario" : ar === "Ginecológico" ? "Gineco- lógico" : ar, key: ar }; }),
-      ySer, function (g, sr) { return byYA[sr.key + "|" + g.key] || 0; },
-      function (g, sr, v) { return g.key + " · " + sr.key + ": " + fmt(v) + " pacientes"; });
-
-    // 2. Por mes (barras finas apiladas por área)
-    var F2 = FS.mes;
-    fpanel("fpMes", "mes", [["anio", "Año", a.years], ["area", "Área", AREAS, AREA_COL]]);
-    var yrs = a.years.filter(function (y) { return fok(F2, "anio", y); }), ars = AREAS.filter(function (x) { return fok(F2, "area", x); });
-    var byM = {};
-    a.P.forEach(function (r) { if (fok(F2, "anio", r.anio) && fok(F2, "area", r.area) && fok(F2, "fase", r.fase)) { var k = r.anio + "|" + r.mes + "|" + r.area; byM[k] = (byM[k] || 0) + r.n; } });
-    var xs = [];
-    yrs.forEach(function (y) { MESES.forEach(function (m, i) { xs.push({ y: y, m: i + 1, label: yrs.length === 1 ? m : (i === 0 ? y : ""), tick: yrs.length > 1 && i === 0, tip: MESES_L[i] + " de " + y }); }); });
-    legend("legMes", ars, areaColsOf(ars));
-    document.getElementById("subMes").textContent = "Número de pacientes incluidos cada mes, por área · " + selTxt(F2.anio, a.years[0] + "–" + Y);
-    stackCols("chMes", xs, ars.map(function (ar) { return { name: ar, col: AREA_COL[AREAS.indexOf(ar)] }; }), function (x, s) { return byM[x.y + "|" + x.m + "|" + s.name] || 0; });
-
-    // 3. Por fase: un donut por año
-    var F3 = FS.fase;
-    fpanel("fpFase", "fase", [["area", "Área", AREAS, AREA_COL]]);
-    document.getElementById("subFase").textContent = "Ensayos que se abrieron cada año, por fase" + (F3.area.length ? " · " + selTxt(F3.area) : "");
-    legend("legFase", FASES, FASE_COL);
-    var dbox = document.getElementById("chFase"); dbox.innerHTML = "";
-    a.years.filter(function (y) { return fok(G, "anio", y); }).forEach(function (y) {
-      var cell = el("div", "dcell"); cell.appendChild(el("div", "dy", y + (y === Y ? " (hasta hoy)" : "")));
-      var w = el("div", "donutwrap"); cell.appendChild(w); dbox.appendChild(cell);
-      var byF = by(a.E.filter(function (r) { return r.anio_inicio === y && fok(F3, "area", r.area); }), "fase");
-      donut(w, FASES.map(function (fz, i) { return { name: fz, value: byF[fz] || 0, col: FASE_COL[i], onclick: function () {} }; }), 130, "ensayos");
-    });
-
-    // 4. Ranking por ensayo
-    var F4 = FS.ens;
-    fpanel("fpEns", "ens", [["anio", "Año", a.years], ["area", "Área", AREAS, AREA_COL]]);
-    var byE = {}, eArea = {};
-    a.P.forEach(function (r) { if (fok(F4, "anio", r.anio) && fok(F4, "area", r.area)) { byE[r.ensayo] = (byE[r.ensayo] || 0) + r.n; eArea[r.ensayo] = r.area; } });
-    var ens = Object.keys(byE).sort(function (x, y) { return byE[y] - byE[x] || x.localeCompare(y); });
-    var lim = ENS_ALL ? ens.length : 12;
-    document.getElementById("subEns").textContent = (ENS_ALL ? "Todos los ensayos (" + ens.length + ")" : "Los " + Math.min(12, ens.length) + " ensayos con más pacientes, de " + ens.length) + " · " + selTxt(F4.anio, a.years[0] + "–" + Y);
-    document.getElementById("btnEns").textContent = ENS_ALL ? "Ver solo los 12 primeros" : "Ver todos";
-    document.getElementById("btnEns").hidden = ens.length <= 12;
-    var shownE = ens.slice(0, lim), XN = a.ens_excel || {};
-    var tbox = document.getElementById("topEns"); tbox.innerHTML = TROFEO;
-    ens.slice(0, 5).forEach(function (e, i) {
-      var c = el("div", "top"); c.style.setProperty("--c", "var(" + AREA_COL[AREAS.indexOf(eArea[e])] + ")");
-      c.title = e + " · " + eArea[e];
-      c.appendChild(el("div", "tn", "Top " + (i + 1) + " · récord"));
-      c.appendChild(el("div", "te", XN[e] || e));
-      var v = el("div", "tv"); v.appendChild(el("b", null, fmt(byE[e]))); v.appendChild(document.createTextNode(" pacientes")); c.appendChild(v);
-      c.appendChild(el("div", "tl", eArea[e]));
-      tbox.appendChild(c);
-    });
-    bars("chEns", shownE.map(function (e) {
-      return { label: XN[e] || e, parts: [{ name: eArea[e], value: byE[e], col: AREA_COL[AREAS.indexOf(eArea[e])], tip: e + " · " + eArea[e] + ": " + fmt(byE[e]) + " pacientes" }] };
-    }));
-
-    // 7. Activos por área (con / sin pacientes)
-    fpanel("fpAct", "act", [["fase", "Fase", FASES]]);
-    var EA = EA0.filter(function (r) { return fok(FS.act, "fase", r.fase) && fok(FS.glob, "area", r.area); });
-    // Pacientes solo desde 2023 (María, 9-dic): los iniciados antes sin pacientes desde 2023 no se pueden juzgar
-    var viejo = function (r) { return !r.con_pac && r.anio_inicio && +r.anio_inicio < 2023; };
-    var ctg = function (r) { return !r.con_pac && !r.anio_inicio; }; // activos según ClinicalTrials.gov, sin visita de inicio
-    var actC = by(EA.filter(function (r) { return r.con_pac; }), "area"), actS = by(EA.filter(function (r) { return !r.con_pac && !viejo(r) && !ctg(r); }), "area"), actG = by(EA.filter(ctg), "area"), actV = by(EA.filter(viejo), "area");
-    var actT = by(EA, "area");
-    var actRows = TRIAL_AREAS.filter(function (x) { return actT[x]; }).sort(function (x, y) { return actT[y] - actT[x]; });
-    legend("legAct", ["Con pacientes incluidos desde 2023", "Iniciados desde 2023, aún sin pacientes", "Iniciados antes de 2023 (sin datos de pacientes)", "Activos según ClinicalTrials.gov (sin visita de inicio)"], ["--p3", "--p1", "--line", "--s8"]);
-    bars("chAct", actRows.map(function (x) {
-      return { label: x, parts: [
-        { name: "con pacientes", value: actC[x] || 0, col: "--p3", tip: x + ": " + fmt(actC[x] || 0) + " activos con pacientes incluidos desde 2023" },
-        { name: "sin pacientes", value: actS[x] || 0, col: "--p1", tip: x + ": " + fmt(actS[x] || 0) + " activos iniciados desde 2023 aún sin pacientes" },
-        { name: "antes de 2023", value: actV[x] || 0, col: "--line", tip: x + ": " + fmt(actV[x] || 0) + " activos iniciados antes de 2023 (no hay datos de sus pacientes)" },
-        { name: "según CT.gov", value: actG[x] || 0, col: "--s8", tip: x + ": " + fmt(actG[x] || 0) + " activos según ClinicalTrials.gov, sin visita de inicio en el Excel" }] };
-    }));
-
-    // 8. Nuevos y cerrados por año (líneas)
-    fpanel("fpIC", "ic", [["area", "Área", AREAS, AREA_COL]]);
-    var E8 = a.E.filter(function (r) { return fok(FS.ic, "area", r.area) && fok(FS.ic, "fase", r.fase); });
-    var iniY = by(E8.filter(function (r) { return r.anio_inicio; }).map(function (r) { return { k: r.anio_inicio, n: r.n }; }), "k");
-    var cieY = by(E8.filter(function (r) { return r.anio_cierre; }).map(function (r) { return { k: r.anio_cierre, n: r.n }; }), "k");
-    legend("legIC", ["Abiertos", "Cerrados"], ["--s1", "--s2"]);
-    lineChart("chIC", a.iniYears, [
-      { name: "Abiertos", col: "--s1", vals: a.iniYears.map(function (y) { return iniY[y] || 0; }) },
-      { name: "Cerrados", col: "--s2", dash: true, vals: a.iniYears.map(function (y) { return cieY[y] || 0; }) }]);
-
-    // 9. Tiempo hasta el primer paciente (puntos)
-    fpanel("fpTpp", "tpp", [["area", "Área", AREAS, AREA_COL], ["fase", "Fase", FASES]]);
-    var TP = (a.T || []).filter(function (r) { return fok(FS.tpp, "area", r.area) && fok(FS.tpp, "fase", r.fase); });
-    var tYears = Object.keys(by((a.T || []).map(function (r) { return { k: r.anio_inicio, n: 1 }; }), "k")).sort();
-    dotPlot("chTpp", tYears.map(function (y) {
-      return { label: y, pts: TP.filter(function (r) { return r.anio_inicio === y; }).map(function (r) {
-        return { v: r.dias, tip: "Iniciado en " + y + " · " + r.area + (r.fase ? " · " + r.fase : "") + ": " + fmt(r.dias) + " días" };
-      }) };
-    }), "días");
-    table("tbTpp", ["Año de inicio", "Ensayos", "Mediana (días)", "Mínimo", "Máximo"], tYears.map(function (y) {
-      var d = TP.filter(function (r) { return r.anio_inicio === y; }).map(function (r) { return r.dias; });
-      return [y, d.length, d.length ? Math.round(median(d)) : "–", d.length ? Math.min.apply(null, d) : "–", d.length ? Math.max.apply(null, d) : "–"];
-    }));
-    document.getElementById("hIC").textContent = "Ensayos abiertos y cerrados por año, desde " + a.iniYears[0];
-    document.getElementById("hArea").textContent = "Pacientes incluidos por área, desde " + a.years[0];
-    drawRed();
-  }
-
-  function renderActividad(a) {
-    document.querySelectorAll("[data-k]").forEach(function (n) { var k = n.getAttribute("data-k"); if (a[k] != null) n.textContent = fmt(a[k]); });
-    if (a.nota_2026) if (document.getElementById("nota2026")) document.getElementById("nota2026").textContent = a.nota_2026 + ".";
-    var rowsOf = function (cols, data) { return data.map(function (r) { var o = {}; cols.forEach(function (c, i) { o[c] = r[i]; }); return o; }); };
-    a.P = rowsOf(a.pac_cols, a.pac);
-    a.E = rowsOf(a.ens_cols, a.ens);
-    a.T = a.tpp ? rowsOf(a.tpp_cols, a.tpp) : [];
-    a.years = Object.keys(by(a.P, "anio")).sort();
-    a.iniYears = Object.keys(by(a.E.filter(function (r) { return r.anio_inicio; }).map(function (r) { return { k: r.anio_inicio, n: 1 }; }), "k")).filter(function (y) { return y >= "2021" && y <= String(new Date().getFullYear()); }).sort();
-    ACT = a;
-    document.getElementById("btnEns").addEventListener("click", function () { ENS_ALL = !ENS_ALL; drawActividad(); });
-    drawActividad();
   }
 
   // ---- iconos de órgano (trazo simple) ----
@@ -1543,75 +986,125 @@ footer { margin-top:3rem; padding:2rem 16px; text-align:center; font-size:.85rem
   window.addEventListener("load", function () { setTimeout(function () { route(); sizeTeam(); }, 0); });
 
 
-  // ---- Red de promotores (posiciones precalculadas en data/promotores.json) ----
-  var RED = null, RED_FIXK = null;
-  var RED_AREAS = AREAS.concat(["Tiroides y neuroendocrinos", "Varios tumores"]);
-  var RED_COL = AREA_COL.concat(["--s8", "--s10"]);
-  function drawRed() {
-    if (!RED || !document.getElementById("chRed")) return;
-    var G = FS.glob, box = document.getElementById("chRed");
-    var L = RED.L.filter(function (l) {
-      return fok(G, "area", l.area) && (!G.ens.length || (G.ens.indexOf("Activos") >= 0 && l.estado === "activo") || (G.ens.indexOf("Con reclutamiento abierto") >= 0 && l.abierto === 1));
+  // ---- Actividad: cifras, pacientes por año y por área, y red de promotores ----
+  var A_AREAS = AREAS.concat(["Tiroides y neuroendocrinos", VARIOS]), A_COL = AREA_COL.concat(["--s8", "--s10"]);
+  function areaVis(a) { return a === "Fase I / tumores sólidos" ? VARIOS : a; }
+  function areaCol(a) { return "var(" + (A_COL[A_AREAS.indexOf(a)] || "--s10") + ")"; }
+
+  function drawActividad() {
+    var visible = document.getElementById("actividad").classList.contains("on");
+    [["kPac", ACT.porAnio[ACT.anio] || 0], ["kAb", TRIALS.filter(function (t) { return t.estado === "abierto"; }).length], ["kNew", ACT.nuevos]].forEach(function (k) {
+      var n = document.getElementById(k[0]);
+      if (n.getAttribute("data-v") === String(k[1])) return;
+      if (visible) { n.setAttribute("data-v", k[1]); rollTo(k[0], k[1]); } else n.textContent = fmt(k[1]);
     });
-    var W = Math.max(520, box.clientWidth || 900), H = box.clientHeight > 140 ? box.clientHeight - 4 : Math.round(Math.min(380, Math.max(300, W * 0.33))), m = 46;
-    var X = function (x) { return m + x * (W - 2 * m); }, Yp = function (y) { return 12 + y * (H - 30); };
-    var pp = {}, pa = {}, ea = {}, tot = 0;
-    RED.prom.forEach(function (p) { pp[p[0]] = { x: X(p[2]), y: Yp(p[3]), tipo: p[1], n: 0, por: {} }; });
-    RED.areas.forEach(function (a) { pa[a[0]] = { x: X(a[1]), y: Yp(a[2]), n: 0 }; });
-    L.forEach(function (l) { var k = l.prom + "|" + l.area; ea[k] = (ea[k] || 0) + l.n; pp[l.prom].n += l.n; pp[l.prom].por[l.area] = (pp[l.prom].por[l.area] || 0) + l.n; pa[l.area].n += l.n; tot += l.n; });
-    var ns = "http://www.w3.org/2000/svg", svg = document.createElementNS(ns, "svg");
-    svg.setAttribute("viewBox", "0 0 " + W + " " + H); svg.setAttribute("width", W); svg.setAttribute("height", H);
-    svg.setAttribute("role", "img"); svg.setAttribute("aria-label", "Red de promotores y áreas: " + fmt(tot) + " ensayos");
-    var mk = function (t, at, par) { var e = document.createElementNS(ns, t); for (var k in at) e.setAttribute(k, at[k]); (par || svg).appendChild(e); return e; };
-    var gE = mk("g", {}), gN = mk("g", {}), gT = mk("g", {});
-    var FX = {}, leave = function () { hl(null); hideTip(); if (RED_FIXK && FX[RED_FIXK]) FX[RED_FIXK](); };
-    var pick = function (key, ev) { ev.stopPropagation(); RED_FIXK = RED_FIXK === key ? null : key; hl(null); if (RED_FIXK) FX[RED_FIXK](); };
-    svg.addEventListener("click", function () { RED_FIXK = null; hl(null); });
-    var hl = function (keys) { if (!keys) { box.classList.remove("hov"); svg.querySelectorAll(".on").forEach(function (n) { n.classList.remove("on"); }); return; } box.classList.add("hov"); keys.forEach(function (k) { svg.querySelectorAll('[data-k="' + k.replace(/"/g, "") + '"]').forEach(function (n) { n.classList.add("on"); }); }); };
-    Object.keys(ea).forEach(function (k) {
-      var pr = k.split("|")[0], ar = k.split("|")[1], a = pp[pr], b = pa[ar], n = ea[k];
-      var mx = (a.x + b.x) / 2 + (b.y - a.y) * 0.12, my = (a.y + b.y) / 2 - (b.x - a.x) * 0.12;
-      var e = mk("path", { "class": "ed", d: "M" + a.x + "," + a.y + "Q" + mx + "," + my + " " + b.x + "," + b.y, stroke: "var(" + RED_COL[RED_AREAS.indexOf(ar)] + ")", "stroke-width": Math.min(9, 0.8 + Math.sqrt(n) * 1.3), opacity: 0.55, "data-k": "P:" + pr }, gE);
-      e.setAttribute("data-k2", "A:" + ar);
-      e.addEventListener("mousemove", function (ev) { hl(["P:" + pr, "A:" + ar]); showTip(ev, pr + " · " + ar + ": " + n + (n === 1 ? " ensayo" : " ensayos")); });
-      e.addEventListener("mouseleave", leave);
+    document.getElementById("kPacL").textContent = "pacientes incluidos en " + ACT.anio;
+    document.getElementById("kNewL").textContent = "ensayos nuevos en " + ACT.anio;
+    if (!visible) return;
+
+    var anios = Object.keys(ACT.porAnio).sort(), maxY = Math.max.apply(null, anios.map(function (y) { return ACT.porAnio[y]; }));
+    var by = document.getElementById("chAnio"); by.innerHTML = "";
+    anios.forEach(function (y) {
+      var n = ACT.porAnio[y], c = el("div"), b = el("b", null, fmt(n)), i = el("i");
+      i.style.height = (n / maxY * 82) + "%"; b.appendChild(i); c.appendChild(b);
+      c.appendChild(el("span", null, y)); c.appendChild(el("small", null, y === ACT.anio ? "hasta hoy" : ""));
+      tipOn(c, y + ": " + fmt(n) + " pacientes"); by.appendChild(c);
     });
-    var maxP = Math.max.apply(null, Object.keys(pp).map(function (k) { return pp[k].n; }).concat([1]));
-    Object.keys(pp).forEach(function (k) {
-      var p = pp[k]; if (!p.n) return;
-      var r = 2.5 + 10 * Math.sqrt(p.n / maxP);
-      var c = mk("circle", { "class": "nd", cx: p.x, cy: p.y, r: r, fill: p.tipo === "academico" ? "var(--surface)" : "var(--text-2)", stroke: p.tipo === "academico" ? "var(--text-2)" : "var(--surface)", "stroke-width": p.tipo === "academico" ? 1.8 : 1.2, "data-k": "P:" + k }, gN);
-      var txt = k + " (" + (p.tipo === "academico" ? "grupo cooperativo / académico" : "industria") + "): " + p.n + (p.n === 1 ? " ensayo" : " ensayos") + " · " + Object.keys(p.por).sort(function (x, y) { return p.por[y] - p.por[x]; }).map(function (a) { return a + " " + p.por[a]; }).join(", ");
-      FX["P:" + k] = function () { hl(["P:" + k].concat(Object.keys(p.por).map(function (a) { return "A:" + a; }))); };
-      c.style.cursor = "pointer";
-      c.addEventListener("mousemove", function (ev) { hl(null); FX["P:" + k](); showTip(ev, txt); });
-      c.addEventListener("mouseleave", leave);
-      c.addEventListener("click", function (ev) { pick("P:" + k, ev); });
-      if (W > 900 && p.n >= 8) { var t = mk("text", { x: p.x, y: p.y - r - 4, "text-anchor": "middle", "font-size": 11, fill: "var(--text)", "class": "nd", "data-k": "P:" + k }, gT); t.textContent = k; }
+
+    var areas = Object.keys(ACT.porArea).sort(function (a, b) { return ACT.porArea[b] - ACT.porArea[a]; }), maxA = ACT.porArea[areas[0]];
+    document.getElementById("hArea").textContent = "Pacientes incluidos por área, desde " + anios[0];
+    var ba = document.getElementById("chArea"); ba.innerHTML = "";
+    areas.forEach(function (a) {
+      var n = ACT.porArea[a], d = el("div"), i = el("i"), nom = areaVis(a);
+      i.style.width = (n / maxA * 88) + "%"; i.style.background = areaCol(nom);
+      d.appendChild(i); d.appendChild(el("b", null, fmt(n))); tipOn(d, nom + ": " + fmt(n) + " pacientes");
+      ba.appendChild(el("span", null, nom)); ba.appendChild(d);
     });
-    Object.keys(pa).forEach(function (k) {
-      var a = pa[k]; if (!a.n) return;
-      var col = "var(" + RED_COL[RED_AREAS.indexOf(k)] + ")", r = 7 + 9 * Math.sqrt(a.n / Math.max(1, tot / 3));
-      var c = mk("circle", { "class": "nd", cx: a.x, cy: a.y, r: Math.min(14, r), fill: col, stroke: "var(--surface)", "stroke-width": 2, "data-k": "A:" + k }, gN);
-      var nP = Object.keys(pp).filter(function (p) { return pp[p].por[k]; });
-      FX["A:" + k] = function () { hl(["A:" + k].concat(nP.map(function (p) { return "P:" + p; }))); svg.querySelectorAll('.ed').forEach(function (e) { if (e.getAttribute("data-k2") === "A:" + k) e.classList.add("on"); else e.classList.remove("on"); }); };
-      c.style.cursor = "pointer";
-      c.addEventListener("mousemove", function (ev) { hl(null); FX["A:" + k](); showTip(ev, k + ": " + a.n + " ensayos de " + nP.length + " promotores"); });
-      c.addEventListener("mouseleave", leave);
-      c.addEventListener("click", function (ev) { pick("A:" + k, ev); });
-      var t = mk("text", { x: a.x, y: a.y + Math.min(14, r) + 14, "text-anchor": "middle", "class": "nd ar", "data-k": "A:" + k }, gT); t.textContent = k;
-    });
-    box.innerHTML = ""; box.appendChild(svg);
-    if (RED_FIXK && FX[RED_FIXK]) FX[RED_FIXK](); else RED_FIXK = null;
-    legend("legRed", ["Industria farmacéutica", "Grupo cooperativo o académico"], ["--text-2", "--line"]);
-    document.getElementById("legRed").lastChild.classList.add("hueco");
-  }
-  function initRed(d) {
-    RED = d; RED.L = d.links.map(function (r) { var o = {}; d.link_cols.forEach(function (c, i) { o[c] = r[i]; }); return o; });
     drawRed();
   }
-  initRed({"nota":"Promotor según REEC y ClinicalTrials.gov; si falta, deducido del código del promotor.","areas":[["Digestivo",0.4747,0.295],["Genitourinario",0.6533,0.34],["Pulmón",0.7637,0.4578],["Mama",0.7637,0.6033],["Cabeza y cuello",0.6533,0.7211],["Melanoma y piel",0.4747,0.7661],["Ginecológico",0.296,0.7211],["Cerebrales",0.1856,0.6033],["Tiroides y neuroendocrinos",0.1856,0.4578],["Varios tumores",0.296,0.34]],"prom":[["AstraZeneca","industria",0.6078,0.4064],["Bristol Myers Squibb","industria",0.5397,0.5048],["MSD","industria",0.5526,0.4019],["Roche","industria",0.6055,0.2979],["GSK","industria",0.6349,0.5074],["Grupo TTD","academico",0.521,0.2536],["Pfizer","industria",0.5889,0.502],["Johnson & Johnson","industria",0.5585,0.3049],["Novartis","industria",0.6042,0.5852],["AbbVie","industria",0.478,0.4506],["GETNE","academico",0.266,0.4155],["Astellas","industria",0.5147,0.3472],["GEM","academico",0.3523,0.7759],["Regeneron","industria",0.5827,0.7061],["Amgen","industria",0.6769,0.4217],["Boehringer Ingelheim","industria",0.4127,0.4722],["Fundación Oncosur","academico",0.7636,0.3634],["MEDSIR","industria",0.8338,0.6747],["Ipsen","industria",0.4133,0.3924],["Servier","industria",0.441,0.2191],["Exelixis","industria",0.3735,0.3887],["Incyte","industria",0.3625,0.2832],["Lilly","industria",0.4223,0.3147],["Arcus","industria",0.5836,0.2288],["Gilead","industria",0.8007,0.4456],["Fundación CRIS","academico",0.7474,0.2858],["BioNTech","industria",0.5676,0.5598],["Merck KGaA","industria",0.5067,0.5378],["Grupo TTCC","academico",0.6831,0.8333],["Sanofi","industria",0.4242,0.5815],["VHIO","academico",0.3739,0.206],["Bicycle","industria",0.4563,0.3628],["Daiichi Sankyo","industria",0.4353,0.1585],["Summit","industria",0.6388,0.1997],["SOLTI","academico",0.8834,0.6982],["Iovance","industria",0.3092,0.6135],["Taiho","industria",0.758,0.2269],["Clovis","industria",0.799,0.3081],["Merrimack Pharmaceuticals","industria",0.5027,0.1583],["Takeda","industria",0.5099,0.4626],["Frankfurter Institut Fuer Klinische Krebsforschung IKF","academico",0.287,0.1942],["Agios Pharmaceuticals","industria",0.3341,0.0358],["Agenus","industria",0.4216,0.0727],["Anthos Therapeutics","industria",0.267,0.1105],["Bayer","industria",0.0592,0.2801],["Apexigen","industria",0.3591,0.9633],["Gruppo Oncologico Del Nord Ovest","academico",0.302,0.0747],["Artios Pharma","industria",0.0771,0.4258],["Fundacio De Recerca Clinic Barcelona-Institut D¿Investigacions Biomediques August Pi I Sunyer","academico",0.2379,0.3028],["GEICO","academico",0.1526,0.8931],["Basilea Pharmaceutica International","industria",0.855,0.2335],["Bicara Therapeutics","industria",0.8047,0.8829],["BeiGene","industria",0.3552,0.1047],["University of Campania Luigi Vanvitelli","academico",0.2639,0.2558],["CatalYm","industria",0.9971,0.5188],["Debiopharm International","industria",0.6943,0.9767],["Queen Mary University Of London","academico",0.8792,0.3597],["Eikon Therapeutics","industria",0.4531,1.0],["European Organisation For Research And Treatment Of Cancer","academico",0.8891,0.3042],["Essa Pharma","industria",0.7703,0.1141],["Hutchison MediPharma","industria",0.4463,0.0],["Grupo Espanol De Investigacion En Neurooncologia","academico",0.0,0.7181],["GBG Forschungs","academico",0.9773,0.6946],["H3 Biomedicine","industria",0.6189,0.0959],["Henlius","industria",0.9596,0.5539],["Immunocore","industria",0.4031,0.9917],["ISA Therapeutics B.V.","industria",0.7843,0.9269],["BMS","industria",0.2942,0.4379],["Pharma Mar","industria",0.9846,0.4718],["Johnson & Johnson Enterprise Innovation","industria",0.7134,0.9197],["WntResearch","industria",0.2457,0.1594],["GORTEC","academico",0.7479,0.9616],["Nouscom S.r.l.","industria",0.077,0.2299],["Innovent Biologics (Suzhou) Co.","industria",0.5944,0.0436],["Novocure","industria",0.5643,0.0889],["GEMCAD","academico",0.5485,0.0176],["PharmaMar","industria",0.0586,0.3762],["SOGUG/GUARD","academico",0.8185,0.1247],["IFOM ETS - The AIRC Institute of Molecular Oncology","academico",0.232,0.2171],["Carrick Therapeutics","industria",0.9138,0.7872],["Jazz Pharmaceuticals Ireland","industria",0.4995,0.0015],["Eisai","industria",0.3973,0.0077],["AIO-Studien-gGmbH","academico",0.3119,0.1393],["Pharmacyclics","industria",0.4668,0.0499],["Grupo Español de Tumores Huérfanos e Infrecuentes (GETHI)","academico",0.0628,0.3283],["Seattle Genetics","industria",0.8227,0.1733],["BioLineRx","industria",0.5153,0.0639],["Infinity Pharmaceuticals","industria",0.8975,0.2512],["Fundacion Para El Progreso De La Oncologia En Cantabria","academico",0.8713,0.1812],["Fondazione GONO G.I.","academico",0.3759,0.0525],["Aveo Pharmaceuticals","industria",0.6071,0.9433],["Grupo Espanol De Investigacion En Cancer De Mama","academico",0.9553,0.7484],["CureVac","industria",0.6495,0.9631],["United Therapeutics","industria",1.0,0.4228]],"link_cols":["prom","area","estado","abierto","n"],"links":[["AIO-Studien-gGmbH","Digestivo","cerrado",0,1],["AbbVie","Digestivo","activo",0,2],["AbbVie","Digestivo","activo",1,1],["AbbVie","Digestivo","cerrado",0,2],["AbbVie","Ginecológico","activo",1,1],["AbbVie","Pulmón","activo",1,1],["Agenus","Digestivo","activo",0,1],["Agios Pharmaceuticals","Digestivo","cerrado",0,1],["Amgen","Digestivo","activo",0,1],["Amgen","Digestivo","activo",1,1],["Amgen","Pulmón","activo",1,1],["Amgen","Pulmón","cerrado",0,1],["Anthos Therapeutics","Digestivo","cerrado",0,1],["Apexigen","Melanoma y piel","cerrado",0,1],["Arcus","Digestivo","activo",0,1],["Arcus","Digestivo","cerrado",0,1],["Arcus","Genitourinario","activo",1,1],["Artios Pharma","Varios tumores","activo",1,1],["Astellas","Digestivo","activo",1,1],["Astellas","Digestivo","cerrado",0,1],["Astellas","Varios tumores","activo",1,1],["Astellas","Genitourinario","cerrado",0,2],["AstraZeneca","Digestivo","activo",0,4],["AstraZeneca","Digestivo","activo",1,7],["AstraZeneca","Digestivo","cerrado",0,2],["AstraZeneca","Varios tumores","activo",0,2],["AstraZeneca","Genitourinario","activo",0,3],["AstraZeneca","Genitourinario","activo",1,1],["AstraZeneca","Genitourinario","cerrado",0,3],["AstraZeneca","Ginecológico","activo",0,1],["AstraZeneca","Mama","activo",0,4],["AstraZeneca","Mama","activo",1,1],["AstraZeneca","Mama","cerrado",0,2],["AstraZeneca","Pulmón","activo",0,3],["AstraZeneca","Pulmón","activo",1,1],["AstraZeneca","Pulmón","cerrado",0,3],["Aveo Pharmaceuticals","Cabeza y cuello","activo",0,1],["BMS","Digestivo","cerrado",0,1],["Basilea Pharmaceutica International","Genitourinario","cerrado",0,1],["Bayer","Varios tumores","cerrado",0,1],["BeiGene","Digestivo","cerrado",0,1],["Bicara Therapeutics","Cabeza y cuello","activo",1,1],["Bicycle","Varios tumores","activo",0,1],["Bicycle","Genitourinario","activo",0,1],["BioLineRx","Digestivo","cerrado",0,1],["BioNTech","Digestivo","cerrado",0,1],["BioNTech","Melanoma y piel","cerrado",0,1],["BioNTech","Pulmón","activo",1,1],["Boehringer Ingelheim","Digestivo","cerrado",0,1],["Boehringer Ingelheim","Pulmón","cerrado",0,1],["Boehringer Ingelheim","Tiroides y neuroendocrinos","activo",1,2],["Bristol Myers Squibb","Cabeza y cuello","activo",0,1],["Bristol Myers Squibb","Digestivo","activo",0,1],["Bristol Myers Squibb","Digestivo","cerrado",0,5],["Bristol Myers Squibb","Varios tumores","activo",0,1],["Bristol Myers Squibb","Genitourinario","activo",0,3],["Bristol Myers Squibb","Genitourinario","cerrado",0,9],["Bristol Myers Squibb","Melanoma y piel","cerrado",0,2],["Bristol Myers Squibb","Pulmón","activo",0,2],["Bristol Myers Squibb","Pulmón","cerrado",0,1],["Carrick Therapeutics","Mama","cerrado",0,1],["CatalYm","Pulmón","activo",1,1],["Clovis","Genitourinario","cerrado",0,2],["CureVac","Cabeza y cuello","cerrado",0,1],["Daiichi Sankyo","Digestivo","activo",1,1],["Daiichi Sankyo","Digestivo","cerrado",0,1],["Debiopharm International","Cabeza y cuello","cerrado",0,1],["Eikon Therapeutics","Melanoma y piel","activo",1,1],["Eisai","Digestivo","cerrado",0,1],["Essa Pharma","Genitourinario","cerrado",0,1],["European Organisation For Research And Treatment Of Cancer","Genitourinario","activo",1,1],["Exelixis","Digestivo","cerrado",0,1],["Exelixis","Varios tumores","activo",0,1],["Exelixis","Genitourinario","activo",0,1],["Exelixis","Tiroides y neuroendocrinos","activo",1,1],["Fondazione GONO G.I.","Digestivo","activo",0,1],["Frankfurter Institut Fuer Klinische Krebsforschung IKF","Digestivo","activo",1,1],["Fundacio De Recerca Clinic Barcelona-Institut D¿Investigacions Biomediques August Pi I Sunyer","Digestivo","activo",1,1],["Fundacion Para El Progreso De La Oncologia En Cantabria","Genitourinario","activo",0,1],["Fundación CRIS","Genitourinario","activo",0,1],["Fundación CRIS","Genitourinario","cerrado",0,2],["Fundación Oncosur","Genitourinario","activo",1,1],["Fundación Oncosur","Genitourinario","cerrado",0,2],["Fundación Oncosur","Pulmón","cerrado",0,1],["GBG Forschungs","Mama","activo",1,1],["GEICO","Ginecológico","activo",0,1],["GEM","Cerebrales","activo",1,1],["GEM","Melanoma y piel","activo",0,2],["GEM","Melanoma y piel","cerrado",0,2],["GEMCAD","Digestivo","cerrado",0,1],["GETNE","Digestivo","cerrado",0,2],["GETNE","Tiroides y neuroendocrinos","activo",1,1],["GETNE","Tiroides y neuroendocrinos","cerrado",0,3],["GORTEC","Cabeza y cuello","activo",0,1],["GSK","Cabeza y cuello","activo",1,1],["GSK","Cabeza y cuello","cerrado",0,1],["GSK","Digestivo","activo",0,3],["GSK","Varios tumores","activo",0,1],["GSK","Genitourinario","activo",0,1],["GSK","Genitourinario","activo",1,1],["GSK","Genitourinario","cerrado",0,1],["GSK","Pulmón","activo",1,1],["GSK","Pulmón","cerrado",0,3],["Gilead","Genitourinario","cerrado",0,2],["Gilead","Mama","activo",1,1],["Grupo Espanol De Investigacion En Cancer De Mama","Mama","cerrado",0,1],["Grupo Espanol De Investigacion En Neurooncologia","Cerebrales","activo",1,1],["Grupo Español de Tumores Huérfanos e Infrecuentes (GETHI)","Varios tumores","cerrado",0,1],["Grupo TTCC","Cabeza y cuello","activo",0,1],["Grupo TTCC","Cabeza y cuello","activo",1,1],["Grupo TTCC","Cabeza y cuello","cerrado",0,1],["Grupo TTD","Digestivo","activo",0,1],["Grupo TTD","Digestivo","activo",1,2],["Grupo TTD","Digestivo","cerrado",0,8],["Grupo TTD","Genitourinario","cerrado",0,1],["Gruppo Oncologico Del Nord Ovest","Digestivo","activo",1,1],["H3 Biomedicine","Digestivo","cerrado",0,1],["Henlius","Pulmón","activo",0,1],["Hutchison MediPharma","Digestivo","cerrado",0,1],["IFOM ETS - The AIRC Institute of Molecular Oncology","Digestivo","activo",1,1],["ISA Therapeutics B.V.","Cabeza y cuello","cerrado",0,1],["Immunocore","Melanoma y piel","activo",1,1],["Incyte","Digestivo","activo",1,2],["Incyte","Digestivo","cerrado",0,1],["Incyte","Varios tumores","cerrado",0,1],["Infinity Pharmaceuticals","Genitourinario","cerrado",0,1],["Innovent Biologics (Suzhou) Co.","Digestivo","cerrado",0,1],["Iovance","Varios tumores","cerrado",0,1],["Iovance","Melanoma y piel","activo",1,1],["Ipsen","Digestivo","activo",0,1],["Ipsen","Digestivo","cerrado",0,1],["Ipsen","Genitourinario","cerrado",0,1],["Ipsen","Tiroides y neuroendocrinos","cerrado",0,1],["Jazz Pharmaceuticals Ireland","Digestivo","activo",0,1],["Johnson & Johnson","Digestivo","activo",0,1],["Johnson & Johnson","Digestivo","cerrado",0,1],["Johnson & Johnson","Varios tumores","cerrado",0,1],["Johnson & Johnson","Genitourinario","activo",0,3],["Johnson & Johnson","Genitourinario","cerrado",0,2],["Johnson & Johnson","Pulmón","cerrado",0,1],["Johnson & Johnson Enterprise Innovation","Cabeza y cuello","activo",1,1],["Lilly","Digestivo","cerrado",0,1],["Lilly","Varios tumores","activo",1,1],["Lilly","Varios tumores","cerrado",0,1],["Lilly","Genitourinario","activo",1,1],["MEDSIR","Mama","activo",0,1],["MEDSIR","Mama","activo",1,3],["MSD","Digestivo","activo",0,2],["MSD","Digestivo","activo",1,1],["MSD","Digestivo","cerrado",0,11],["MSD","Genitourinario","activo",0,1],["MSD","Genitourinario","activo",1,3],["MSD","Genitourinario","cerrado",0,1],["MSD","Mama","activo",0,1],["MSD","Melanoma y piel","cerrado",0,2],["MSD","Pulmón","cerrado",0,2],["Merck KGaA","Cabeza y cuello","cerrado",0,1],["Merck KGaA","Digestivo","cerrado",0,2],["Merrimack Pharmaceuticals","Digestivo","cerrado",0,2],["Nouscom S.r.l.","Varios tumores","cerrado",0,1],["Novartis","Digestivo","cerrado",0,1],["Novartis","Genitourinario","activo",0,1],["Novartis","Mama","cerrado",0,1],["Novartis","Melanoma y piel","activo",1,1],["Novartis","Melanoma y piel","cerrado",0,2],["Novartis","Pulmón","cerrado",0,2],["Novocure","Digestivo","cerrado",0,1],["Pfizer","Digestivo","activo",0,1],["Pfizer","Varios tumores","activo",0,1],["Pfizer","Genitourinario","activo",0,2],["Pfizer","Genitourinario","activo",1,1],["Pfizer","Genitourinario","cerrado",0,2],["Pfizer","Mama","cerrado",0,1],["Pfizer","Melanoma y piel","activo",0,1],["Pfizer","Pulmón","cerrado",0,1],["Pharma Mar","Pulmón","cerrado",0,1],["PharmaMar","Varios tumores","cerrado",0,1],["Pharmacyclics","Digestivo","cerrado",0,1],["Queen Mary University Of London","Genitourinario","activo",0,1],["Regeneron","Melanoma y piel","activo",0,2],["Regeneron","Melanoma y piel","activo",1,1],["Regeneron","Melanoma y piel","cerrado",0,1],["Regeneron","Pulmón","activo",0,1],["Roche","Digestivo","cerrado",0,7],["Roche","Genitourinario","cerrado",0,4],["Roche","Pulmón","activo",1,1],["Roche","Pulmón","cerrado",0,6],["SOGUG/GUARD","Genitourinario","activo",1,1],["SOLTI","Mama","activo",1,1],["SOLTI","Mama","cerrado",0,1],["Sanofi","Digestivo","cerrado",0,1],["Sanofi","Melanoma y piel","cerrado",0,1],["Seattle Genetics","Genitourinario","cerrado",0,1],["Servier","Digestivo","activo",0,2],["Servier","Digestivo","cerrado",0,2],["Summit","Digestivo","activo",1,1],["Summit","Genitourinario","activo",1,1],["Taiho","Genitourinario","cerrado",0,2],["Takeda","Varios tumores","cerrado",0,1],["Takeda","Pulmón","cerrado",0,1],["United Therapeutics","Pulmón","cerrado",0,1],["University of Campania Luigi Vanvitelli","Digestivo","activo",1,1],["VHIO","Digestivo","activo",0,1],["VHIO","Digestivo","activo",1,1],["WntResearch","Digestivo","cerrado",0,1]]});
-  renderActividad({"pacientes_total":428,"ensayos_con_inclusiones":139,"pac_anio":{"2023":124,"2024":92,"2025":90,"2026":122},"pac_anio_area":{"2023":{"Digestivo":73,"Genitourinario":19,"Pulmón":15,"Mama":1,"Cabeza y cuello":10,"Melanoma y piel":3,"Ginecológico":3},"2024":{"Digestivo":45,"Genitourinario":23,"Pulmón":9,"Mama":7,"Cabeza y cuello":3,"Melanoma y piel":5,"Ginecológico":0},"2025":{"Digestivo":34,"Genitourinario":16,"Pulmón":8,"Mama":17,"Cabeza y cuello":4,"Melanoma y piel":10,"Ginecológico":1},"2026":{"Digestivo":62,"Genitourinario":30,"Pulmón":9,"Mama":6,"Cabeza y cuello":9,"Melanoma y piel":5,"Ginecológico":1}},"pac_anio_fase":{"2023":{"Fase I":21,"Fase II":59,"Fase III":44},"2024":{"Fase I":9,"Fase II":54,"Fase III":29},"2025":{"Fase I":11,"Fase II":36,"Fase III":43},"2026":{"Fase I":10,"Fase II":36,"Fase III":76}},"pac_area":{"Digestivo":214,"Genitourinario":88,"Pulmón":41,"Mama":31,"Cabeza y cuello":26,"Melanoma y piel":23,"Ginecológico":5},"pac_fase":{"Fase I":51,"Fase II":185,"Fase III":192},"ensayos_activos":161,"ensayos_pendientes":20,"activos_area":{"Digestivo":55,"Genitourinario":29,"Sin especificar":18,"Mama":15,"Melanoma y piel":15,"Pulmón":14,"Varios tumores":10,"Cabeza y cuello":10,"Ginecológico":2},"activos_fase":{"Fase III":67,"Fase II":47,"Sin especificar":22,"Fase I":19,"Observacional":13},"ensayos_inicio_anio":{"2019":17,"2020":18,"2021":32,"2022":28,"2023":30,"2024":24,"2025":37,"2026":44},"fuente":"Tabla de ensayos y pacientes de la unidad (cifras agregadas, sin datos individuales)","actualizado":"2026-12-10","nota_2026":"2026 incluye inclusiones hasta la fecha de actualización","pac_cols":["anio","mes","area","fase","ensayo","estado","abierto","n"],"pac":[["2023",1,"Digestivo","Fase I","SIRACUSA","cerrado",0,3],["2023",1,"Digestivo","Fase II","CINS (CNIS793E12201)","cerrado",0,1],["2023",1,"Digestivo","Fase III","MK-015","cerrado",0,1],["2023",1,"Genitourinario","Fase II","DISCUS","activo",0,2],["2023",1,"Ginecológico","Fase II","ATOMIC (GEICO 78-C)","activo",0,2],["2023",2,"Cabeza y cuello","Fase III","DEBIO","cerrado",0,1],["2023",2,"Digestivo","Fase I","SGN B6A-001","activo",0,1],["2023",2,"Digestivo","Fase I","SIRACUSA","cerrado",0,1],["2023",2,"Digestivo","Fase II","CINS (CNIS793E12201)","cerrado",0,1],["2023",2,"Digestivo","Fase III","ASPEN 06 /AT148006","cerrado",0,1],["2023",2,"Digestivo","Fase III","MK-014","cerrado",0,1],["2023",2,"Genitourinario","Fase III","IMVIGOR 011BO42843","cerrado",0,1],["2023",2,"Pulmón","Fase I","AMBER","activo",0,1],["2023",2,"Pulmón","Fase III","AVANZAR D926NC00001","activo",0,1],["2023",2,"Pulmón","Fase III","KRYSTAL 12","activo",0,1],["2023",3,"Cabeza y cuello","Fase III","NIVOPOSTOP","activo",0,1],["2023",3,"Digestivo","Fase I","SGN B6A-001","activo",0,2],["2023",3,"Digestivo","Fase I","SIRACUSA","cerrado",0,3],["2023",3,"Digestivo","Fase II","CINS (CNIS793E12201)","cerrado",0,2],["2023",3,"Digestivo","Fase II","RELATIVITY (CA224-106)","cerrado",0,1],["2023",3,"Digestivo","Fase II","TTD-20-04","cerrado",0,1],["2023",3,"Digestivo","Fase III","ANT 008","cerrado",0,1],["2023",3,"Genitourinario","Fase II","DISCUS","activo",0,1],["2023",4,"Digestivo","Fase I","SGN B6A-001","activo",0,1],["2023",4,"Digestivo","Fase III","ANT 008","cerrado",0,1],["2023",4,"Digestivo","Fase III","CAMURUS HS-19-657","activo",0,1],["2023",4,"Ginecológico","Fase II","ATOMIC (GEICO 78-C)","activo",0,1],["2023",4,"Pulmón","Fase II","2SMALL","cerrado",0,1],["2023",4,"Pulmón","Fase III","AVANZAR D926NC00001","activo",0,1],["2023",5,"Cabeza y cuello","Fase III","BURAN","cerrado",0,2],["2023",5,"Digestivo","Fase I","SGN B6A-001","activo",0,1],["2023",5,"Digestivo","Fase II","AZUR 1 \\ 219369","activo",0,1],["2023",5,"Digestivo","Fase II","BNT 122","cerrado",0,1],["2023",5,"Digestivo","Fase II","GEMINI D7986C00001","activo",1,1],["2023",5,"Genitourinario","Fase II","SUNRISE 4","cerrado",0,1],["2023",6,"Cabeza y cuello","Fase II","INCAGN","cerrado",0,1],["2023",6,"Cabeza y cuello","Fase III","BURAN","cerrado",0,1],["2023",6,"Digestivo","Fase I","SIRACUSA","cerrado",0,1],["2023",6,"Digestivo","Fase II","GEMINI D7986C00001","activo",1,2],["2023",6,"Digestivo","Fase II","NUMANTIA","cerrado",0,2],["2023",6,"Digestivo","Fase III","KUNLUN","cerrado",0,1],["2023",6,"Pulmón","Fase II","HERTHENA","cerrado",0,1],["2023",6,"Pulmón","Fase III","LAGOON / PM1183","cerrado",0,1],["2023",7,"Cabeza y cuello","Fase III","BURAN","cerrado",0,1],["2023",7,"Cabeza y cuello","Fase III","NANORAY - ASPEN 06","activo",1,1],["2023",7,"Digestivo","Fase II","AGENUS C-800-25","activo",0,2],["2023",7,"Digestivo","Fase II","BNT 122","cerrado",0,1],["2023",7,"Digestivo","Fase II","GEMINI D7986C00001","activo",1,1],["2023",7,"Digestivo","Fase III","ANT 007","cerrado",0,1],["2023",7,"Genitourinario","Fase II","DISCUS","activo",0,1],["2023",7,"Genitourinario","Fase III","SUNRISE 3","activo",0,1],["2023",7,"Melanoma y piel","Fase II","BNT 111-01","cerrado",0,1],["2023",7,"Pulmón","Fase I","AMBER","activo",0,1],["2023",7,"Pulmón","Fase III","KRYSTAL 12","activo",0,1],["2023",8,"Cabeza y cuello","Fase II","IOV-COM","cerrado",0,1],["2023",8,"Cabeza y cuello","Fase III","BURAN","cerrado",0,1],["2023",8,"Digestivo","Fase I","NOUS","cerrado",0,1],["2023",8,"Digestivo","Fase II","AGENUS C-800-25","activo",0,1],["2023",8,"Digestivo","Fase II","CITRIC","cerrado",0,2],["2023",8,"Digestivo","Fase II","P-VCNA-VIRAGE","cerrado",0,2],["2023",8,"Digestivo","Fase II","RELATIVITY (CA224-106)","cerrado",0,2],["2023",8,"Digestivo","Fase III","PROTINCOL","cerrado",0,1],["2023",8,"Genitourinario","Fase II","IMMU-132-06","cerrado",0,1],["2023",8,"Pulmón","Fase III","LAGOON / PM1183","cerrado",0,1],["2023",9,"Digestivo","Fase II","GEMINI D7986C00001","activo",1,1],["2023",9,"Digestivo","Fase II","MK1308-008","cerrado",0,1],["2023",9,"Digestivo","Fase III","ANT 007","cerrado",0,1],["2023",9,"Digestivo","Fase III","ANT 008","cerrado",0,1],["2023",9,"Digestivo","Fase III","KRYSTAL 10","cerrado",0,1],["2023",9,"Genitourinario","Fase II","PEAPOD","cerrado",0,1],["2023",9,"Genitourinario","Fase II","SUNRISE 4","cerrado",0,1],["2023",9,"Genitourinario","Fase III","IMVIGOR 011BO42843","cerrado",0,1],["2023",10,"Digestivo","Fase I","SGN B6A-001","activo",0,1],["2023",10,"Digestivo","Fase I","SIRACUSA","cerrado",0,1],["2023",10,"Digestivo","Fase II","AGENUS C-800-25","activo",0,1],["2023",10,"Digestivo","Fase III","ANT 008","cerrado",0,3],["2023",10,"Digestivo","Fase III","PROTINCOL","cerrado",0,2],["2023",10,"Melanoma y piel","Fase II","REGENERON R3767-ONC-2055","activo",0,1],["2023",10,"Pulmón","Fase II","2SMALL","cerrado",0,2],["2023",11,"Digestivo","Fase II","CITRIC","cerrado",0,1],["2023",11,"Digestivo","Fase II","INSPIRNA /RGX-202-002","activo",0,3],["2023",11,"Digestivo","Fase II","RELATIVITY (CA224-106)","cerrado",0,1],["2023",11,"Digestivo","Fase III","MK-014","cerrado",0,1],["2023",11,"Digestivo","Fase III","STAR-221","activo",0,1],["2023",11,"Genitourinario","Fase II","PEAPOD","cerrado",0,3],["2023",11,"Genitourinario","Fase III","CAPITELO","activo",0,2],["2023",11,"Genitourinario","Fase III","SUNRISE 3","activo",0,2],["2023",11,"Mama","Fase III","SERENA 4","activo",0,1],["2023",11,"Pulmón","Fase II","2SMALL","cerrado",0,1],["2023",11,"Pulmón","Fase III","AVANZAR D926NC00001","activo",0,1],["2023",12,"Digestivo","Fase I","DESTINY GASTRIC 03 D967LC00001","activo",0,1],["2023",12,"Digestivo","Fase I","OBT076","activo",0,1],["2023",12,"Digestivo","Fase I","PAMBELA / CL-SBP-101-04","activo",0,1],["2023",12,"Digestivo","Fase II","AZUR 2 \\ 219606","activo",0,1],["2023",12,"Digestivo","Fase II","BNT 122","cerrado",0,2],["2023",12,"Genitourinario","Fase II","BT8009-100","activo",0,1],["2023",12,"Melanoma y piel","Fase III","STARBOARD - CA221016","cerrado",0,1],["2023",12,"Pulmón","Fase III","AVANZAR D926NC00001","activo",0,1],["2024",1,"Digestivo","Fase I","OBT076","activo",0,1],["2024",1,"Digestivo","Fase I","PM1183-A-014","cerrado",0,1],["2024",1,"Digestivo","Fase I","SIRACUSA","cerrado",0,1],["2024",1,"Digestivo","Fase II","INSPIRNA /RGX-202-002","activo",0,1],["2024",1,"Digestivo","Fase III","DIM-9503102","activo",0,1],["2024",1,"Genitourinario","Fase II","BT8009-100","activo",0,1],["2024",1,"Genitourinario","Fase II","DISCUS","activo",0,1],["2024",1,"Genitourinario","Fase II","PEAPOD","cerrado",0,1],["2024",1,"Mama","Fase II","SUMIT (CT7001-002)","cerrado",0,1],["2024",2,"Digestivo","Fase I","PAMBELA / CL-SBP-101-04","activo",0,2],["2024",2,"Digestivo","Fase II","AZUR 2 \\ 219606","activo",0,1],["2024",2,"Digestivo","Fase II","INSPIRNA /RGX-202-002","activo",0,1],["2024",2,"Digestivo","Fase III","ANT 007","cerrado",0,1],["2024",2,"Genitourinario","Fase III","STELLAR-304 (XL092)","activo",0,1],["2024",2,"Genitourinario","Fase III","SUNRISE 3","activo",0,3],["2024",2,"Mama","Fase III","CAMBRIA","activo",0,1],["2024",2,"Melanoma y piel","Fase II","REGENERON R3767-ONC-2055","activo",0,1],["2024",3,"Digestivo","Fase III","STAR-221","activo",0,1],["2024",3,"Genitourinario","Fase I","LOXO-FG3","activo",1,1],["2024",3,"Genitourinario","Fase II","SUNRISE 4","cerrado",0,1],["2024",4,"Digestivo","Fase I","PAMBELA / CL-SBP-101-04","activo",0,1],["2024",4,"Digestivo","Fase II","AZUR 1 \\ 219369","activo",0,1],["2024",4,"Digestivo","Fase II","BNT 122","cerrado",0,1],["2024",4,"Digestivo","Fase II","M24-147","cerrado",0,1],["2024",4,"Digestivo","Fase III","STAR-221","activo",0,1],["2024",4,"Genitourinario","Fase II","IMMU-132-06","cerrado",0,2],["2024",4,"Genitourinario","Fase III","SUNRISE 3","activo",0,1],["2024",4,"Mama","Fase II","SUMIT (CT7001-002)","cerrado",0,1],["2024",4,"Mama","Fase III","CAMBRIA","activo",0,1],["2024",5,"Digestivo","Fase II","AZUR 1 \\ 219369","activo",0,1],["2024",5,"Digestivo","Fase II","INSPIRNA /RGX-202-002","activo",0,1],["2024",5,"Digestivo","Fase II","TTD-20-04","cerrado",0,1],["2024",5,"Digestivo","Fase III","STAR-221","activo",0,2],["2024",5,"Genitourinario","Fase I","XL092-002","activo",0,1],["2024",5,"Genitourinario","Fase II","BT8009-100","activo",0,1],["2024",5,"Genitourinario","Fase II","PEAPOD","cerrado",0,1],["2024",5,"Melanoma y piel","Fase II","REGENERON R3767-ONC-2055","activo",0,2],["2024",5,"Pulmón","Fase III","AVANZAR D926NC00001","activo",0,1],["2024",5,"Pulmón","Fase III","HLX10-020","activo",0,1],["2024",5,"Pulmón","Fase III","LAGOON / PM1183","cerrado",0,1],["2024",6,"Digestivo","Fase II","ARTEMIDE BILIARY 1 D7025C00001","cerrado",0,1],["2024",6,"Digestivo","Fase II","AZUR 2 \\ 219606","activo",0,1],["2024",6,"Genitourinario","Fase II","DISCUS","activo",0,1],["2024",6,"Genitourinario","Fase II","IMMU-132-06","cerrado",0,1],["2024",6,"Mama","Fase III","CAMBRIA","activo",0,1],["2024",7,"Cabeza y cuello","Fase II","GSK 219885","cerrado",0,2],["2024",7,"Digestivo","Fase II","ARTEMIDE BILIARY 1 D7025C00001","cerrado",0,1],["2024",7,"Digestivo","Fase II","AZUR 1 \\ 219369","activo",0,1],["2024",7,"Digestivo","Fase II","BNT 122","cerrado",0,2],["2024",7,"Digestivo","Fase II","CA224-1044","cerrado",0,1],["2024",7,"Digestivo","Fase II","M24-052","activo",0,2],["2024",7,"Digestivo","Fase II","TTD-20-04","cerrado",0,1],["2024",7,"Genitourinario","Fase II","DISCUS","activo",0,1],["2024",7,"Melanoma y piel","Fase II","REGENERON R3767-ONC-2055","activo",0,2],["2024",7,"Pulmón","Fase III","CODEBREAK 202 / AMGEN 20190341","activo",1,1],["2024",7,"Pulmón","Fase III","HLX10-020","activo",0,2],["2024",8,"Digestivo","Fase II","AZUR 2 \\ 219606","activo",0,1],["2024",8,"Digestivo","Fase II","BNT 122","cerrado",0,1],["2024",8,"Digestivo","Fase II","CA224-1044","cerrado",0,1],["2024",8,"Digestivo","Fase II","M24-052","activo",0,2],["2024",8,"Genitourinario","Fase II","PEAPOD","cerrado",0,1],["2024",9,"Digestivo","Fase II","BNT 122","cerrado",0,1],["2024",9,"Genitourinario","Fase II","DISCUS","activo",0,1],["2024",10,"Cabeza y cuello","Fase III","GSK JADE (221530)","activo",1,1],["2024",10,"Digestivo","Fase I","NOUS","cerrado",0,1],["2024",10,"Digestivo","Fase II","BNT 122","cerrado",0,1],["2024",10,"Digestivo","Fase II","CA224-1044","cerrado",0,1],["2024",10,"Digestivo","Fase II","M24-052","activo",0,1],["2024",10,"Digestivo","Fase II","MORPHEUS GO44457","cerrado",0,1],["2024",10,"Genitourinario","Fase III","SUNRISE 5 (17000139BLC3004)","pendiente",0,1],["2024",10,"Mama","Fase III","CAMBRIA","activo",0,2],["2024",10,"Pulmón","Fase III","CODEBREAK 202 / AMGEN 20190341","activo",1,2],["2024",10,"Pulmón","Fase III","LAGOON / PM1183","cerrado",0,1],["2024",11,"Digestivo","Fase II","M24-052","activo",0,2],["2024",11,"Digestivo","Fase III","MK-2870-015","activo",0,1],["2024",11,"Genitourinario","Fase III","SUNRISE 5 (17000139BLC3004)","pendiente",0,1],["2024",12,"Genitourinario","Fase II","DISCUS","activo",0,1],["2025",1,"Digestivo","Fase II","AZUR 2 \\ 219606","activo",0,1],["2025",1,"Digestivo","Fase III","ABC-HCC","activo",1,1],["2025",1,"Genitourinario","Fase I","GARNET","sin_vincular",0,1],["2025",1,"Genitourinario","Fase II","TEAM PC_FOS06/2023","activo",1,1],["2025",1,"Genitourinario","Fase III","BT8009-230 DURAVELO 2","activo",0,2],["2025",1,"Genitourinario","Fase III","STELLAR-304 (XL092)","activo",0,1],["2025",1,"Mama","Fase II","SABINA / MEDOPP437","activo",0,1],["2025",1,"Mama","Fase III","CAMBRIA","activo",0,1],["2025",1,"Melanoma y piel","Fase II","REGENERON R3767-ONC-2055","activo",0,1],["2025",1,"Pulmón","Fase III","GSK 213823 GALAXIES LUNG - 301","cerrado",0,1],["2025",2,"Cabeza y cuello","Fase III","NANORAY - ASPEN 06","activo",1,1],["2025",2,"Digestivo","Fase I","CL1-95029-002","activo",0,1],["2025",2,"Digestivo","Fase I","OMO-103-02","activo",0,2],["2025",2,"Digestivo","Fase II","BNT 122","cerrado",0,1],["2025",2,"Digestivo","Fase III","ANT 007","cerrado",0,1],["2025",2,"Genitourinario","Fase III","BT8009-230 DURAVELO 2","activo",0,1],["2025",2,"Genitourinario","Fase III","STELLAR-304 (XL092)","activo",0,1],["2025",2,"Mama","Fase III","CAMBRIA","activo",0,1],["2025",2,"Pulmón","Fase III","GSK 213823 GALAXIES LUNG - 301","cerrado",0,1],["2025",3,"Digestivo","Fase I","OMO-103-02","activo",0,1],["2025",3,"Genitourinario","Fase III","SGNDV-001","activo",0,1],["2025",3,"Mama","Fase III","ADELA/ MEDOPP545","activo",1,1],["2025",3,"Mama","Fase III","CAMBRIA","activo",0,2],["2025",3,"Mama","Fase III","CAPITANA / D3612L00005","activo",0,1],["2025",3,"Melanoma y piel","Fase I","CT-P51 1.1","activo",0,1],["2025",4,"Digestivo","Fase II","CEBBRA TTD-21-02","cerrado",0,1],["2025",4,"Genitourinario","Fase II","CA209-8TT","activo",0,1],["2025",4,"Mama","Fase III","ADELA/ MEDOPP545","activo",1,2],["2025",4,"Mama","Fase III","ASCENT 05 GS-US-595","activo",1,1],["2025",4,"Mama","Fase III","CAMBRIA","activo",0,1],["2025",4,"Pulmón","Fase II","EVOLVE-01 D798KC00001","activo",0,1],["2025",5,"Cabeza y cuello","Fase III","GSK JADE (221530)","activo",1,1],["2025",5,"Cerebrales","Fase II","GEM 2301- ENCEFALO","activo",1,1],["2025",5,"Digestivo","Fase I","CL1-95029-002","activo",0,1],["2025",5,"Digestivo","Fase II","AZUR 2 \\ 219606","activo",0,1],["2025",5,"Digestivo","Fase II","MK-5909-005","activo",0,1],["2025",5,"Digestivo","Fase III","ANT 007","cerrado",0,1],["2025",5,"Digestivo","Fase III","SAGITTARIUS / IFOM -CPT009","activo",1,1],["2025",5,"Genitourinario","Fase III","SGNDV-001","activo",0,1],["2025",5,"Melanoma y piel","Fase I","CT-P51 1.1","activo",0,1],["2025",5,"Melanoma y piel","Fase III","IOV-MEL -301","activo",1,1],["2025",6,"Cerebrales","Fase II","GEM 2301- ENCEFALO","activo",1,1],["2025",6,"Digestivo","Fase II","ARTEMIDE BILIARY 1 D7025C00001","cerrado",0,2],["2025",6,"Digestivo","Fase II","CEBBRA TTD-21-02","cerrado",0,1],["2025",6,"Digestivo","Fase II","MK-5909-005","activo",0,6],["2025",6,"Digestivo","Fase III","AMGEN 2021","sin_vincular",0,1],["2025",6,"Genitourinario","Fase III","PRISMA","sin_vincular",0,1],["2025",6,"Ginecológico","Fase III","DUOENDE (D9311L00001)","activo",0,1],["2025",6,"Mama","Fase III","ADELA/ MEDOPP545","activo",1,1],["2025",6,"Mama","Fase III","CAPITANA / D3612L00005","activo",0,1],["2025",6,"Melanoma y piel","Fase II","R3767-ONC-2208","activo",0,1],["2025",7,"Cabeza y cuello","Fase III","NIVOREACH (CJPB898A12301)","cerrado",0,1],["2025",7,"Digestivo","Fase II","GEMINI D7986C00001","activo",1,1],["2025",7,"Digestivo","Fase III","ANT 007","cerrado",0,1],["2025",7,"Genitourinario","Fase III","SGNDV-001","activo",0,1],["2025",7,"Mama","Fase III","TROPION-BREAST","activo",1,1],["2025",7,"Melanoma y piel","Fase I","CT-P51 1.1","activo",0,1],["2025",7,"Pulmón","Fase II","EVOLVE-01 D798KC00001","activo",0,1],["2025",8,"Digestivo","Fase II","AZUR 2 \\ 219606","activo",0,1],["2025",8,"Digestivo","Fase II","GETNE T2318 SETHY","activo",1,1],["2025",8,"Digestivo","Fase III","SAGITTARIUS / IFOM -CPT009","activo",1,1],["2025",8,"Mama","Fase II","GEPARPIPPA","activo",1,1],["2025",9,"Digestivo","Fase II","AZUR 2 \\ 219606","activo",0,1],["2025",9,"Digestivo","Fase II","PANSOTO","activo",1,1],["2025",9,"Melanoma y piel","Fase I","CT-P51 1.1","activo",0,1],["2025",9,"Melanoma y piel","Fase II","GEM23-03","activo",0,1],["2025",9,"Pulmón","Fase II","EVOLVE-01 D798KC00001","activo",0,1],["2025",9,"Pulmón","Fase II","R2810-ONC-2268","activo",0,1],["2025",10,"Digestivo","Fase I","GSK 223675","activo",0,1],["2025",10,"Genitourinario","Fase III","SGNDV-001","activo",0,3],["2025",10,"Mama","Fase II","GEPARPIPPA","activo",1,2],["2025",11,"Cabeza y cuello","Fase III","GSK JADE (221530)","activo",1,1],["2025",11,"Digestivo","Fase II","GEMINI PEIOPD D9804C00001","activo",1,1],["2025",11,"Genitourinario","Fase III","SGNDV-001","activo",0,1],["2025",12,"Digestivo","Fase III","SAGITTARIUS / IFOM -CPT009","activo",1,1],["2025",12,"Pulmón","Fase II","R2810-ONC-2268","activo",0,1],["2025",12,"Pulmón","Fase III","KRASCENDO (CO45042)","activo",1,1],["2026",1,"Digestivo","Fase II","GEMINI PEIOPD D9804C00001","activo",1,1],["2026",1,"Genitourinario","Fase II","DISCUS","activo",0,1],["2026",1,"Genitourinario","Fase III","MK2400-001","activo",1,1],["2026",1,"Pulmón","Fase III","ALBORAN","activo",0,1],["2026",2,"Cabeza y cuello","Fase II","ERBIOTAX / TTCC-2022-02","activo",1,2],["2026",2,"Cabeza y cuello","Fase III","GSK JADE (221530)","activo",1,1],["2026",2,"Digestivo","Fase I","GSK 223675","activo",0,1],["2026",2,"Digestivo","Fase II","GEMINI PEIOPD D9804C00001","activo",1,1],["2026",2,"Digestivo","Fase III","SAGITTARIUS / IFOM -CPT009","activo",1,1],["2026",2,"Genitourinario","Fase II","LUXAR (CJSB462C12201)","activo",0,1],["2026",3,"Digestivo","Fase III","SAGITTARIUS / IFOM -CPT009","activo",1,3],["2026",3,"Genitourinario","Fase II","LUXAR (CJSB462C12201)","activo",0,1],["2026",3,"Pulmón","Fase III","KRASCENDO (CO45042)","activo",1,1],["2026",4,"Genitourinario","Fase III","MK2400-001","activo",1,1],["2026",4,"Mama","Fase III","ADELA/ MEDOPP545","activo",1,1],["2026",5,"Cabeza y cuello","Fase III","GSK JADE (221530)","activo",1,1],["2026",5,"Digestivo","Fase I","GSK 223675","activo",0,1],["2026",5,"Digestivo","Fase III","FRUQUITAS","activo",1,3],["2026",5,"Digestivo","Fase III","SAGITTARIUS / IFOM -CPT009","activo",1,1],["2026",5,"Mama","Fase III","NOLEETA","activo",1,1],["2026",5,"Pulmón","Fase II","BNT 327-06","activo",1,2],["2026",5,"Pulmón","Fase III","ALBORAN","activo",0,1],["2026",6,"Cabeza y cuello","Fase II","ERBIOTAX / TTCC-2022-02","activo",1,1],["2026",6,"Cabeza y cuello","Fase III","GSK JADE (221530)","activo",1,1],["2026",6,"Digestivo","Fase II","GEMINI D7986C00001","activo",1,1],["2026",6,"Digestivo","Fase III","ARTEMIDE BILIARY 2 D702NC00001","activo",1,1],["2026",6,"Digestivo","Fase III","ARTEMIDE HCC","activo",1,1],["2026",6,"Digestivo","Fase III","FRUQUITAS","activo",1,1],["2026",6,"Digestivo","Fase III","HARMONI - GI3","activo",1,2],["2026",6,"Digestivo","Fase III","ROSETTA GASTRIC-204 (CA266-0004)","activo",0,1],["2026",6,"Digestivo","Fase III","SAGITTARIUS / IFOM -CPT009","activo",1,1],["2026",6,"Genitourinario","Fase II","PEAK -1","activo",1,1],["2026",6,"Genitourinario","Fase III","EORTC (DE-ESCALATE)","activo",1,3],["2026",6,"Genitourinario","Fase III","MK2400-001","activo",1,1],["2026",6,"Melanoma y piel","Fase I","NIVOSTREAM (CJPB898A12101)","activo",1,1],["2026",6,"Pulmón","Fase II","BNT 327-06","activo",1,1],["2026",7,"Cabeza y cuello","Fase III","BCA101X301","activo",1,1],["2026",7,"Digestivo","Fase III","ARTEMIDE BILIARY 2 D702NC00001","activo",1,1],["2026",7,"Digestivo","Fase III","ARTEMIDE HCC","activo",1,1],["2026",7,"Digestivo","Fase III","ROSETTA GASTRIC-204 (CA266-0004)","activo",0,3],["2026",7,"Digestivo","Fase III","SAGITTARIUS / IFOM -CPT009","activo",1,4],["2026",7,"Genitourinario","Fase I","XL092-002","activo",0,1],["2026",7,"Genitourinario","Fase II","LUXAR (CJSB462C12201)","activo",0,3],["2026",7,"Genitourinario","Fase III","EORTC (DE-ESCALATE)","activo",1,1],["2026",7,"Genitourinario","Fase III","MK-2870-031","activo",1,1],["2026",7,"Genitourinario","Fase III","MK2400-001","activo",1,1],["2026",7,"Genitourinario","Fase III","MK6482-033","activo",1,1],["2026",7,"Melanoma y piel","Fase I","NIVOSTREAM (CJPB898A12101)","activo",1,1],["2026",8,"Digestivo","Fase II","DS7300/ IDEATE-ESOPHAGEAL01","activo",1,1],["2026",8,"Digestivo","Fase II","GETNE T2318 SETHY","activo",1,1],["2026",8,"Digestivo","Fase III","ARTEMIDE BILIARY 2 D702NC00001","activo",1,1],["2026",8,"Digestivo","Fase III","ARTEMIDE HCC","activo",1,1],["2026",8,"Digestivo","Fase III","CAPRI - 3","activo",1,1],["2026",8,"Digestivo","Fase III","FRUQUITAS","activo",1,2],["2026",8,"Digestivo","Fase III","HARMONI - GI3","activo",1,1],["2026",8,"Digestivo","Fase III","SAGITTARIUS / IFOM -CPT009","activo",1,2],["2026",8,"Genitourinario","Fase II","PEAK -1","activo",1,1],["2026",8,"Genitourinario","Fase III","MK2400-001","activo",1,1],["2026",8,"Mama","Fase II","TOP REAL","activo",1,2],["2026",8,"Pulmón","Fase III","HARMONI 7- SMT112-3007","sin_vincular",0,1],["2026",9,"Cabeza y cuello","Fase III","BCA101X301","activo",1,1],["2026",9,"Digestivo","Fase II","BRAVE VHIO230001","activo",1,1],["2026",9,"Digestivo","Fase III","CLARITY GASTRIC02 D9803C00001","activo",1,2],["2026",9,"Digestivo","Fase III","FRUQUITAS","activo",1,1],["2026",9,"Digestivo","Fase III","INCB161734-303 DAWN-303","activo",1,1],["2026",9,"Digestivo","Fase III","SAGITTARIUS / IFOM -CPT009","activo",1,3],["2026",9,"Genitourinario","Fase I","XL092-002","activo",0,1],["2026",9,"Genitourinario","Fase II","C6461006","activo",1,1],["2026",9,"Genitourinario","Fase II","TEAM PC_FOS06/2023","activo",1,1],["2026",9,"Genitourinario","Fase III","MK6482-033","activo",1,1],["2026",9,"Mama","Fase II","GEPARPIPPA","activo",1,1],["2026",9,"Melanoma y piel","Fase I","NIVOSTREAM (CJPB898A12101)","activo",1,1],["2026",9,"Pulmón","Fase II","BNT 327-06","activo",1,1],["2026",10,"Digestivo","Fase II","GEMINI D7986C00001","activo",1,1],["2026",10,"Digestivo","Fase II","XL092-311","activo",1,1],["2026",10,"Digestivo","Fase III","ARTEMIDE BILIARY 2 D702NC00001","activo",1,1],["2026",10,"Digestivo","Fase III","SAGITTARIUS / IFOM -CPT009","activo",1,3],["2026",10,"Digestivo","Fase III","ZWI","activo",0,3],["2026",10,"Genitourinario","Fase I","XL092-002","activo",0,1],["2026",10,"Genitourinario","Fase II","HARMONI-GU1 SMT112-3008","activo",1,1],["2026",10,"Genitourinario","Fase II","PEAK -1","activo",1,1],["2026",10,"Genitourinario","Fase III","MK2400-001","activo",1,1],["2026",10,"Mama","Fase III","ASCENT 05 GS-US-595","activo",1,1],["2026",10,"Melanoma y piel","Fase I","NIVOSTREAM (CJPB898A12101)","activo",1,2],["2026",10,"Pulmón","Fase II","CTL-002-003 GDFATHER","activo",1,1],["2026",11,"Cabeza y cuello","Fase II","R3767-ONC-2431","activo",1,1],["2026",11,"Digestivo","Fase II","BRAVE VHIO230001","activo",1,1],["2026",11,"Digestivo","Fase II","M24-533","activo",1,1],["2026",11,"Digestivo","Fase III","FRUQUITAS","activo",1,1],["2026",11,"Digestivo","Fase III","SAGITTARIUS / IFOM -CPT009","activo",1,3],["2026",11,"Genitourinario","Fase II","TEAM PC_FOS06/2023","activo",1,1],["2026",11,"Genitourinario","Fase III","TROPION UROTELIAL 04","activo",1,1],["2026",12,"Ginecológico","Fase II","M25-079 FLORENZA","activo",1,1]],"ens_cols":["area","fase","anio_inicio","anio_cierre","estado","con_pac","abierto","n"],"ens":[["Cabeza y cuello","Fase I","2020","2021","cerrado",0,0,1],["Cabeza y cuello","Fase II","2018","2024","cerrado",0,0,1],["Cabeza y cuello","Fase II","2020","2024","cerrado",0,0,1],["Cabeza y cuello","Fase II","2022","2025","cerrado",1,0,1],["Cabeza y cuello","Fase II","2023","2026","cerrado",1,0,1],["Cabeza y cuello","Fase II","2025",null,"activo",1,1,1],["Cabeza y cuello","Fase III","2021","2024","cerrado",1,0,1],["Cabeza y cuello","Fase III","2021",null,"activo",1,0,1],["Cabeza y cuello","Fase III","2022","2025","cerrado",1,0,1],["Cabeza y cuello","Fase III","2022",null,"activo",1,1,1],["Cabeza y cuello","Fase III","2024",null,"activo",0,0,1],["Cabeza y cuello","Fase III","2024",null,"activo",1,1,1],["Cabeza y cuello","Fase III","2025",null,"activo",1,1,1],["Cabeza y cuello","Observacional","2020",null,"activo",0,0,1],["Cabeza y cuello","Observacional","2021",null,"activo",0,0,2],["Cerebrales","Fase II","2025",null,"activo",1,1,1],["Cerebrales","Fase II","2026",null,"activo",0,1,1],["Digestivo","Fase I","2016","2021","cerrado",0,0,1],["Digestivo","Fase I","2017","2021","cerrado",0,0,1],["Digestivo","Fase I","2020","2021","cerrado",0,0,1],["Digestivo","Fase I","2020","2022","cerrado",0,0,1],["Digestivo","Fase I","2021",null,"activo",1,0,1],["Digestivo","Fase I","2022","2024","cerrado",0,0,1],["Digestivo","Fase I","2022","2025","cerrado",1,0,1],["Digestivo","Fase I","2022",null,"activo",0,0,1],["Digestivo","Fase I","2023",null,"activo",1,0,1],["Digestivo","Fase I","2024",null,"activo",1,0,1],["Digestivo","Fase I","2025",null,"activo",0,0,1],["Digestivo","Fase I","2025",null,"activo",1,0,1],["Digestivo","Fase II","2011","2024","cerrado",0,0,1],["Digestivo","Fase II","2012","2014","cerrado",0,0,1],["Digestivo","Fase II","2015","2018","cerrado",0,0,1],["Digestivo","Fase II","2016","2017","cerrado",0,0,1],["Digestivo","Fase II","2016","2018","cerrado",0,0,1],["Digestivo","Fase II","2016","2021","cerrado",0,0,1],["Digestivo","Fase II","2017","2023","cerrado",0,0,1],["Digestivo","Fase II","2019","2020","cerrado",0,0,1],["Digestivo","Fase II","2019","2021","cerrado",0,0,1],["Digestivo","Fase II","2019","2024","cerrado",0,0,1],["Digestivo","Fase II","2019",null,"activo",0,0,1],["Digestivo","Fase II","2020","2020","cerrado",0,0,1],["Digestivo","Fase II","2021","2022","cerrado",0,0,1],["Digestivo","Fase II","2021","2023","cerrado",0,0,1],["Digestivo","Fase II","2021","2024","cerrado",0,0,1],["Digestivo","Fase II","2021","2025","cerrado",1,0,1],["Digestivo","Fase II","2021","2026","cerrado",1,0,2],["Digestivo","Fase II","2022","2025","cerrado",1,0,1],["Digestivo","Fase II","2022","2026","cerrado",0,0,1],["Digestivo","Fase II","2022","2026","cerrado",1,0,1],["Digestivo","Fase II","2023","2024","cerrado",0,0,1],["Digestivo","Fase II","2023","2025","cerrado",1,0,2],["Digestivo","Fase II","2023","2026","cerrado",1,0,1],["Digestivo","Fase II","2023",null,"activo",1,0,4],["Digestivo","Fase II","2023",null,"activo",1,1,1],["Digestivo","Fase II","2024","2025","cerrado",1,0,2],["Digestivo","Fase II","2024","2026","cerrado",1,0,1],["Digestivo","Fase II","2024",null,"activo",1,0,1],["Digestivo","Fase II","2025",null,"activo",0,0,1],["Digestivo","Fase II","2025",null,"activo",1,0,1],["Digestivo","Fase II","2025",null,"activo",1,1,3],["Digestivo","Fase II","2026",null,"activo",0,1,1],["Digestivo","Fase II","2026",null,"activo",1,0,1],["Digestivo","Fase II","2026",null,"activo",1,1,1],["Digestivo","Fase II",null,"2015","cerrado",0,0,1],["Digestivo","Fase II",null,"2016","cerrado",0,0,1],["Digestivo","Fase II",null,null,"pendiente",0,0,1],["Digestivo","Fase III","2012","2014","cerrado",0,0,1],["Digestivo","Fase III","2015","2022","cerrado",0,0,1],["Digestivo","Fase III","2016","2018","cerrado",0,0,1],["Digestivo","Fase III","2016","2021","cerrado",0,0,1],["Digestivo","Fase III","2016","2022","cerrado",0,0,1],["Digestivo","Fase III","2016","2023","cerrado",0,0,1],["Digestivo","Fase III","2018","2021","cerrado",0,0,1],["Digestivo","Fase III","2018","2022","cerrado",0,0,1],["Digestivo","Fase III","2018","2025","cerrado",0,0,1],["Digestivo","Fase III","2019","2023","cerrado",0,0,2],["Digestivo","Fase III","2020","2022","cerrado",0,0,1],["Digestivo","Fase III","2020","2023","cerrado",0,0,1],["Digestivo","Fase III","2020","2024","cerrado",0,0,1],["Digestivo","Fase III","2020","2026","cerrado",0,0,1],["Digestivo","Fase III","2020",null,"cerrado",0,0,1],["Digestivo","Fase III","2021","2023","cerrado",0,0,2],["Digestivo","Fase III","2021","2025","cerrado",0,0,1],["Digestivo","Fase III","2021","2025","cerrado",1,0,1],["Digestivo","Fase III","2021","2026","cerrado",1,0,3],["Digestivo","Fase III","2021",null,"activo",0,0,1],["Digestivo","Fase III","2021",null,"activo",1,0,1],["Digestivo","Fase III","2022","2025","cerrado",1,0,1],["Digestivo","Fase III","2022","2026","cerrado",1,0,2],["Digestivo","Fase III","2022",null,"activo",0,0,1],["Digestivo","Fase III","2023","2026","cerrado",1,0,1],["Digestivo","Fase III","2023",null,"activo",0,0,1],["Digestivo","Fase III","2023",null,"activo",1,0,2],["Digestivo","Fase III","2023",null,"activo",1,1,1],["Digestivo","Fase III","2024",null,"activo",1,0,1],["Digestivo","Fase III","2025",null,"activo",0,0,1],["Digestivo","Fase III","2025",null,"activo",0,1,4],["Digestivo","Fase III","2025",null,"activo",1,0,1],["Digestivo","Fase III","2025",null,"activo",1,1,1],["Digestivo","Fase III","2026",null,"activo",0,1,2],["Digestivo","Fase III","2026",null,"activo",1,1,6],["Digestivo","Fase III",null,"2017","cerrado",0,0,2],["Digestivo","Fase III",null,"2018","cerrado",0,0,1],["Digestivo","Fase III",null,"2022","cerrado",0,0,1],["Digestivo","Fase III",null,"2024","cerrado",0,0,1],["Digestivo","Fase III",null,"2026","cerrado",0,0,1],["Digestivo","Observacional","2014",null,"activo",0,0,1],["Digestivo","Observacional","2019",null,"activo",0,0,3],["Digestivo","Observacional","2021",null,"activo",0,0,1],["Digestivo","Observacional",null,null,"pendiente",0,0,3],["Digestivo","Sin especificar","2016","2020","cerrado",0,0,1],["Digestivo","Sin especificar","2018","2025","cerrado",0,0,1],["Digestivo","Sin especificar","2026",null,"activo",0,1,1],["Digestivo","Sin especificar","2026",null,"activo",1,1,2],["Digestivo","Sin especificar",null,"2020","cerrado",0,0,1],["Digestivo","Sin especificar",null,"2024","cerrado",0,0,1],["Digestivo","Sin especificar",null,null,"activo",0,0,1],["Digestivo","Sin especificar",null,null,"pendiente",0,0,1],["Varios tumores","Fase I","2018","2020","cerrado",0,0,1],["Varios tumores","Fase I","2022","2025","cerrado",1,0,1],["Varios tumores","Fase I","2022","2026","cerrado",1,0,1],["Varios tumores","Fase I","2023","2023","cerrado",0,0,1],["Varios tumores","Fase I","2023",null,"activo",1,0,3],["Varios tumores","Fase I","2023",null,"activo",1,1,1],["Varios tumores","Fase I","2024",null,"activo",1,0,2],["Varios tumores","Fase I","2026",null,"activo",0,0,1],["Varios tumores","Fase I","2026",null,"activo",0,1,2],["Varios tumores","Fase I",null,null,"pendiente",0,0,1],["Varios tumores","Fase II","2017","2021","cerrado",0,0,1],["Varios tumores","Fase II","2019","2021","cerrado",0,0,1],["Varios tumores","Fase II","2019","2023","cerrado",0,0,1],["Varios tumores","Fase II","2020","2026","cerrado",1,0,1],["Varios tumores","Fase II","2020",null,"activo",0,0,1],["Varios tumores","Fase II","2023",null,"activo",1,0,1],["Varios tumores","Fase II","2025",null,"activo",1,0,2],["Genitourinario","Fase I","2019","2020","cerrado",0,0,1],["Genitourinario","Fase I","2019","2024","cerrado",0,0,1],["Genitourinario","Fase I","2019",null,"activo",0,0,1],["Genitourinario","Fase I","2020","2020","cerrado",0,0,1],["Genitourinario","Fase I","2020","2022","cerrado",0,0,1],["Genitourinario","Fase I","2020",null,"activo",0,0,1],["Genitourinario","Fase I","2021","2022","cerrado",0,0,1],["Genitourinario","Fase I","2024","2024","cerrado",0,0,1],["Genitourinario","Fase I","2026",null,"activo",1,1,1],["Genitourinario","Fase II","2019","2020","cerrado",0,0,1],["Genitourinario","Fase II","2019","2021","cerrado",0,0,2],["Genitourinario","Fase II","2019","2025","cerrado",0,0,1],["Genitourinario","Fase II","2019",null,"activo",0,0,1],["Genitourinario","Fase II","2021","2022","cerrado",0,0,1],["Genitourinario","Fase II","2021","2024","cerrado",0,0,1],["Genitourinario","Fase II","2022","2026","cerrado",1,0,1],["Genitourinario","Fase II","2022",null,"activo",1,0,1],["Genitourinario","Fase II","2023","2026","cerrado",1,0,2],["Genitourinario","Fase II","2024","2025","cerrado",0,0,1],["Genitourinario","Fase II","2024",null,"activo",0,0,1],["Genitourinario","Fase II","2024",null,"activo",1,1,1],["Genitourinario","Fase II","2025",null,"activo",1,0,1],["Genitourinario","Fase II","2026",null,"activo",0,0,2],["Genitourinario","Fase II","2026",null,"activo",1,1,1],["Genitourinario","Fase II",null,"2021","cerrado",0,0,1],["Genitourinario","Fase II",null,"2022","cerrado",0,0,2],["Genitourinario","Fase II",null,"2023","cerrado",0,0,1],["Genitourinario","Fase II",null,null,"pendiente",0,0,1],["Genitourinario","Fase III","2016","2022","cerrado",0,0,1],["Genitourinario","Fase III","2017","2023","cerrado",0,0,1],["Genitourinario","Fase III","2018","2020","cerrado",0,0,1],["Genitourinario","Fase III","2018","2024","cerrado",0,0,2],["Genitourinario","Fase III","2018","2025","cerrado",0,0,1],["Genitourinario","Fase III","2018","2026","cerrado",0,0,2],["Genitourinario","Fase III","2019","2023","cerrado",0,0,2],["Genitourinario","Fase III","2019","2024","cerrado",0,0,2],["Genitourinario","Fase III","2019",null,"activo",0,0,2],["Genitourinario","Fase III","2020","2021","cerrado",0,0,1],["Genitourinario","Fase III","2020","2023","cerrado",0,0,1],["Genitourinario","Fase III","2020",null,"activo",0,0,1],["Genitourinario","Fase III","2020",null,"activo",1,0,1],["Genitourinario","Fase III","2021","2024","cerrado",0,0,2],["Genitourinario","Fase III","2021",null,"activo",0,0,1],["Genitourinario","Fase III","2022","2025","cerrado",0,0,1],["Genitourinario","Fase III","2022","2026","cerrado",1,0,1],["Genitourinario","Fase III","2023",null,"activo",1,0,2],["Genitourinario","Fase III","2024",null,"activo",1,0,2],["Genitourinario","Fase III","2025",null,"activo",1,1,2],["Genitourinario","Fase III","2026",null,"activo",0,0,1],["Genitourinario","Fase III","2026",null,"activo",0,1,3],["Genitourinario","Fase III","2026",null,"activo",1,1,4],["Genitourinario","Fase III","2027",null,"pendiente",0,0,1],["Genitourinario","Fase III",null,null,"pendiente",1,0,1],["Genitourinario","Observacional","2018","2023","cerrado",0,0,1],["Genitourinario","Observacional",null,null,"pendiente",0,0,1],["Genitourinario","Sin especificar","2018","2023","cerrado",0,0,1],["Genitourinario","Sin especificar","2021","2022","cerrado",0,0,1],["Genitourinario","Sin especificar","2026",null,"activo",0,0,1],["Genitourinario","Sin especificar",null,null,"pendiente",0,0,2],["Ginecológico","Fase II","2019",null,"activo",1,0,1],["Ginecológico","Fase II","2026",null,"activo",1,1,1],["Ginecológico","Fase III","2025",null,"activo",1,0,1],["Ginecológico","Observacional",null,null,"pendiente",0,0,1],["Mama","Fase I","2022","2024","cerrado",0,0,1],["Mama","Fase I",null,null,"pendiente",0,0,1],["Mama","Fase II","2020",null,"activo",0,0,1],["Mama","Fase II","2023","2024","cerrado",1,0,1],["Mama","Fase II","2023","2025","cerrado",0,0,1],["Mama","Fase II","2024",null,"activo",1,0,1],["Mama","Fase II","2025",null,"activo",1,1,1],["Mama","Fase II","2026",null,"activo",0,1,2],["Mama","Fase II",null,null,"pendiente",0,0,1],["Mama","Fase III","2022","2023","cerrado",0,0,1],["Mama","Fase III","2022","2025","cerrado",0,0,1],["Mama","Fase III","2023",null,"activo",1,0,2],["Mama","Fase III","2024",null,"activo",1,1,1],["Mama","Fase III","2025",null,"activo",0,0,1],["Mama","Fase III","2025",null,"activo",1,0,1],["Mama","Fase III","2025",null,"activo",1,1,2],["Mama","Fase III",null,null,"activo",0,0,1],["Mama","Observacional","2021",null,"activo",0,0,1],["Mama","Observacional","2022",null,"activo",0,0,1],["Mama","Observacional",null,null,"pendiente",0,0,1],["Mama","Sin especificar","2026",null,"activo",1,1,2],["Melanoma y piel","Fase I","2025",null,"activo",1,0,1],["Melanoma y piel","Fase II","2019","2023","cerrado",0,0,1],["Melanoma y piel","Fase II","2020","2024","cerrado",0,0,1],["Melanoma y piel","Fase II","2021","2022","cerrado",0,0,1],["Melanoma y piel","Fase II","2021","2024","cerrado",0,0,1],["Melanoma y piel","Fase II","2022","2025","cerrado",1,0,1],["Melanoma y piel","Fase II","2023",null,"activo",1,0,1],["Melanoma y piel","Fase II","2024","2026","cerrado",1,0,1],["Melanoma y piel","Fase II","2025",null,"activo",1,0,1],["Melanoma y piel","Fase II","2026",null,"activo",1,1,1],["Melanoma y piel","Fase II",null,null,"activo",1,0,1],["Melanoma y piel","Fase III","2013","2023","cerrado",0,0,1],["Melanoma y piel","Fase III","2018","2024","cerrado",0,0,1],["Melanoma y piel","Fase III","2022","2026","cerrado",1,0,1],["Melanoma y piel","Fase III","2024",null,"activo",1,1,1],["Melanoma y piel","Fase III","2025","2025","cerrado",1,0,1],["Melanoma y piel","Fase III","2025",null,"activo",0,1,1],["Melanoma y piel","Fase III","2026",null,"activo",0,1,1],["Melanoma y piel","Observacional","2020",null,"activo",0,0,1],["Melanoma y piel","Observacional",null,"2023","cerrado",0,0,1],["Melanoma y piel","Sin especificar","2026",null,"activo",0,0,1],["Melanoma y piel","Sin especificar","2026",null,"activo",1,1,1],["Otros","Fase II","2024","2026","cerrado",1,0,1],["Otros","Observacional","2017","2019","cerrado",0,0,1],["Otros","Sin especificar","2014",null,"activo",0,0,1],["Otros","Sin especificar","2018","2020","cerrado",0,0,1],["Pulmón","Fase I","2022","2023","cerrado",0,0,1],["Pulmón","Fase II","2018","2019","cerrado",0,0,1],["Pulmón","Fase II","2019","2022","cerrado",0,0,1],["Pulmón","Fase II","2022","2026","cerrado",1,0,1],["Pulmón","Fase II","2023","2025","cerrado",0,0,1],["Pulmón","Fase II","2024","2025","cerrado",0,0,1],["Pulmón","Fase II","2025",null,"activo",0,1,1],["Pulmón","Fase II","2025",null,"activo",1,0,1],["Pulmón","Fase II","2025",null,"activo",1,1,1],["Pulmón","Fase II","2026",null,"activo",0,1,1],["Pulmón","Fase II","2026",null,"activo",1,1,1],["Pulmón","Fase III","2015","2022","cerrado",0,0,1],["Pulmón","Fase III","2016","2019","cerrado",0,0,1],["Pulmón","Fase III","2016","2026","cerrado",0,0,1],["Pulmón","Fase III","2017","2018","cerrado",0,0,1],["Pulmón","Fase III","2017","2020","cerrado",0,0,1],["Pulmón","Fase III","2018","2021","cerrado",0,0,1],["Pulmón","Fase III","2018","2023","cerrado",0,0,1],["Pulmón","Fase III","2020","2023","cerrado",0,0,1],["Pulmón","Fase III","2021",null,"activo",1,0,1],["Pulmón","Fase III","2022","2025","cerrado",0,0,1],["Pulmón","Fase III","2022","2026","cerrado",1,0,1],["Pulmón","Fase III","2023","2026","cerrado",1,0,1],["Pulmón","Fase III","2023",null,"activo",1,0,1],["Pulmón","Fase III","2023",null,"activo",1,1,1],["Pulmón","Fase III","2024","2024","cerrado",0,0,1],["Pulmón","Fase III","2024","2026","cerrado",1,0,1],["Pulmón","Fase III","2024",null,"activo",1,0,1],["Pulmón","Fase III","2025","2026","cerrado",0,0,1],["Pulmón","Fase III","2025",null,"activo",0,0,1],["Pulmón","Fase III","2025",null,"activo",1,1,1],["Pulmón","Fase III","2026",null,"activo",0,1,1],["Pulmón","Fase III",null,"2024","cerrado",0,0,1],["Pulmón","Fase III",null,"2026","cerrado",0,0,1],["Pulmón","Fase III",null,null,"pendiente",0,0,1],["Pulmón","Observacional","2020",null,"activo",0,0,1],["Pulmón","Observacional",null,null,"pendiente",0,0,1],["Pulmón","Sin especificar","2021","2022","cerrado",0,0,1],["Pulmón","Sin especificar","2026",null,"activo",0,0,1],["Pulmón","Sin especificar",null,"2018","cerrado",0,0,1],["Pulmón","Sin especificar",null,"2022","cerrado",0,0,1],["Sin especificar","Fase I",null,null,"pendiente",0,0,1],["Sin especificar","Observacional","2017","2019","cerrado",0,0,1],["Sin especificar","Observacional","2017",null,"activo",0,0,1],["Sin especificar","Observacional","2019",null,"activo",0,0,1],["Sin especificar","Sin especificar","2014","2017","cerrado",0,0,1],["Tiroides y neuroendocrinos","Fase II","2018","2022","cerrado",0,0,1],["Tiroides y neuroendocrinos","Fase II","2024",null,"activo",1,1,1],["Tiroides y neuroendocrinos","Fase II","2026",null,"activo",1,1,1],["Tiroides y neuroendocrinos","Fase III","2017","2020","cerrado",0,0,1],["Tiroides y neuroendocrinos","Fase III","2021",null,"activo",1,0,1],["Tiroides y neuroendocrinos","Fase III","2026",null,"activo",0,1,2],["Tiroides y neuroendocrinos","Observacional","2017","2019","cerrado",0,0,1],["Tiroides y neuroendocrinos","Observacional",null,null,"pendiente",0,0,1],["Tiroides y neuroendocrinos","Sin especificar","2017","2020","cerrado",0,0,1],["Tiroides y neuroendocrinos","Sin especificar","2020","2024","cerrado",0,0,1]],"tpp_cols":["area","fase","anio_inicio","dias"],"tpp":[["Cabeza y cuello","Fase II","2023",260],["Cabeza y cuello","Fase II","2025",258],["Cabeza y cuello","Fase III","2024",147],["Cabeza y cuello","Fase III","2025",203],["Cerebrales","Fase II","2025",8],["Digestivo","Fase I","2023",157],["Digestivo","Fase I","2024",138],["Digestivo","Fase I","2025",33],["Digestivo","Fase II","2023",49],["Digestivo","Fase II","2023",50],["Digestivo","Fase II","2023",77],["Digestivo","Fase II","2023",81],["Digestivo","Fase II","2023",107],["Digestivo","Fase II","2023",133],["Digestivo","Fase II","2023",160],["Digestivo","Fase II","2024",20],["Digestivo","Fase II","2024",42],["Digestivo","Fase II","2024",83],["Digestivo","Fase II","2024",463],["Digestivo","Fase II","2025",14],["Digestivo","Fase II","2025",56],["Digestivo","Fase II","2025",391],["Digestivo","Fase II","2025",536],["Digestivo","Fase II","2026",67],["Digestivo","Fase II","2026",202],["Digestivo","Fase III","2023",80],["Digestivo","Fase III","2023",151],["Digestivo","Fase III","2023",162],["Digestivo","Fase III","2023",716],["Digestivo","Fase III","2024",177],["Digestivo","Fase III","2025",7],["Digestivo","Fase III","2025",63],["Digestivo","Fase III","2026",20],["Digestivo","Fase III","2026",27],["Digestivo","Fase III","2026",41],["Digestivo","Fase III","2026",51],["Digestivo","Fase III","2026",121],["Digestivo","Fase III","2026",125],["Digestivo","Sin especificar","2026",15],["Varios tumores","Fase I","2023",33],["Varios tumores","Fase I","2023",40],["Varios tumores","Fase I","2023",130],["Varios tumores","Fase I","2024",102],["Varios tumores","Fase I","2024",182],["Varios tumores","Fase II","2023",106],["Varios tumores","Fase II","2025",56],["Varios tumores","Fase II","2025",62],["Genitourinario","Fase I","2026",86],["Genitourinario","Fase II","2023",127],["Genitourinario","Fase II","2023",203],["Genitourinario","Fase II","2024",83],["Genitourinario","Fase II","2025",99],["Genitourinario","Fase II","2026",25],["Genitourinario","Fase III","2023",33],["Genitourinario","Fase III","2023",93],["Genitourinario","Fase III","2024",103],["Genitourinario","Fase III","2024",197],["Genitourinario","Fase III","2025",195],["Genitourinario","Fase III","2025",226],["Genitourinario","Fase III","2026",19],["Genitourinario","Fase III","2026",26],["Genitourinario","Fase III","2026",55],["Genitourinario","Fase III","2026",75],["Ginecológico","Fase II","2026",264],["Ginecológico","Fase III","2025",143],["Mama","Fase II","2023",111],["Mama","Fase II","2024",63],["Mama","Fase II","2025",29],["Mama","Fase III","2023",154],["Mama","Fase III","2023",212],["Mama","Fase III","2024",85],["Mama","Fase III","2025",54],["Mama","Fase III","2025",54],["Mama","Fase III","2025",93],["Mama","Sin especificar","2026",57],["Mama","Sin especificar","2026",61],["Melanoma y piel","Fase I","2025",73],["Melanoma y piel","Fase II","2023",94],["Melanoma y piel","Fase II","2024",16],["Melanoma y piel","Fase II","2025",41],["Melanoma y piel","Fase II","2026",110],["Melanoma y piel","Fase III","2024",420],["Melanoma y piel","Fase III","2025",96],["Melanoma y piel","Sin especificar","2026",40],["Otros","Fase II","2024",223],["Pulmón","Fase II","2025",237],["Pulmón","Fase II","2025",320],["Pulmón","Fase II","2026",203],["Pulmón","Fase III","2023",51],["Pulmón","Fase III","2023",116],["Pulmón","Fase III","2023",516],["Pulmón","Fase III","2024",84],["Pulmón","Fase III","2024",133],["Pulmón","Fase III","2025",27],["Tiroides y neuroendocrinos","Fase II","2024",299],["Tiroides y neuroendocrinos","Fase II","2026",217]],"ens_excel":{"2SMALL":"SMALL","ABC-HCC":"ABC","ADELA/ MEDOPP545":"ADELA","AGENUS C-800-25":"AGENUS","ALBORAN":"ALBORAN","AMBER":"AMBER","AMGEN 2021":"AMGEN 2021","ANT 007":"ANT 007","ANT 008":"ANT -008","ARTEMIDE BILIARY 1 D7025C00001":"artemide biliary","ARTEMIDE BILIARY 2 D702NC00001":"ARTEMIDE BILIARY 2","ARTEMIDE HCC":"ARTEMIDE HCC","ASCENT 05 GS-US-595":"ascent-05","ASPEN 06 /AT148006":"ASPEN 06","AVANZAR D926NC00001":"AVANZAR","AZUR 1 \\ 219369":"AZUR 1","AZUR 2 \\ 219606":"azur 2","BCA101X301":"BCA101X301","BNT 111-01":"BNT-11","BNT 122":"BNT-122","BNT 327-06":"BNT327-06","BRAVE VHIO230001":"BRAVE","BT8009-100":"BT8009-100","BT8009-230 DURAVELO 2":"BT8009-230","BURAN":"BURAN","C6461006":"SYMBIOTIC C6461006","CA209-8TT":"ca8TT","CA224-1044":"CA224-1044","CAMBRIA":"CAMBRIA","CAMURUS HS-19-657":"Camurus","CAPITANA / D3612L00005":"CAPITANA","CAPITELO":"CAPITELLO","CAPRI - 3":"CAPRI 3","CEBBRA TTD-21-02":"CEBBRA","CINS (CNIS793E12201)":"CINS","CITRIC":"CITRIC","CL1-95029-002":"CL1-95029-002","CLARITY GASTRIC02 D9803C00001":"CLARITY - GASTRIC 02","CODEBREAK 202 / AMGEN 20190341":"AMGEN 20190341","CT-P51 1.1":"CT-P51 1.1","CTL-002-003 GDFATHER":"CTL-002/003","DEBIO":"DEBIO","DESTINY GASTRIC 03 D967LC00001":"DESTINY - GASTRIC -03","DIM-9503102":"DIM - 9503102","DISCUS":"DISCUS","DS7300/ IDEATE-ESOPHAGEAL01":"DS7300-202","DUOENDE (D9311L00001)":"DuoENDE","EORTC (DE-ESCALATE)":"ESCALATE","ERBIOTAX / TTCC-2022-02":"ERBIOTAX","EVOLVE-01 D798KC00001":"eVOLVE","FRUQUITAS":"FRUQUITAS","GARNET":"GARNET","GEM 2301- ENCEFALO":"gem 23-01- Encefalo","GEM23-03":"gem 23-03","GEMINI D7986C00001":"GEMINI","GEMINI PEIOPD D9804C00001":"GEMINI Periop","GEPARPIPPA":"GeparPippa","GETNE T2318 SETHY":"SETHY","GSK 213823 GALAXIES LUNG - 301":"GALAXY LUNG","GSK 219885":"GSK 218885","GSK 223675":"GSK223675","GSK JADE (221530)":"GSK 221530","HARMONI - GI3":"HARMONI GI3- SMT112-3005","HARMONI 7- SMT112-3007":"HARMONI 7- SMT112-3007","HARMONI-GU1 SMT112-3008":"HARMONI GU 1 SMT112-3008","HERTHENA":"HERTENA","HLX10-020":"HLX10-020","IMMU-132-06":"IMMU -132-06","IMVIGOR 011BO42843":"bo42843 /IMVIGOR 011","INCAGN":"INCAGN","INCB161734-303 DAWN-303":"INCB161734-303","INSPIRNA /RGX-202-002":"INSPIRNA (rgx-202-002)","IOV-COM":"IOV-COM","IOV-MEL -301":"iov-mel","KRASCENDO (CO45042)":"KRASCENDO","KRYSTAL 10":"Krystal 10","KRYSTAL 12":"Krystal 12","KUNLUN":"KUNLUN","LAGOON / PM1183":"LAGOON","LOXO-FG3":"LOXO-TRK","LUXAR (CJSB462C12201)":"LUXAR","M24-052":"M24-052","M24-147":"M24-147","M24-533":"M24-533","M25-079 FLORENZA":"FLORENZA","MK-014":"MK-014","MK-015":"MK-015","MK-2870-015":"MK-2870-015","MK-2870-031":"MK2870-031","MK-5909-005":"MK 5909-005","MK1308-008":"MK 1308-008","MK2400-001":"MK2400-001","MK6482-033":"MK6482-033","MORPHEUS GO44457":"MORPHEUS","NANORAY - ASPEN 06":"NANORAY","NIVOPOSTOP":"NIVOPOST","NIVOREACH (CJPB898A12301)":"NIVOREACH","NIVOSTREAM (CJPB898A12101)":"NIVOSTREAM","NOLEETA":"NOOLETA","NOUS":"NOUS","NUMANTIA":"NUMANTIA","OBT076":"OBT076","OMO-103-02":"OMO-103-02","P-VCNA-VIRAGE":"P-VCNA - VIRAGE","PAMBELA / CL-SBP-101-04":"PAMBELA","PANSOTO":"PANSOTO","PEAK -1":"PEAK","PEAPOD":"PEAPOD","PM1183-A-014":"PM1183-A-014","PRISMA":"PRISMA","PROTINCOL":"PROTINCOL","R2810-ONC-2268":"Regeneron-PulmonR2810-ONC-2268","R3767-ONC-2208":"REGENERON R3767-2208","R3767-ONC-2431":"R3767-ONC-2431","REGENERON R3767-ONC-2055":"REGENERON 2055","RELATIVITY (CA224-106)":"CA224-106 / RELATIVITY","ROSETTA GASTRIC-204 (CA266-0004)":"ROSETTA gastric 204","SABINA / MEDOPP437":"SABINA","SAGITTARIUS / IFOM -CPT009":"SAGGITARIUS","SERENA 4":"SERENA","SGN B6A-001":"SGN B6A-001","SGNDV-001":"SGNDV-001","SIRACUSA":"Siracusa","STAR-221":"STAR - 221","STARBOARD - CA221016":"STARBOARD","STELLAR-304 (XL092)":"STELLAR -304","SUMIT (CT7001-002)":"SUMIT","SUNRISE 3":"SUNRISE 3","SUNRISE 4":"SUNRISE4","SUNRISE 5 (17000139BLC3004)":"SUNRISE 5","TEAM PC_FOS06/2023":"TEAM PC","TOP REAL":"TOP REAL","TROPION UROTELIAL 04":"TROPION UROTHELIAL","TROPION-BREAST":"TROPION BREAST","TTD-20-04":"TTD-20-04","XL092-002":"XL092-002","XL092-311":"XL092-311(Exilis)","ZWI":"ZWI"}});
+
+  // Promotores en el anillo de fuera y áreas en el de dentro; cada línea une un promotor con un área en la que tiene ensayos
+  function drawRed() {
+    var box = document.getElementById("chRed"), movil = box.clientWidth < 620;
+    var P = {}, porA = {};
+    ACT.red.forEach(function (r) {
+      var a = areaVis(r.a), p = P[r.p] = P[r.p] || { nom: r.p, aca: r.t === "academico", n: 0, por: {} };
+      p.n += r.n; p.por[a] = (p.por[a] || 0) + r.n; porA[a] = (porA[a] || 0) + r.n;
+    });
+    var proms = Object.keys(P).map(function (k) { return P[k]; });
+    // Las áreas pequeñas van entre las grandes para que sus nombres no se pisen
+    var orden = ["Digestivo", "Ginecológico", "Genitourinario", "Cerebrales", "Pulmón", VARIOS, "Mama", "Tiroides y neuroendocrinos", "Cabeza y cuello", "Melanoma y piel"].filter(function (a) { return porA[a]; });
+    proms.forEach(function (p) { p.casa = orden.slice().sort(function (a, b) { return (p.por[b] || 0) - (p.por[a] || 0); })[0]; });
+    document.getElementById("subRed").textContent = proms.length + " promotores, unidos a las áreas en las que tenemos ensayos con ellos." + (movil ? " Toca un punto para ver su nombre." : "");
+
+    // Cada área ocupa un sector con sus promotores principales (mínimo dos huecos, para que quepa su nombre)
+    var sec = orden.map(function (a) { return { a: a, ps: proms.filter(function (p) { return p.casa === a; }).sort(function (x, y) { return y.n - x.n || x.nom.localeCompare(y.nom, "es"); }) }; });
+    var huecos = sec.reduce(function (t, s) { return t + Math.max(2, s.ps.length) + .6; }, 0), paso = 2 * Math.PI / huecos, ang = -paso * (Math.max(2, sec[0].ps.length) + .6) / 2;
+    var W = movil ? 460 : 1060, H = movil ? 720 : 860, cx = W / 2, cy = H / 2, RX = movil ? 168 : 370, RY = movil ? 215 : 285, FT = movil ? 13 : 14;
+    var pA = {};
+    sec.forEach(function (s) {
+      var tam = Math.max(2, s.ps.length) + .6, mid = ang + paso * tam / 2;
+      var k = s.ps.length < 4 && s.a !== "Cabeza y cuello" ? .36 : movil ? .7 : .64;
+      pA[s.a] = { x: cx + RX * k * Math.cos(mid), y: cy + RY * k * Math.sin(mid) };
+      s.ps.forEach(function (p, i) { p.t = mid + paso * (i - (s.ps.length - 1) / 2); p.x = cx + RX * Math.cos(p.t); p.y = cy + RY * Math.sin(p.t); });
+      ang += paso * tam;
+    });
+
+    box.innerHTML = "";
+    var svg = sv("svg", { viewBox: "0 0 " + W + " " + H, role: "img", "aria-label": "Red de " + proms.length + " promotores y " + orden.length + " áreas" }, box);
+    var lineas = [], nodos = [], fijo = null;
+    var ver = function (f) {
+      svg.classList.toggle("hov", !!f);
+      lineas.concat(nodos).forEach(function (o) { o.e.classList.toggle("on", !!f && f(o)); });
+    };
+    var activa = function (g, f, txt) {
+      g.setAttribute("aria-label", txt);
+      g.addEventListener("mousemove", function (ev) { ver(f); showTip(ev, txt); });
+      g.addEventListener("mouseleave", function () { hideTip(); ver(fijo); });
+      g.addEventListener("click", function (ev) { ev.stopPropagation(); fijo = fijo === f ? null : f; ver(fijo); });
+    };
+    svg.addEventListener("click", function () { fijo = null; ver(null); });
+    proms.forEach(function (p) {
+      Object.keys(p.por).forEach(function (a) {
+        var b = pA[a], mx = (p.x + b.x) / 2 + (cx - (p.x + b.x) / 2) * .35, my = (p.y + b.y) / 2 + (cy - (p.y + b.y) / 2) * .35;
+        var e = sv("path", { d: "M" + p.x + " " + p.y + "Q" + mx + " " + my + " " + b.x + " " + b.y, "stroke-width": .8 + Math.sqrt(p.por[a]) * 1.4 }, svg);
+        e.style.stroke = areaCol(a); lineas.push({ e: e, p: p, a: a });
+      });
+    });
+    var ens = function (n) { return n + (n === 1 ? " ensayo" : " ensayos"); };
+    proms.forEach(function (p) {
+      var g = sv("g", {}, svg), r = 3.5 + Math.sqrt(p.n) * 2, izq = Math.cos(p.t) < 0;
+      var c = sv("circle", { cx: p.x, cy: p.y, r: r, "stroke-width": 2 }, g);
+      c.style.fill = p.aca ? "var(--surface)" : "var(--text-2)"; c.style.stroke = p.aca ? "var(--text-2)" : "var(--surface)";
+      // En el móvil solo caben los nombres de los principales; el resto, al tocar
+      if (!movil || p.n > 3) {
+      // El nombre sale hacia fuera, girado como un radio
+      var gx = Math.atan2(RY * Math.sin(p.t), RX * Math.cos(p.t)), lx = p.x + (r + 5) * Math.cos(gx), ly = p.y + (r + 5) * Math.sin(gx), gr = gx * 180 / Math.PI + (izq ? 180 : 0);
+      var t = sv("text", { transform: "translate(" + lx + " " + ly + ") rotate(" + gr + ")", dy: ".35em", "text-anchor": izq ? "end" : "start", "font-size": FT }, g);
+      t.textContent = p.nom; if (p.n > 3) t.style.fontWeight = 700;
+      }
+      nodos.push({ e: g, p: p });
+      activa(g, function (o) { return o.p ? o.p === p : !!p.por[o.a]; }, p.nom + ": " + ens(p.n) + "\n" + Object.keys(p.por).map(function (a) { return a + ": " + p.por[a]; }).join("\n"));
+    });
+    orden.forEach(function (a) {
+      var q = pA[a], g = sv("g", { "class": "ar" }, svg), r = 7 + Math.sqrt(porA[a]) * 1.6, n = proms.filter(function (p) { return p.por[a]; }).length;
+      var c = sv("circle", { cx: q.x, cy: q.y, r: r, "stroke-width": 2 }, g); c.style.fill = areaCol(a); c.style.stroke = "var(--surface)";
+      // Los nombres de varias palabras, en dos líneas
+      var lado = !movil ? 0 : a === "Cabeza y cuello" ? -1 : a === "Melanoma y piel" ? 1 : 0;
+      a.replace(" y ", " y\u00a0").split(" ").forEach(function (t, i) {
+        sv("text", { x: q.x + lado * -8, y: q.y + r + (FT + 1) * (i * 1.1 + 1), "text-anchor": ["end", "middle", "start"][lado + 1], "font-size": FT + 1 }, g).textContent = t;
+      });
+      nodos.push({ e: g, a: a });
+      activa(g, function (o) { return o.p ? !!o.p.por[a] && (!o.a || o.a === a) : o.a === a; }, a + ": " + ens(porA[a]) + " de " + n + (n === 1 ? " promotor" : " promotores"));
+    });
+  }
+
+  function initActividad(d) { ACT = d; drawActividad(); }
+  // Copia por si la lectura falla
+  var ACTIVIDAD_COPIA = {"fecha":"2026-12-22","anio":"2026","nuevos":37,"porAnio":{"2023":124,"2024":92,"2025":90,"2026":127},"porArea":{"Genitourinario":89,"Digestivo":217,"Ginecológico":5,"Pulmón":41,"Cabeza y cuello":26,"Melanoma y piel":23,"Mama":32},"red":[{"p":"AbbVie","t":"industria","a":"Digestivo","n":3},{"p":"Nelum","t":"industria","a":"Digestivo","n":1},{"p":"MSD","t":"industria","a":"Digestivo","n":6},{"p":"Anthos","t":"industria","a":"Digestivo","n":2},{"p":"Novartis","t":"industria","a":"Digestivo","n":1},{"p":"Roche","t":"industria","a":"Digestivo","n":1},{"p":"Bristol Myers Squibb","t":"industria","a":"Digestivo","n":3},{"p":"AstraZeneca","t":"industria","a":"Digestivo","n":12},{"p":"TTD","t":"academico","a":"Digestivo","n":3},{"p":"ALX Oncology","t":"industria","a":"Digestivo","n":1},{"p":"Johnson & Johnson","t":"industria","a":"Genitourinario","n":4},{"p":"GSK","t":"industria","a":"Pulmón","n":2},{"p":"PharmaMar","t":"industria","a":"Pulmón","n":1},{"p":"Fundación Oncosur","t":"academico","a":"Pulmón","n":1},{"p":"Daiichi Sankyo","t":"industria","a":"Pulmón","n":1},{"p":"PharmaMar","t":"industria","a":"Fase I / tumores sólidos","n":1},{"p":"Artios","t":"industria","a":"Digestivo","n":1},{"p":"Clínic Barcelona","t":"academico","a":"Digestivo","n":1},{"p":"Amgen","t":"industria","a":"Digestivo","n":1},{"p":"GONO","t":"academico","a":"Digestivo","n":1},{"p":"Daiichi Sankyo","t":"industria","a":"Digestivo","n":1},{"p":"IKF","t":"academico","a":"Digestivo","n":1},{"p":"Summit","t":"industria","a":"Digestivo","n":1},{"p":"Astellas","t":"industria","a":"Digestivo","n":1},{"p":"FFCD","t":"academico","a":"Digestivo","n":1},{"p":"Incyte","t":"industria","a":"Digestivo","n":1},{"p":"IFOM","t":"academico","a":"Digestivo","n":1},{"p":"Univ. Vanvitelli","t":"academico","a":"Digestivo","n":1},{"p":"AstraZeneca","t":"industria","a":"Genitourinario","n":4},{"p":"Gustave Roussy","t":"academico","a":"Genitourinario","n":1},{"p":"Lilly","t":"industria","a":"Genitourinario","n":2},{"p":"Summit","t":"industria","a":"Genitourinario","n":1},{"p":"Arcus","t":"industria","a":"Genitourinario","n":1},{"p":"MSD","t":"industria","a":"Genitourinario","n":4},{"p":"Pfizer","t":"industria","a":"Genitourinario","n":2},{"p":"Fundación Oncosur","t":"academico","a":"Genitourinario","n":2},{"p":"GSK","t":"industria","a":"Genitourinario","n":1},{"p":"GUARD","t":"academico","a":"Genitourinario","n":1},{"p":"EORTC","t":"academico","a":"Genitourinario","n":1},{"p":"Gilead","t":"industria","a":"Mama","n":1},{"p":"Unicancer","t":"academico","a":"Mama","n":1},{"p":"MEDSIR","t":"industria","a":"Mama","n":4},{"p":"GBG","t":"academico","a":"Mama","n":1},{"p":"MSD","t":"industria","a":"Mama","n":1},{"p":"SOLTI","t":"academico","a":"Mama","n":1},{"p":"AstraZeneca","t":"industria","a":"Mama","n":3},{"p":"AstraZeneca","t":"industria","a":"Pulmón","n":2},{"p":"Regeneron","t":"industria","a":"Pulmón","n":1},{"p":"Summit","t":"industria","a":"Pulmón","n":1},{"p":"AbbVie","t":"industria","a":"Pulmón","n":1},{"p":"CatalYm","t":"industria","a":"Pulmón","n":1},{"p":"Amgen","t":"industria","a":"Pulmón","n":1},{"p":"BioNTech","t":"industria","a":"Pulmón","n":1},{"p":"Roche","t":"industria","a":"Pulmón","n":2},{"p":"TTCC","t":"academico","a":"Cabeza y cuello","n":1},{"p":"GSK","t":"industria","a":"Cabeza y cuello","n":1},{"p":"Bicara","t":"industria","a":"Cabeza y cuello","n":1},{"p":"Johnson & Johnson","t":"industria","a":"Cabeza y cuello","n":1},{"p":"Regeneron","t":"industria","a":"Cabeza y cuello","n":1},{"p":"GEM","t":"academico","a":"Melanoma y piel","n":1},{"p":"Eikon","t":"industria","a":"Melanoma y piel","n":1},{"p":"Sandoz","t":"industria","a":"Melanoma y piel","n":1},{"p":"Iovance","t":"industria","a":"Melanoma y piel","n":1},{"p":"Immunocore","t":"industria","a":"Melanoma y piel","n":1},{"p":"Boehringer","t":"industria","a":"Tiroides y neuroendocrinos","n":1},{"p":"Exelixis","t":"industria","a":"Tiroides y neuroendocrinos","n":1},{"p":"GETNE","t":"academico","a":"Tiroides y neuroendocrinos","n":1},{"p":"AbbVie","t":"industria","a":"Ginecológico","n":1},{"p":"GEINO","t":"academico","a":"Cerebrales","n":1},{"p":"pharma&","t":"industria","a":"Genitourinario","n":1},{"p":"Johnson & Johnson","t":"industria","a":"Pulmón","n":1},{"p":"BioNTech","t":"industria","a":"Melanoma y piel","n":1},{"p":"Astellas","t":"industria","a":"Genitourinario","n":1},{"p":"Ipsen","t":"industria","a":"Digestivo","n":1},{"p":"GITuD","t":"academico","a":"Digestivo","n":1},{"p":"GORTEC","t":"academico","a":"Cabeza y cuello","n":1},{"p":"Nouscom","t":"industria","a":"Fase I / tumores sólidos","n":1},{"p":"Arcus","t":"industria","a":"Digestivo","n":1},{"p":"Peptomyc","t":"industria","a":"Fase I / tumores sólidos","n":1},{"p":"GSK","t":"industria","a":"Fase I / tumores sólidos","n":1},{"p":"Henlius","t":"industria","a":"Pulmón","n":1},{"p":"Camurus","t":"industria","a":"Tiroides y neuroendocrinos","n":1},{"p":"Bicycle","t":"industria","a":"Genitourinario","n":2},{"p":"Bristol Myers Squibb","t":"industria","a":"Genitourinario","n":3},{"p":"Captor","t":"industria","a":"Digestivo","n":1},{"p":"Roche","t":"industria","a":"Genitourinario","n":1},{"p":"Basilea","t":"industria","a":"Genitourinario","n":1},{"p":"Inspirna","t":"industria","a":"Digestivo","n":1},{"p":"Servier","t":"industria","a":"Digestivo","n":2},{"p":"GEICAM","t":"academico","a":"Mama","n":1},{"p":"GSK","t":"industria","a":"Digestivo","n":1},{"p":"CCTG","t":"academico","a":"Genitourinario","n":1},{"p":"Exelixis","t":"industria","a":"Genitourinario","n":1}]};
+  fetch("/api/actividad").then(function (r) { if (!r.ok) throw 0; return r.json(); })
+    .then(function (d) { initActividad(d && d.porAnio && d.red.length ? d : ACTIVIDAD_COPIA); })
+    .catch(function () { initActividad(ACTIVIDAD_COPIA); });
   var ENSAYOS_COPIA = [
  {
   "id": "geparpippa",

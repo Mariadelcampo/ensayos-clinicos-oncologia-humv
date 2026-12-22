@@ -1,11 +1,11 @@
 // Lectura de la base "Ensayos" de Notion (solo lectura). La llave va en el secreto NOTION_TOKEN.
 const DS = "43a70d32-e7ae-81c1-a104-000baf979ad8";
 
-export async function leerEnsayos(token) {
+export async function leerEnsayos(token, ds = DS) {
   const filas = [];
   let cursor;
   do {
-    const r = await fetch(`https://api.notion.com/v1/data_sources/${DS}/query`, {
+    const r = await fetch(`https://api.notion.com/v1/data_sources/${ds}/query`, {
       method: "POST",
       headers: {
         Authorization: `Bearer ${token}`,
@@ -16,7 +16,7 @@ export async function leerEnsayos(token) {
     });
     if (!r.ok) throw new Error(`Notion ${r.status}: ${await r.text()}`);
     const j = await r.json();
-    for (const p of j.results) filas.push(plano(p.properties));
+    for (const p of j.results) filas.push({ _id: p.id.replace(/-/g, ""), ...plano(p.properties) });
     cursor = j.has_more ? j.next_cursor : undefined;
   } while (cursor);
   return filas;
@@ -33,6 +33,9 @@ function plano(props) {
       case "date": o[k] = v.date ? v.date.start.slice(0, 10) : null; break;
       case "url": o[k] = v.url || null; break;
       case "number": o[k] = v.number; break;
+      case "relation": o[k] = v.relation.map((r) => r.id.replace(/-/g, "")); break;
+      case "formula": o[k] = !v.formula ? null : v.formula.type === "number" ? v.formula.number : v.formula.type === "string" ? v.formula.string : null; break;
+      case "rollup": o[k] = v.rollup && v.rollup.type === "number" ? v.rollup.number : null; break;
       default: break;
     }
   }
