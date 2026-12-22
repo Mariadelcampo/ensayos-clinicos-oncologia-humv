@@ -191,12 +191,7 @@ h2 { color: var(--text); font-size:1.65rem; font-weight:400; margin:0 0 .5rem; }
 section.view > h2 { font-size:1.9rem; margin-bottom: 1rem; }
 .btn-priv { position:absolute; top:.9rem; right:1.1rem; z-index:2; padding:.45rem .9rem; font-size:.9rem; background: var(--surface); color: var(--text); border:1px solid var(--line); }
 .btn-priv:hover { border-color: var(--band); }
-@media (max-width: 760px) { header.hero { padding-top: 4.2rem; } header.hero.compact { padding-top: 3.6rem !important; } .btn-priv { top:.7rem; right:16px; } }
-header.hero.compact { padding: 1.75rem 0 1.5rem; }
-header.hero.compact h1 { font-size: clamp(1.4rem, 3vw, 1.9rem); margin-bottom: 0; }
-header.hero.compact .cta, header.hero.compact .eyebrow { display:none; }
-header.hero.compact h1 span { display:inline; }
-header.hero.compact h1 span::before { content: " · "; }
+@media (max-width: 760px) { header.hero { padding-top: 4.2rem; } .btn-priv { top:.7rem; right:16px; } }
 .brandlink { color: inherit; text-decoration: none; }
 .acc-item { border-bottom: 1px solid var(--line); }
 .acc-item > summary { list-style:none; cursor:pointer; display:flex; align-items:center; gap:1rem; padding:1.15rem 0; font-size:1.02rem; letter-spacing:.06em; text-transform:uppercase; color: var(--accent); }
@@ -1433,8 +1428,9 @@ footer { margin-top:3rem; padding:2rem 16px; text-align:center; font-size:.85rem
     if (!VIEWS.some(function (v) { return v.id === id; })) id = "unidad";
     VIEWS.forEach(function (v) { v.classList.toggle("on", v.id === id); });
     document.querySelectorAll("nav.top a").forEach(function (a) { a.classList.toggle("on", a.getAttribute("href") === "#" + id); });
-    document.querySelector("header.hero").classList.toggle("compact", id !== "unidad");
-    window.scrollTo(0, 0);
+    // La cabecera es igual en todas las secciones; en el móvil se baja hasta las pestañas para ver el contenido
+    var nav = document.querySelector("nav.top");
+    window.scrollTo(0, id !== "unidad" && window.innerWidth <= 760 ? nav.getBoundingClientRect().top + window.scrollY : 0);
     if (id === "actividad" && ACT) drawActividad();
     if (id === "equipo") sizeTeam();
   }
@@ -1442,7 +1438,7 @@ footer { margin-top:3rem; padding:2rem 16px; text-align:center; font-size:.85rem
   var rzT = null;
   window.addEventListener("resize", function () { clearTimeout(rzT); rzT = setTimeout(function () { if (ACT && document.getElementById("actividad").classList.contains("on")) drawActividad(); }, 150); });
   route();
-  window.addEventListener("load", function () { setTimeout(function () { window.scrollTo(0, 0); sizeTeam(); }, 0); });
+  window.addEventListener("load", function () { setTimeout(function () { route(); sizeTeam(); }, 0); });
 
 
   // ---- Red de promotores (posiciones precalculadas en data/promotores.json) ----
