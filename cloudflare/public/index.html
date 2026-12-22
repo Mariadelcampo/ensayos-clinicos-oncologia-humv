@@ -190,8 +190,9 @@ h2 { color: var(--text); font-size:1.65rem; font-weight:400; margin:0 0 .5rem; }
 @keyframes fadein { from { opacity:0; transform: translateY(4px); } to { opacity:1; transform:none; } }
 .h-pdf { display:flex; justify-content:space-between; align-items:center; gap:.6rem 1rem; flex-wrap:wrap; margin-bottom:1rem; }
 .h-pdf h2 { margin:0; font-size:1.9rem; }
-#pdfBtn { font-size:.95rem; cursor:pointer; background:var(--surface); color:var(--text); border:1px solid var(--line); border-left:5px solid #E2C873; border-radius:8px; padding:.5rem 1rem; }
-#pdfBtn:hover, #pdfBtn:focus-visible { background:var(--surface-2); }
+#pdfBtn { display:inline-flex; align-items:center; gap:.55rem; font-size:.95rem; cursor:pointer; background:var(--surface); color:var(--text); border:1px solid #E3B5B1; border-radius:8px; padding:.45rem 1rem .45rem .8rem; }
+#pdfBtn[hidden] { display:none; }
+#pdfBtn:hover, #pdfBtn:focus-visible { background:#FDF1F0; border-color:#C8281E; color:#3E3C41; }
 #pdfBtn:disabled { opacity:.6; cursor:wait; }
 #pdfMsg { color:var(--text-2); margin:0; }
 #pdfMsg:empty { display:none; }
@@ -490,7 +491,7 @@ footer { margin-top:3rem; padding:2rem 16px; text-align:center; font-size:.85rem
 
   <!-- ENSAYOS ABIERTOS -->
   <section class="view" id="ensayos">
-    <div class="h-pdf"><h2>Ensayos con reclutamiento abierto</h2><button type="button" id="pdfBtn"><span aria-hidden="true">↓</span> <span id="pdfTxt">Descargar en PDF</span></button></div>
+    <div class="h-pdf"><h2>Ensayos con reclutamiento abierto</h2><button type="button" id="pdfBtn"><svg viewBox="0 0 24 28" width="21" height="25" aria-hidden="true"><path d="M3 1h12l7 7v17a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V3a2 2 0 0 1 2-2z" fill="#C8281E"/><path d="M15 1l7 7h-5a2 2 0 0 1-2-2z" fill="#F0B4AF"/><text x="11.5" y="21" text-anchor="middle" font-size="8.6" font-weight="700" fill="#fff" font-family="Arial,Helvetica,sans-serif">PDF</text></svg> <span id="pdfTxt">Descargar en PDF</span></button></div>
     <p id="pdfMsg" role="status"></p>
     <div class="organs" id="organs" aria-label="Ensayos con reclutamiento abierto por área"></div>
     <div class="filters">
