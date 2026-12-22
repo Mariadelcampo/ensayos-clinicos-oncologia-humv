@@ -1,11 +1,17 @@
 // Web pública: actividad resumida de la unidad, leída de las fichas ("Ensayos") y de "Inclusiones (Actividad)".
-// Solo salen cifras agregadas: pacientes por año y por área, ensayos nuevos del año y ensayos por promotor y área.
+// Solo salen cifras agregadas: pacientes por año y por fase, ensayos nuevos del año y ensayos por promotor y área.
 import { leerEnsayos, conCache } from "../../lib/notion.js";
 import { promotor } from "../../lib/promotores.js";
 
 const DS_INCLUSIONES = "43d70d32-e7ae-8197-9ba1-000be4d95570";
 // Solo ensayos ya abiertos en algún momento: de las próximas aperturas no se dice el promotor
 const INICIADO = ["🟢 Reclutando", "⏯️ Reclutamiento pausado", "🩺 Activo sin reclutar", "🔒 Cerrado"];
+
+// Las fases mixtas cuentan en la más avanzada: I/Ib en Fase I, I/II en Fase II, II/III y IIIb en Fase III
+const grupoFase = (f) => {
+  const m = String(f).match(/(IV|III|II|I)b?$/);
+  return m ? "Fase " + m[1] : "Otras";
+};
 
 const suma = (o, k) => { o[k] = (o[k] || 0) + 1; };
 
@@ -16,12 +22,12 @@ export async function onRequestGet({ request, env, waitUntil }) {
       const hoy = new Date().toLocaleDateString("sv-SE", { timeZone: "Europe/Madrid" });
       const anio = hoy.slice(0, 4);
 
-      const porAnio = {}, porArea = {};
+      const porAnio = {}, porFase = {};
       for (const r of inclusiones) {
         const f = r["Fecha de inclusión"];
         if (!f) continue;
         suma(porAnio, f.slice(0, 4));
-        suma(porArea, r["Área (auto)"] || r["Área"] || "Otros");
+        suma(porFase, grupoFase(r["Fase (auto)"] || r.Fase || ""));
       }
 
       // Un ensayo con varias cohortes tiene varias fichas con el mismo código: cuenta una vez
@@ -39,7 +45,7 @@ export async function onRequestGet({ request, env, waitUntil }) {
       }
 
       return {
-        fecha: hoy, anio, nuevos, porAnio, porArea,
+        fecha: hoy, anio, nuevos, porAnio, porFase,
         red: Object.entries(red).map(([k, n]) => { const [p, t, a] = k.split("|"); return { p, t, a, n }; }),
       };
     });

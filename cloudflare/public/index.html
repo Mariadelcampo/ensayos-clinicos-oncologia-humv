@@ -104,19 +104,14 @@ h2 { color: var(--text); font-size:1.65rem; font-weight:400; margin:0 0 .5rem; }
 .ak .card { padding:1.3rem 1.5rem; }
 .ak .n { font-size:3.6rem; font-weight:300; line-height:1.15; height:1.15em; overflow:hidden; font-variant-numeric: tabular-nums; }
 .ak .l { color: var(--text-2); font-size:1.05rem; margin-top:.2rem; }
-.ag { display:grid; grid-template-columns: 2fr 3fr; gap:1rem; margin-bottom:1rem; }
+.ag { display:grid; grid-template-columns: 4fr 3fr; gap:1rem; margin-bottom:1rem; }
 .ag .card { display:flex; flex-direction:column; }
 .ay { flex:1; display:flex; justify-content:space-around; align-items:stretch; gap:.75rem; min-height:260px; margin-top:1rem; }
-.ay div { flex:1; max-width:4.5rem; display:flex; flex-direction:column; text-align:center; }
+.ay div { flex:1; max-width:5.5rem; display:flex; flex-direction:column; text-align:center; }
 .ay b { flex:1; display:flex; flex-direction:column; justify-content:flex-end; font-size:1.35rem; font-weight:400; }
-.ay i { display:block; margin-top:.3rem; border-radius:4px 4px 0 0; background: var(--accent); }
+.ay i { display:block; margin-top:.3rem; border-radius:4px 4px 0 0; }
 .ay span { border-top:1px solid var(--line); padding-top:.4rem; font-size:1.1rem; font-weight:700; }
 .ay small { color: var(--text-2); font-size:.8rem; display:block; height:1.4em; line-height:1.4; }
-.aa { flex:1; display:grid; grid-template-columns: max-content minmax(0,1fr); gap:.55rem 1rem; align-items:center; margin-top:1rem; }
-.aa span { font-size:1.05rem; }
-.aa div { display:flex; align-items:center; gap:.6rem; }
-.aa i { display:block; height:20px; min-width:4px; border-radius:0 4px 4px 0; }
-.aa b { font-size:1.15rem; font-weight:400; font-variant-numeric: tabular-nums; }
 .ared .sub { color: var(--text-2); margin:.2rem 0 0; }
 #chRed svg { display:block; width:100%; height:auto; max-width:1060px; margin:0 auto; }
 #chRed text { font-family:inherit; fill: var(--text); pointer-events:none; }
@@ -130,8 +125,7 @@ h2 { color: var(--text); font-size:1.65rem; font-weight:400; margin:0 0 .5rem; }
 .lred .aca::before { background: var(--surface); box-shadow: inset 0 0 0 2px var(--text-2); }
 @media (max-width: 760px) {
   .ak { grid-template-columns:1fr; gap:.6rem; } .ak .card { display:flex; align-items:center; gap:1rem; padding:.7rem 1.1rem; } .ak .n { font-size:2.6rem; min-width:2.1em; }
-  .ag { grid-template-columns: minmax(0,1fr); } .ay { min-height:220px; } .aa span { font-size:.95rem; }
-}
+  .ag { grid-template-columns: minmax(0,1fr); } .ay { min-height:220px; } }
 .about .lead { font-size: 1.25rem; line-height: 1.45; }
 .lead { color: var(--lead); font-weight:400; font-size:1.08rem; line-height:1.5; margin:0 0 1.25rem; max-width: 48rem; }
 .card { background: var(--surface); border:1px solid var(--line); border-radius:12px; padding:1.25rem; }
@@ -516,7 +510,7 @@ footer { margin-top:3rem; padding:2rem 16px; text-align:center; font-size:.85rem
     </div>
     <div class="ag">
       <div class="card"><h3>Pacientes incluidos por año</h3><div class="ay" id="chAnio"></div></div>
-      <div class="card"><h3 id="hArea">Pacientes incluidos por área</h3><div class="aa" id="chArea"></div></div>
+      <div class="card"><h3 id="hFase">Pacientes incluidos por fase</h3><div class="ay" id="chFase"></div></div>
     </div>
     <div class="card ared">
       <h3>Promotores con los que colaboramos</h3>
@@ -986,7 +980,7 @@ footer { margin-top:3rem; padding:2rem 16px; text-align:center; font-size:.85rem
   window.addEventListener("load", function () { setTimeout(function () { route(); sizeTeam(); }, 0); });
 
 
-  // ---- Actividad: cifras, pacientes por año y por área, y red de promotores ----
+  // ---- Actividad: cifras, pacientes por año y por fase, y red de promotores ----
   var A_AREAS = AREAS.concat(["Tiroides y neuroendocrinos", VARIOS]), A_COL = AREA_COL.concat(["--s8", "--s10"]);
   function areaVis(a) { return a === "Fase I / tumores sólidos" ? VARIOS : a; }
   function areaCol(a) { return "var(" + (A_COL[A_AREAS.indexOf(a)] || "--s10") + ")"; }
@@ -1002,25 +996,21 @@ footer { margin-top:3rem; padding:2rem 16px; text-align:center; font-size:.85rem
     document.getElementById("kNewL").textContent = "ensayos nuevos en " + ACT.anio;
     if (!visible) return;
 
-    var anios = Object.keys(ACT.porAnio).sort(), maxY = Math.max.apply(null, anios.map(function (y) { return ACT.porAnio[y]; }));
-    var by = document.getElementById("chAnio"); by.innerHTML = "";
-    anios.forEach(function (y) {
-      var n = ACT.porAnio[y], c = el("div"), b = el("b", null, fmt(n)), i = el("i");
-      i.style.height = (n / maxY * 82) + "%"; b.appendChild(i); c.appendChild(b);
-      c.appendChild(el("span", null, y)); c.appendChild(el("small", null, y === ACT.anio ? "hasta hoy" : ""));
-      tipOn(c, y + ": " + fmt(n) + " pacientes"); by.appendChild(c);
-    });
-
-    var areas = Object.keys(ACT.porArea).sort(function (a, b) { return ACT.porArea[b] - ACT.porArea[a]; }), maxA = ACT.porArea[areas[0]];
-    document.getElementById("hArea").textContent = "Pacientes incluidos por área, desde " + anios[0];
-    var ba = document.getElementById("chArea"); ba.innerHTML = "";
-    areas.forEach(function (a) {
-      var n = ACT.porArea[a], d = el("div"), i = el("i"), nom = areaVis(a);
-      i.style.width = (n / maxA * 88) + "%"; i.style.background = areaCol(nom);
-      d.appendChild(i); d.appendChild(el("b", null, fmt(n))); tipOn(d, nom + ": " + fmt(n) + " pacientes");
-      ba.appendChild(el("span", null, nom)); ba.appendChild(d);
-    });
+    var anios = Object.keys(ACT.porAnio).sort();
+    document.getElementById("hFase").textContent = "Pacientes incluidos por fase, desde " + anios[0];
+    columnas("chAnio", anios, ACT.porAnio, ["--accent"], function (y) { return y === ACT.anio ? "hasta hoy" : ""; });
+    columnas("chFase", Object.keys(ACT.porFase).sort(), ACT.porFase, ["--p1", "--p2", "--p3"], function () { return ""; });
     drawRed();
+  }
+
+  function columnas(id, claves, val, cols, nota) {
+    var box = document.getElementById(id), max = Math.max.apply(null, claves.map(function (k) { return val[k]; })); box.innerHTML = "";
+    claves.forEach(function (k, j) {
+      var c = el("div"), b = el("b", null, fmt(val[k])), i = el("i");
+      i.style.height = (val[k] / max * 82) + "%"; i.style.background = "var(" + (cols[j] || cols[cols.length - 1]) + ")";
+      b.appendChild(i); c.appendChild(b); c.appendChild(el("span", null, k)); c.appendChild(el("small", null, nota(k)));
+      tipOn(c, k + ": " + fmt(val[k]) + " pacientes"); box.appendChild(c);
+    });
   }
 
   // Promotores en el anillo de fuera y áreas en el de dentro; cada línea une un promotor con un área en la que tiene ensayos
@@ -1101,9 +1091,9 @@ footer { margin-top:3rem; padding:2rem 16px; text-align:center; font-size:.85rem
 
   function initActividad(d) { ACT = d; drawActividad(); }
   // Copia por si la lectura falla
-  var ACTIVIDAD_COPIA = {"fecha":"2026-12-22","anio":"2026","nuevos":37,"porAnio":{"2023":124,"2024":92,"2025":90,"2026":127},"porArea":{"Genitourinario":89,"Digestivo":217,"Ginecológico":5,"Pulmón":41,"Cabeza y cuello":26,"Melanoma y piel":23,"Mama":32},"red":[{"p":"AbbVie","t":"industria","a":"Digestivo","n":3},{"p":"Nelum","t":"industria","a":"Digestivo","n":1},{"p":"MSD","t":"industria","a":"Digestivo","n":6},{"p":"Anthos","t":"industria","a":"Digestivo","n":2},{"p":"Novartis","t":"industria","a":"Digestivo","n":1},{"p":"Roche","t":"industria","a":"Digestivo","n":1},{"p":"Bristol Myers Squibb","t":"industria","a":"Digestivo","n":3},{"p":"AstraZeneca","t":"industria","a":"Digestivo","n":12},{"p":"TTD","t":"academico","a":"Digestivo","n":3},{"p":"ALX Oncology","t":"industria","a":"Digestivo","n":1},{"p":"Johnson & Johnson","t":"industria","a":"Genitourinario","n":4},{"p":"GSK","t":"industria","a":"Pulmón","n":2},{"p":"PharmaMar","t":"industria","a":"Pulmón","n":1},{"p":"Fundación Oncosur","t":"academico","a":"Pulmón","n":1},{"p":"Daiichi Sankyo","t":"industria","a":"Pulmón","n":1},{"p":"PharmaMar","t":"industria","a":"Fase I / tumores sólidos","n":1},{"p":"Artios","t":"industria","a":"Digestivo","n":1},{"p":"Clínic Barcelona","t":"academico","a":"Digestivo","n":1},{"p":"Amgen","t":"industria","a":"Digestivo","n":1},{"p":"GONO","t":"academico","a":"Digestivo","n":1},{"p":"Daiichi Sankyo","t":"industria","a":"Digestivo","n":1},{"p":"IKF","t":"academico","a":"Digestivo","n":1},{"p":"Summit","t":"industria","a":"Digestivo","n":1},{"p":"Astellas","t":"industria","a":"Digestivo","n":1},{"p":"FFCD","t":"academico","a":"Digestivo","n":1},{"p":"Incyte","t":"industria","a":"Digestivo","n":1},{"p":"IFOM","t":"academico","a":"Digestivo","n":1},{"p":"Univ. Vanvitelli","t":"academico","a":"Digestivo","n":1},{"p":"AstraZeneca","t":"industria","a":"Genitourinario","n":4},{"p":"Gustave Roussy","t":"academico","a":"Genitourinario","n":1},{"p":"Lilly","t":"industria","a":"Genitourinario","n":2},{"p":"Summit","t":"industria","a":"Genitourinario","n":1},{"p":"Arcus","t":"industria","a":"Genitourinario","n":1},{"p":"MSD","t":"industria","a":"Genitourinario","n":4},{"p":"Pfizer","t":"industria","a":"Genitourinario","n":2},{"p":"Fundación Oncosur","t":"academico","a":"Genitourinario","n":2},{"p":"GSK","t":"industria","a":"Genitourinario","n":1},{"p":"GUARD","t":"academico","a":"Genitourinario","n":1},{"p":"EORTC","t":"academico","a":"Genitourinario","n":1},{"p":"Gilead","t":"industria","a":"Mama","n":1},{"p":"Unicancer","t":"academico","a":"Mama","n":1},{"p":"MEDSIR","t":"industria","a":"Mama","n":4},{"p":"GBG","t":"academico","a":"Mama","n":1},{"p":"MSD","t":"industria","a":"Mama","n":1},{"p":"SOLTI","t":"academico","a":"Mama","n":1},{"p":"AstraZeneca","t":"industria","a":"Mama","n":3},{"p":"AstraZeneca","t":"industria","a":"Pulmón","n":2},{"p":"Regeneron","t":"industria","a":"Pulmón","n":1},{"p":"Summit","t":"industria","a":"Pulmón","n":1},{"p":"AbbVie","t":"industria","a":"Pulmón","n":1},{"p":"CatalYm","t":"industria","a":"Pulmón","n":1},{"p":"Amgen","t":"industria","a":"Pulmón","n":1},{"p":"BioNTech","t":"industria","a":"Pulmón","n":1},{"p":"Roche","t":"industria","a":"Pulmón","n":2},{"p":"TTCC","t":"academico","a":"Cabeza y cuello","n":1},{"p":"GSK","t":"industria","a":"Cabeza y cuello","n":1},{"p":"Bicara","t":"industria","a":"Cabeza y cuello","n":1},{"p":"Johnson & Johnson","t":"industria","a":"Cabeza y cuello","n":1},{"p":"Regeneron","t":"industria","a":"Cabeza y cuello","n":1},{"p":"GEM","t":"academico","a":"Melanoma y piel","n":1},{"p":"Eikon","t":"industria","a":"Melanoma y piel","n":1},{"p":"Sandoz","t":"industria","a":"Melanoma y piel","n":1},{"p":"Iovance","t":"industria","a":"Melanoma y piel","n":1},{"p":"Immunocore","t":"industria","a":"Melanoma y piel","n":1},{"p":"Boehringer","t":"industria","a":"Tiroides y neuroendocrinos","n":1},{"p":"Exelixis","t":"industria","a":"Tiroides y neuroendocrinos","n":1},{"p":"GETNE","t":"academico","a":"Tiroides y neuroendocrinos","n":1},{"p":"AbbVie","t":"industria","a":"Ginecológico","n":1},{"p":"GEINO","t":"academico","a":"Cerebrales","n":1},{"p":"pharma&","t":"industria","a":"Genitourinario","n":1},{"p":"Johnson & Johnson","t":"industria","a":"Pulmón","n":1},{"p":"BioNTech","t":"industria","a":"Melanoma y piel","n":1},{"p":"Astellas","t":"industria","a":"Genitourinario","n":1},{"p":"Ipsen","t":"industria","a":"Digestivo","n":1},{"p":"GITuD","t":"academico","a":"Digestivo","n":1},{"p":"GORTEC","t":"academico","a":"Cabeza y cuello","n":1},{"p":"Nouscom","t":"industria","a":"Fase I / tumores sólidos","n":1},{"p":"Arcus","t":"industria","a":"Digestivo","n":1},{"p":"Peptomyc","t":"industria","a":"Fase I / tumores sólidos","n":1},{"p":"GSK","t":"industria","a":"Fase I / tumores sólidos","n":1},{"p":"Henlius","t":"industria","a":"Pulmón","n":1},{"p":"Camurus","t":"industria","a":"Tiroides y neuroendocrinos","n":1},{"p":"Bicycle","t":"industria","a":"Genitourinario","n":2},{"p":"Bristol Myers Squibb","t":"industria","a":"Genitourinario","n":3},{"p":"Captor","t":"industria","a":"Digestivo","n":1},{"p":"Roche","t":"industria","a":"Genitourinario","n":1},{"p":"Basilea","t":"industria","a":"Genitourinario","n":1},{"p":"Inspirna","t":"industria","a":"Digestivo","n":1},{"p":"Servier","t":"industria","a":"Digestivo","n":2},{"p":"GEICAM","t":"academico","a":"Mama","n":1},{"p":"GSK","t":"industria","a":"Digestivo","n":1},{"p":"CCTG","t":"academico","a":"Genitourinario","n":1},{"p":"Exelixis","t":"industria","a":"Genitourinario","n":1}]};
-  fetch("/api/actividad").then(function (r) { if (!r.ok) throw 0; return r.json(); })
-    .then(function (d) { initActividad(d && d.porAnio && d.red.length ? d : ACTIVIDAD_COPIA); })
+  var ACTIVIDAD_COPIA = {"fecha":"2026-12-22","anio":"2026","nuevos":37,"porAnio":{"2023":124,"2024":92,"2025":90,"2026":127},"porFase":{"Fase II":187,"Fase I":51,"Fase III":195},"red":[{"p":"AbbVie","t":"industria","a":"Digestivo","n":3},{"p":"Nelum","t":"industria","a":"Digestivo","n":1},{"p":"MSD","t":"industria","a":"Digestivo","n":6},{"p":"Anthos","t":"industria","a":"Digestivo","n":2},{"p":"Novartis","t":"industria","a":"Digestivo","n":1},{"p":"Roche","t":"industria","a":"Digestivo","n":1},{"p":"Bristol Myers Squibb","t":"industria","a":"Digestivo","n":3},{"p":"AstraZeneca","t":"industria","a":"Digestivo","n":12},{"p":"TTD","t":"academico","a":"Digestivo","n":3},{"p":"ALX Oncology","t":"industria","a":"Digestivo","n":1},{"p":"Johnson & Johnson","t":"industria","a":"Genitourinario","n":4},{"p":"GSK","t":"industria","a":"Pulmón","n":2},{"p":"PharmaMar","t":"industria","a":"Pulmón","n":1},{"p":"Fundación Oncosur","t":"academico","a":"Pulmón","n":1},{"p":"Daiichi Sankyo","t":"industria","a":"Pulmón","n":1},{"p":"PharmaMar","t":"industria","a":"Fase I / tumores sólidos","n":1},{"p":"Artios","t":"industria","a":"Digestivo","n":1},{"p":"Clínic Barcelona","t":"academico","a":"Digestivo","n":1},{"p":"Amgen","t":"industria","a":"Digestivo","n":1},{"p":"GONO","t":"academico","a":"Digestivo","n":1},{"p":"Daiichi Sankyo","t":"industria","a":"Digestivo","n":1},{"p":"IKF","t":"academico","a":"Digestivo","n":1},{"p":"Summit","t":"industria","a":"Digestivo","n":1},{"p":"Astellas","t":"industria","a":"Digestivo","n":1},{"p":"FFCD","t":"academico","a":"Digestivo","n":1},{"p":"Incyte","t":"industria","a":"Digestivo","n":1},{"p":"IFOM","t":"academico","a":"Digestivo","n":1},{"p":"Univ. Vanvitelli","t":"academico","a":"Digestivo","n":1},{"p":"AstraZeneca","t":"industria","a":"Genitourinario","n":4},{"p":"Gustave Roussy","t":"academico","a":"Genitourinario","n":1},{"p":"Lilly","t":"industria","a":"Genitourinario","n":2},{"p":"Summit","t":"industria","a":"Genitourinario","n":1},{"p":"Arcus","t":"industria","a":"Genitourinario","n":1},{"p":"MSD","t":"industria","a":"Genitourinario","n":4},{"p":"Pfizer","t":"industria","a":"Genitourinario","n":2},{"p":"Fundación Oncosur","t":"academico","a":"Genitourinario","n":2},{"p":"GSK","t":"industria","a":"Genitourinario","n":1},{"p":"GUARD","t":"academico","a":"Genitourinario","n":1},{"p":"EORTC","t":"academico","a":"Genitourinario","n":1},{"p":"Gilead","t":"industria","a":"Mama","n":1},{"p":"Unicancer","t":"academico","a":"Mama","n":1},{"p":"MEDSIR","t":"industria","a":"Mama","n":4},{"p":"GBG","t":"academico","a":"Mama","n":1},{"p":"MSD","t":"industria","a":"Mama","n":1},{"p":"SOLTI","t":"academico","a":"Mama","n":1},{"p":"AstraZeneca","t":"industria","a":"Mama","n":3},{"p":"AstraZeneca","t":"industria","a":"Pulmón","n":2},{"p":"Regeneron","t":"industria","a":"Pulmón","n":1},{"p":"Summit","t":"industria","a":"Pulmón","n":1},{"p":"AbbVie","t":"industria","a":"Pulmón","n":1},{"p":"CatalYm","t":"industria","a":"Pulmón","n":1},{"p":"Amgen","t":"industria","a":"Pulmón","n":1},{"p":"BioNTech","t":"industria","a":"Pulmón","n":1},{"p":"Roche","t":"industria","a":"Pulmón","n":2},{"p":"TTCC","t":"academico","a":"Cabeza y cuello","n":1},{"p":"GSK","t":"industria","a":"Cabeza y cuello","n":1},{"p":"Bicara","t":"industria","a":"Cabeza y cuello","n":1},{"p":"Johnson & Johnson","t":"industria","a":"Cabeza y cuello","n":1},{"p":"Regeneron","t":"industria","a":"Cabeza y cuello","n":1},{"p":"GEM","t":"academico","a":"Melanoma y piel","n":1},{"p":"Eikon","t":"industria","a":"Melanoma y piel","n":1},{"p":"Sandoz","t":"industria","a":"Melanoma y piel","n":1},{"p":"Iovance","t":"industria","a":"Melanoma y piel","n":1},{"p":"Immunocore","t":"industria","a":"Melanoma y piel","n":1},{"p":"Boehringer","t":"industria","a":"Tiroides y neuroendocrinos","n":1},{"p":"Exelixis","t":"industria","a":"Tiroides y neuroendocrinos","n":1},{"p":"GETNE","t":"academico","a":"Tiroides y neuroendocrinos","n":1},{"p":"AbbVie","t":"industria","a":"Ginecológico","n":1},{"p":"GEINO","t":"academico","a":"Cerebrales","n":1},{"p":"pharma&","t":"industria","a":"Genitourinario","n":1},{"p":"Johnson & Johnson","t":"industria","a":"Pulmón","n":1},{"p":"BioNTech","t":"industria","a":"Melanoma y piel","n":1},{"p":"Astellas","t":"industria","a":"Genitourinario","n":1},{"p":"Ipsen","t":"industria","a":"Digestivo","n":1},{"p":"GITuD","t":"academico","a":"Digestivo","n":1},{"p":"GORTEC","t":"academico","a":"Cabeza y cuello","n":1},{"p":"Nouscom","t":"industria","a":"Fase I / tumores sólidos","n":1},{"p":"Arcus","t":"industria","a":"Digestivo","n":1},{"p":"Peptomyc","t":"industria","a":"Fase I / tumores sólidos","n":1},{"p":"GSK","t":"industria","a":"Fase I / tumores sólidos","n":1},{"p":"Henlius","t":"industria","a":"Pulmón","n":1},{"p":"Camurus","t":"industria","a":"Tiroides y neuroendocrinos","n":1},{"p":"Bicycle","t":"industria","a":"Genitourinario","n":2},{"p":"Bristol Myers Squibb","t":"industria","a":"Genitourinario","n":3},{"p":"Captor","t":"industria","a":"Digestivo","n":1},{"p":"Roche","t":"industria","a":"Genitourinario","n":1},{"p":"Basilea","t":"industria","a":"Genitourinario","n":1},{"p":"Inspirna","t":"industria","a":"Digestivo","n":1},{"p":"Servier","t":"industria","a":"Digestivo","n":2},{"p":"GEICAM","t":"academico","a":"Mama","n":1},{"p":"GSK","t":"industria","a":"Digestivo","n":1},{"p":"CCTG","t":"academico","a":"Genitourinario","n":1},{"p":"Exelixis","t":"industria","a":"Genitourinario","n":1}]};
+  fetch("/api/actividad?v=2").then(function (r) { if (!r.ok) throw 0; return r.json(); })
+    .then(function (d) { initActividad(d && d.porFase && d.red.length ? d : ACTIVIDAD_COPIA); })
     .catch(function () { initActividad(ACTIVIDAD_COPIA); });
   var ENSAYOS_COPIA = [
  {
