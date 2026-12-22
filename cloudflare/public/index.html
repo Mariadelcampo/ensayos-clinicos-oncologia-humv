@@ -120,6 +120,7 @@ h2 { color: var(--text); font-size:1.65rem; font-weight:400; margin:0 0 .5rem; }
 .dn li { display:grid; grid-template-columns:.75rem 1fr; column-gap:.55rem; align-items:baseline; font-size:1.05rem; }
 .dn li::before { content:""; width:.75rem; height:.75rem; border-radius:50%; background:var(--c); }
 .dn li small { grid-column:2; color:var(--text-2); font-size:.92rem; }
+.ared { margin-top:1rem; }
 .ared .sub { color: var(--text-2); margin:.2rem 0 0; }
 #chRed svg { display:block; width:100%; height:auto; max-width:1060px; margin:0 auto; }
 #chRed text { font-family:inherit; fill: var(--text); pointer-events:none; }
@@ -522,6 +523,12 @@ footer { margin-top:3rem; padding:2rem 16px; text-align:center; font-size:.85rem
   <!-- ACTIVIDAD -->
   <section class="view" id="actividad">
     <h2>Actividad de la Unidad</h2>
+    <div class="card ared">
+      <h3>Promotores con los que colaboramos</h3>
+      <p class="sub" id="subRed"></p>
+      <div id="chRed"></div>
+      <p class="lred"><span class="ind">Industria farmacéutica</span><span class="aca">Grupo cooperativo o académico</span></p>
+    </div>
     <div class="ak">
       <div class="card"><div class="n roll" id="kPac">–</div><div class="l" id="kPacL">pacientes incluidos este año</div></div>
       <div class="card"><div class="n roll" id="kAb">–</div><div class="l">ensayos con reclutamiento abierto</div></div>
@@ -530,12 +537,6 @@ footer { margin-top:3rem; padding:2rem 16px; text-align:center; font-size:.85rem
     <div class="ag">
       <div class="card"><h3>Pacientes incluidos por año</h3><div class="ay" id="chAnio"></div></div>
       <div class="card"><h3 id="hFase">Pacientes incluidos por fase</h3><div class="dn" id="chFase"></div></div>
-    </div>
-    <div class="card ared">
-      <h3>Promotores con los que colaboramos</h3>
-      <p class="sub" id="subRed"></p>
-      <div id="chRed"></div>
-      <p class="lred"><span class="ind">Industria farmacéutica</span><span class="aca">Grupo cooperativo o académico</span></p>
     </div>
   </section>
 
