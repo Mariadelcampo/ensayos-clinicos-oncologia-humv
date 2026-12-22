@@ -433,6 +433,9 @@ th:first-child, td:first-child { text-align:left; }
 .team h3 { margin:0 0 .4rem; font-size:.95rem; color: var(--text-2); font-weight:600; text-transform:uppercase; letter-spacing:.03em; }
 .team ul { margin:0; padding-left:1.1rem; }
 .news { list-style:none; padding:0; margin:0; display:grid; gap:.5rem; grid-template-columns: repeat(auto-fit, minmax(260px,1fr)); }
+.news button { position:relative; display:block; width:100%; text-align:left; font-size:1rem; cursor:pointer; background: var(--surface); border:1px solid var(--line); border-radius:10px; padding:.8rem 2.6rem .8rem 1rem; color: var(--text); }
+.news button:hover, .news button:focus-visible { border-color: var(--brand-line); background: var(--surface-2); }
+.news button:disabled { opacity:.6; cursor:wait; }
 .news li a { position:relative; display:block; background: var(--surface); border:1px solid var(--line); border-radius:10px; padding:.8rem 2.6rem .8rem 1rem; color: var(--text); text-decoration:none; transition: border-color .15s, background .15s; }
 .news li a:hover, .news li a:focus-visible { border-color: var(--brand-line); background: var(--surface-2); }
 .news .dl { position:absolute; right:1rem; top:50%; transform:translateY(-50%); color: var(--accent); font-size:1.1rem; }
@@ -590,15 +593,9 @@ footer { margin-top:3rem; padding:2rem 16px; text-align:center; font-size:.85rem
   <!-- NEWSLETTERS -->
   <section class="view" id="newsletters">
     <h2>Newsletters</h2>
-    <p class="lead">Aquí las últimas ediciones de las newsletters por área.</p>
-    <ul class="news">
-      <li><a href="newsletter-genitourinario.pdf" target="_blank" rel="noopener"><strong>Genitourinario</strong><div class="d">Diciembre 2026 · PDF</div><span class="dl" aria-hidden="true">↓</span></a></li>
-      <li><a href="newsletter-mama.pdf" target="_blank" rel="noopener"><strong>Mama</strong><div class="d">Diciembre 2026 · PDF</div><span class="dl" aria-hidden="true">↓</span></a></li>
-      <li><a href="newsletter-pulmon.pdf" target="_blank" rel="noopener"><strong>Pulmón</strong><div class="d">Diciembre 2026 · PDF</div><span class="dl" aria-hidden="true">↓</span></a></li>
-      <li><a href="newsletter-ovario.pdf" target="_blank" rel="noopener"><strong>Ovario</strong><div class="d">Diciembre 2026 · PDF</div><span class="dl" aria-hidden="true">↓</span></a></li>
-      <li><a href="newsletter-digestivo.pdf" target="_blank" rel="noopener"><strong>Digestivo</strong><div class="d">Diciembre 2026 · PDF</div><span class="dl" aria-hidden="true">↓</span></a></li>
-      <li><a href="newsletter-cabeza-cuello-piel-cerebrales.pdf" target="_blank" rel="noopener"><strong>Cabeza y cuello, piel y cerebrales</strong><div class="d">Diciembre 2026 · PDF</div><span class="dl" aria-hidden="true">↓</span></a></li>
-    </ul>
+    <p class="lead">Elige un área y descarga su newsletter en PDF, con los ensayos abiertos y las próximas aperturas al día de hoy.</p>
+    <ul class="news" id="newsList"></ul>
+    <p class="d" id="newsMsg" role="status"></p>
   </section>
 
   <!-- PACIENTES -->
@@ -1364,6 +1361,100 @@ footer { margin-top:3rem; padding:2rem 16px; text-align:center; font-size:.85rem
     return es(a.area, b.area) || (!sub(a) - !sub(b)) || es(sub(a), sub(b)) || CTXS.indexOf(grupoCtx(a)) - CTXS.indexOf(grupoCtx(b)) || es(a.nombre || a.codigo, b.nombre || b.codigo) || es(a.cohorte, b.cohorte);
   }
 
+  // ---- Newsletters: el PDF se crea al pulsar, con los mismos datos que la web ----
+  var NEWS = [
+    { t: "Genitourinario", a: ["Genitourinario"], f1: ["Próstata", "Renal", "Urotelial"] },
+    { t: "Mama", a: ["Mama"], f1: ["Mama"] },
+    { t: "Pulmón", a: ["Pulmón"], f1: ["Microcítico", "No microcítico"] },
+    { t: "Ginecológico", a: ["Ginecológico"], f1: ["Ovario", "Endometrio", "Cérvix"] },
+    { t: "Digestivo", a: ["Digestivo"], f1: ["Colon", "Colorrectal", "Páncreas", "Gástrico", "Esófago", "Hepatocarcinoma", "Vías biliares"] },
+    { t: "Cabeza y cuello, piel y cerebrales", a: ["Cabeza y cuello", "Melanoma y piel", "Cerebrales"], f1: [] },
+    { t: "Tiroides y neuroendocrinos", a: ["Tiroides y neuroendocrinos"], f1: [] },
+    { t: "Todas las áreas", a: null, f1: [] }
+  ];
+  var FASE1 = "Fase I / tumores sólidos";
+  function newsTrials(n) { return TRIALS.filter(function (t) { return !n.a || n.a.indexOf(t.area) >= 0 || (t.area === FASE1 && n.f1.indexOf(t.subtipo) >= 0); }); }
+  function renderNews() {
+    var ul = document.getElementById("newsList"); ul.innerHTML = "";
+    NEWS.forEach(function (n) {
+      var L = newsTrials(n), so = L.filter(function (t) { return t.estado === "proxima_apertura"; }).length, ab = L.length - so;
+      if (!L.length) return;
+      var li = el("li"), b = el("button"); b.type = "button";
+      b.appendChild(el("strong", null, n.t));
+      b.appendChild(el("div", "d", ab + (ab === 1 ? " abierto" : " abiertos") + (so ? " · " + so + (so === 1 ? " próxima apertura" : " próximas aperturas") : "") + " · PDF"));
+      var fl = el("span", "dl", "↓"); fl.setAttribute("aria-hidden", "true"); b.appendChild(fl);
+      b.addEventListener("click", function () {
+        var m = document.getElementById("newsMsg"); b.disabled = true; m.textContent = "Preparando el PDF…";
+        newsPDF(n).then(function () { m.textContent = ""; }, function (e) { console.error(e); m.textContent = "No se ha podido crear el PDF. Recarga la página y vuelve a intentarlo."; }).then(function () { b.disabled = false; });
+      });
+      li.appendChild(b); ul.appendChild(li);
+    });
+  }
+  var PDFLIB = null;
+  function loadPDF() {
+    if (PDFLIB) return PDFLIB;
+    var js = function (u) { return new Promise(function (ok, ko) { var x = document.createElement("script"); x.src = u; x.onload = ok; x.onerror = ko; document.head.appendChild(x); }); };
+    var font = function (u) { return fetch(u).then(function (r) { if (!r.ok) throw new Error(u); return r.arrayBuffer(); }).then(function (b) { var y = new Uint8Array(b), o = ""; for (var i = 0; i < y.length; i += 8192) o += String.fromCharCode.apply(null, y.subarray(i, i + 8192)); return btoa(o); }); };
+    PDFLIB = Promise.all([js("pdf/jspdf.js").then(function () { return js("pdf/autotable.js"); }), font("pdf/lato.ttf"), font("pdf/lato-bold.ttf")]);
+    PDFLIB.catch(function () { PDFLIB = null; });
+    return PDFLIB;
+  }
+  function newsPDF(n) {
+    return loadPDF().then(function (lib) {
+      var doc = new window.jspdf.jsPDF({ orientation: "landscape", unit: "mm", format: "a4" }), W = 297, H = 210, M = 12;
+      doc.addFileToVFS("lato.ttf", lib[1]); doc.addFont("lato.ttf", "Lato", "normal");
+      doc.addFileToVFS("latob.ttf", lib[2]); doc.addFont("latob.ttf", "Lato", "bold");
+      var hoy = new Date(), mes = hoy.toLocaleDateString("es-ES", { month: "long", year: "numeric" }), dia = hoy.toLocaleDateString("es-ES", { day: "numeric", month: "long", year: "numeric" });
+      mes = mes.charAt(0).toUpperCase() + mes.slice(1);
+      var AZUL = [78, 110, 142], TX = [62, 60, 65], T2 = [107, 104, 112], BANDA = [225, 231, 238], LIN = [205, 213, 222];
+      doc.setProperties({ title: "Ensayos clínicos · " + n.t + " · " + mes, author: "Unidad de Ensayos Clínicos, Oncología Médica, HUMV" });
+      var L = newsTrials(n).slice().sort(function (a, b) { return ((a.area === FASE1) - (b.area === FASE1)) || porSubtipo(a, b); });
+      var grupo = function (t) { var s = t.subtipo || t.area; return t.area === FASE1 ? "Fase I · " + s : (s === t.area || (n.a && n.a.length === 1)) ? s : t.area + " · " + s; };
+      function filas(X, soon) {
+        var out = [], g = null;
+        X.forEach(function (t) {
+          var k = grupo(t);
+          if (k !== g) { g = k; out.push([{ content: k, colSpan: soon ? 3 : 5, styles: { fillColor: BANDA, fontStyle: "bold", fontSize: 10.5, textColor: AZUL, cellPadding: 1.8 } }]); }
+          var cx = t.contexto || "", bio = bioList(t).filter(function (b) { return norm(cx).indexOf(norm(b)) < 0; }).join(", ");
+          var ctx = [cx, bio].filter(Boolean).join("\n");
+          if (soon) { out.push([ctx, t.poblacion || "", t.fase || ""]); return; }
+          var nom = [t.nombre, t.codigo && t.codigo !== t.nombre ? t.codigo : null, t.cohorte && (t.cohorte.length < 4 || norm(ctx).indexOf(norm(t.cohorte)) < 0) ? (/cohorte|subestudio/i.test(t.cohorte) ? t.cohorte : "Cohorte " + t.cohorte) : null, t.estado === "pausado" ? "(pausado temporalmente)" : null].filter(Boolean).join("\n");
+          var u = t.enlace || t.enlace_eu;
+          out.push([ctx, { content: nom, styles: { fontStyle: "bold" } }, t.poblacion || "", t.intervencion || "", { content: u && /^https?:/.test(u) ? "Ver" : "", url: u }]);
+        });
+        return out;
+      }
+      var y = 34;
+      function tabla(tit, cab, body, cols) {
+        if (y > H - 55) { doc.addPage(); y = 34; }
+        doc.setFont("Lato", "bold"); doc.setFontSize(13); doc.setTextColor.apply(doc, TX); doc.text(tit, M, y);
+        doc.autoTable({ startY: y + 3, margin: { left: M, right: M, top: 32, bottom: 20 }, head: [cab], body: body, theme: "grid", rowPageBreak: "avoid",
+          styles: { font: "Lato", fontSize: 9, textColor: TX, lineColor: LIN, lineWidth: .2, cellPadding: 2, valign: "middle", overflow: "linebreak" },
+          headStyles: { font: "Lato", fontStyle: "bold", fillColor: AZUL, textColor: 255, lineColor: AZUL },
+          columnStyles: cols,
+          didParseCell: function (d) { if (d.section === "body" && d.cell.raw && d.cell.raw.url && d.cell.raw.content) d.cell.styles.textColor = AZUL; },
+          didDrawCell: function (d) { var r = d.cell.raw; if (d.section === "body" && r && r.url && r.content) doc.link(d.cell.x, d.cell.y, d.cell.width, d.cell.height, { url: r.url }); }
+        });
+        y = doc.lastAutoTable.finalY + 12;
+      }
+      var ab = L.filter(function (t) { return t.estado !== "proxima_apertura"; }), so = L.filter(function (t) { return t.estado === "proxima_apertura"; });
+      if (ab.length) tabla("Reclutamiento abierto", ["Contexto", "Ensayo", "Población", "Tratamiento", "Registro"], filas(ab, false), { 0: { cellWidth: 52 }, 1: { cellWidth: 42 }, 3: { cellWidth: 75 }, 4: { cellWidth: 17, halign: "center" } });
+      if (so.length) tabla("Próximas aperturas", ["Contexto", "Población", "Fase"], filas(so, true), { 0: { cellWidth: 94 }, 2: { cellWidth: 20, halign: "center" } });
+      var N = doc.getNumberOfPages();
+      for (var p = 1; p <= N; p++) {
+        doc.setPage(p);
+        doc.setFillColor.apply(doc, BANDA); doc.rect(0, 0, W, 24, "F"); doc.setFillColor.apply(doc, AZUL); doc.rect(0, 0, W, 2, "F");
+        doc.setFont("Lato", "bold"); doc.setFontSize(17); doc.setTextColor.apply(doc, TX); doc.text("Ensayos clínicos · " + n.t, M, 13);
+        doc.setFont("Lato", "normal"); doc.setFontSize(9.5); doc.setTextColor.apply(doc, T2); doc.text("Unidad de Ensayos Clínicos · Oncología Médica · Hospital Universitario Marqués de Valdecilla", M, 19);
+        doc.setFont("Lato", "bold"); doc.setFontSize(12); doc.setTextColor.apply(doc, AZUL); doc.text(mes, W - M, 13, { align: "right" });
+        doc.setFont("Lato", "normal"); doc.setFontSize(8.5); doc.setTextColor.apply(doc, T2);
+        doc.text("Para derivar un paciente: yolanda.blanco@idival.org · itziar.gardeazabal@scsalud.es", M, H - 9);
+        doc.text("Datos a " + dia + " · Página " + p + " de " + N, W - M, H - 9, { align: "right" });
+      }
+      doc.save("ensayos-" + norm(n.t).replace(/[^a-z]+/g, "-") + "-" + hoy.getFullYear() + "-" + ("0" + (hoy.getMonth() + 1)).slice(-2) + ".pdf");
+    });
+  }
+
   function renderTrials() {
     var q = norm(document.getElementById("q").value);
     var fa = document.getElementById("fArea").value, ff = document.getElementById("fFase").value, fb = document.getElementById("fBio").value;
@@ -1413,6 +1504,7 @@ footer { margin-top:3rem; padding:2rem 16px; text-align:center; font-size:.85rem
     fillSelect("fBio2", uniq([].concat.apply([], soon.map(bioList))));
     ["q2", "fArea2", "fFase2", "fBio2"].forEach(function (id) { document.getElementById(id).addEventListener("input", renderSoon); });
     renderSoon();
+    renderNews();
   }
 
   function renderSoon() {
