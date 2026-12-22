@@ -183,6 +183,9 @@ h2 { color: var(--text); font-size:1.65rem; font-weight:400; margin:0 0 .5rem; }
 .view.on { display:block; animation: fadein .25s ease; }
 @keyframes fadein { from { opacity:0; transform: translateY(4px); } to { opacity:1; transform:none; } }
 section.view > h2 { font-size:1.9rem; margin-bottom: 1rem; }
+.btn-priv { position:absolute; top:.9rem; right:1.1rem; z-index:2; padding:.45rem .9rem; font-size:.9rem; background: var(--surface); color: var(--text); border:1px solid var(--line); }
+.btn-priv:hover { border-color: var(--band); }
+@media (max-width: 760px) { header.hero { padding-top: 4.2rem; } header.hero.compact { padding-top: 3.6rem !important; } .btn-priv { top:.7rem; right:16px; } }
 header.hero.compact { padding: 1.75rem 0 1.5rem; }
 header.hero.compact h1 { font-size: clamp(1.4rem, 3vw, 1.9rem); margin-bottom: 0; }
 header.hero.compact .cta, header.hero.compact .eyebrow { display:none; }
@@ -447,13 +450,13 @@ footer { margin-top:3rem; padding:2rem 16px; text-align:center; font-size:.85rem
 <body>
 
 <header class="hero">
+  <a class="btn btn-priv" href="https://intranet-ensayos-humv.pages.dev" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px;margin-right:.35rem"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Área privada</a>
   <div class="wrap">
     <p class="eyebrow">Hospital Universitario Marqués de Valdecilla · Santander</p>
     <h1><a class="brandlink" href="#unidad">Unidad de Ensayos Clínicos <span>Oncología Médica</span></a></h1>
     <div class="cta">
       <a class="btn btn-light" href="#ensayos">Ver ensayos con reclutamiento abierto</a>
       <a class="btn btn-ghost" href="#derivar">Derivar un paciente</a>
-      <a class="btn btn-ghost" href="https://intranet-ensayos-humv.pages.dev" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px;margin-right:.35rem"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Área privada</a>
     </div>
   </div>
 </header>
