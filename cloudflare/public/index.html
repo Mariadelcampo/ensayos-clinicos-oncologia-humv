@@ -192,9 +192,30 @@ h2 { color: var(--text); font-size:1.65rem; font-weight:400; margin:0 0 .5rem; }
 #pdfMsg { color:var(--text-2); margin:0; }
 #pdfMsg:empty { display:none; }
 section.view > h2 { font-size:1.9rem; margin-bottom: 1rem; }
-.btn-priv { position:absolute; top:.9rem; right:1.1rem; z-index:2; padding:.45rem .9rem; font-size:.9rem; background: var(--surface); color: var(--text); border:1px solid var(--line); }
-.btn-priv:hover { border-color: var(--band); }
-@media (max-width: 760px) { header.hero { padding-top: 4.2rem; } .btn-priv { top:.7rem; right:16px; } }
+.herobtns { position:absolute; top:.9rem; right:1.1rem; z-index:2; display:flex; gap:.5rem; }
+.herobtns .btn { margin:0; padding:.45rem .9rem; font-size:.9rem; line-height:1.55; background: var(--surface); color: var(--text); border:1px solid var(--line); }
+.herobtns .btn:hover { border-color: var(--band); }
+.herobtns svg { vertical-align:-2px; margin-right:.35rem; }
+#newsBtn { position:relative; cursor:pointer; }
+#newsBtn[hidden], .aviso[hidden], .npanel[hidden] { display:none; }
+#newsBtn .punto { position:absolute; top:-4px; right:-4px; width:12px; height:12px; border-radius:50%; background:#E0657F; border:2px solid var(--surface); }
+#newsBtn .punto[hidden] { display:none; }
+.aviso, .npanel { position:fixed; top:4rem; right:1.1rem; z-index:30; width:min(340px, calc(100vw - 32px)); background: var(--surface); color: var(--text); border:1px solid var(--line); border-radius:12px; box-shadow:0 10px 30px rgba(22,42,65,.18); }
+.aviso { display:grid; grid-template-columns:36px minmax(0,1fr) auto; gap:.75rem; padding:.9rem; animation:aviso .35s ease-out; }
+.aviso .ic { width:36px; height:36px; border-radius:50%; display:grid; place-items:center; background: var(--brand); color: var(--accent); }
+.aviso p, .npanel p { margin:0; }
+.nfecha { font-size:.78rem; color: var(--text-2); }
+.ntit { font-weight:700; font-size:.95rem; line-height:1.35; }
+.ntxt { font-size:.87rem; color: var(--text-2); line-height:1.45; }
+.nmas { font-size:.87rem; color: var(--accent); }
+.ncerrar { align-self:start; border:0; background:none; color: var(--text-2); font-size:1.2rem; line-height:1; padding:.2rem .35rem; cursor:pointer; }
+.npanel .ncab { display:flex; justify-content:space-between; align-items:center; padding:.75rem .9rem; border-bottom:1px solid var(--line); font-weight:700; }
+.npanel ul { list-style:none; margin:0; padding:0; max-height:min(60vh, 420px); overflow:auto; }
+.npanel li { padding:.75rem .9rem; }
+.npanel li + li { border-top:1px solid var(--line); }
+@keyframes aviso { from { opacity:0; transform:translateY(-10px); } }
+@media (prefers-reduced-motion: reduce) { .aviso { animation:none; } }
+@media (max-width: 760px) { header.hero { padding-top: 4.2rem; } .herobtns { top:.7rem; right:16px; } .aviso, .npanel { top:3.6rem; right:16px; } }
 .brandlink { color: inherit; text-decoration: none; }
 .acc-item { border-bottom: 1px solid var(--line); }
 .acc-item > summary { list-style:none; cursor:pointer; display:flex; align-items:center; gap:1rem; padding:1.15rem 0; font-size:1.02rem; letter-spacing:.06em; text-transform:uppercase; color: var(--accent); }
@@ -442,7 +463,10 @@ footer { margin-top:3rem; padding:2rem 16px; text-align:center; font-size:.85rem
 <body>
 
 <header class="hero">
-  <a class="btn btn-priv" href="https://intranet-ensayos-humv.pages.dev" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px;margin-right:.35rem"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Área privada</a>
+  <div class="herobtns">
+    <button type="button" class="btn" id="newsBtn" aria-expanded="false" aria-controls="newsPanel" hidden><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9a6 6 0 0 1 12 0c0 6 2.5 7 2.5 7h-17S6 15 6 9"/><path d="M10 20a2.2 2.2 0 0 0 4 0"/></svg>Noticias<span class="punto" id="newsDot" hidden></span></button>
+    <a class="btn" href="https://intranet-ensayos-humv.pages.dev" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Área privada</a>
+  </div>
   <div class="wrap">
     <p class="eyebrow">Hospital Universitario Marqués de Valdecilla · Santander</p>
     <h1><a class="brandlink" href="#unidad">Unidad de Ensayos Clínicos <span>Oncología Médica</span></a></h1>
@@ -452,6 +476,8 @@ footer { margin-top:3rem; padding:2rem 16px; text-align:center; font-size:.85rem
     </div>
   </div>
 </header>
+<div class="aviso" id="newsToast" role="status" hidden></div>
+<div class="npanel" id="newsPanel" role="region" aria-label="Noticias" hidden></div>
 
 <nav class="top" aria-label="Secciones">
   <ul>
@@ -2822,6 +2848,43 @@ footer { margin-top:3rem; padding:2rem 16px; text-align:center; font-size:.85rem
   fetch("/api/ensayos").then(function (r) { if (!r.ok) throw 0; return r.json(); })
     .then(function (d) { initTrials(Array.isArray(d) && d.length ? d : ENSAYOS_COPIA); })
     .catch(function () { initTrials(ENSAYOS_COPIA); });
+})();
+</script>
+<script>
+// Noticias: aviso arriba a la derecha con la última y ventanita con todas al pulsar la campana.
+(function () {
+  var btn = document.getElementById("newsBtn"), dot = document.getElementById("newsDot"), toast = document.getElementById("newsToast"), panel = document.getElementById("newsPanel");
+  var CLAVE = "noticia-vista", N = [];
+  function vista() { try { return localStorage.getItem(CLAVE); } catch (e) { return null; } }
+  function marcar() { try { localStorage.setItem(CLAVE, N[0].id); } catch (e) {} dot.hidden = true; toast.hidden = true; }
+  function el(t, c, x) { var e = document.createElement(t); if (c) e.className = c; if (x) e.textContent = x; return e; }
+  function fecha(f) { return new Date(f + "T12:00:00").toLocaleDateString("es-ES", { day: "numeric", month: "long", year: "numeric" }); }
+  function cuerpo(n) {
+    var d = el("div");
+    d.append(el("p", "nfecha", fecha(n.fecha)), el("p", "ntit", n.titulo));
+    if (n.texto) d.append(el("p", "ntxt", n.texto));
+    if (/^(https:\/\/|#)/.test(n.enlace || "")) { var a = el("a", "nmas", "Ver más"); a.href = n.enlace; if (n.enlace[0] !== "#") { a.target = "_blank"; a.rel = "noopener"; } d.append(a); }
+    return d;
+  }
+  function cerrar(fn, texto) { var b = el("button", "ncerrar", "×"); b.type = "button"; b.setAttribute("aria-label", texto); b.addEventListener("click", fn); return b; }
+  function abrir(si) { panel.hidden = !si; btn.setAttribute("aria-expanded", String(si)); if (si) marcar(); }
+  btn.addEventListener("click", function () { abrir(panel.hidden); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !panel.hidden) { abrir(false); btn.focus(); } });
+  document.addEventListener("click", function (e) { if (!panel.hidden && !panel.contains(e.target) && !btn.contains(e.target)) abrir(false); });
+  fetch("/api/noticias").then(function (r) { return r.ok ? r.json() : { noticias: [] }; }).then(function (d) {
+    N = d.noticias || [];
+    if (!N.length) return;
+    btn.hidden = false;
+    var cab = el("div", "ncab"), ul = el("ul");
+    cab.append(el("span", "", "Noticias"), cerrar(function () { abrir(false); btn.focus(); }, "Cerrar noticias"));
+    N.forEach(function (n) { var li = el("li"); li.append(cuerpo(n)); ul.append(li); });
+    panel.append(cab, ul);
+    if (vista() === N[0].id) return;
+    dot.hidden = false;
+    var ic = el("span", "ic"); ic.append(btn.querySelector("svg").cloneNode(true));
+    toast.append(ic, cuerpo(N[0]), cerrar(marcar, "Cerrar aviso"));
+    toast.hidden = false;
+  }).catch(function () {});
 })();
 </script>
 </body>
